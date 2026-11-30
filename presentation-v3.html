@@ -396,15 +396,16 @@ html[data-theme="dark"] ul.clean li::before{background:var(--dot,var(--beige))}
 .cover-h1 .sub-line{display:block;font-size:clamp(21px,2.4vw,35px);font-weight:700;color:#B8BBBE;letter-spacing:.1em;margin-top:12px}
 .cover-lead{font-size:clamp(14.5px,1.22vw,17.5px);color:#C4C2BD;line-height:1.75;margin:20px 0 26px;max-width:46ch}
 .cover-authors{
-  display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;
-  font-size:13.5px;color:#DDD0BC;letter-spacing:.08em;
-  padding:7px 14px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(221,208,188,.18);
+  display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;
+  font-size:clamp(16.5px,1.42vw,20px);font-weight:700;color:#EDE2D0;letter-spacing:.1em;
+  padding:9px 18px;border-radius:11px;background:rgba(255,255,255,.055);border:1px solid rgba(221,208,188,.24);
 }
 .cover-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .cover-kpi{background:rgba(255,255,255,.05);border:1px solid rgba(221,208,188,.16);border-radius:16px;padding:14px 16px;backdrop-filter:blur(14px);transition:transform .3s var(--ease-cinema),border-color .3s ease}
 .cover-kpi:hover{transform:translateY(-4px);border-color:rgba(221,208,188,.5)}
-.cover-kpi b{display:block;font-family:var(--f-mono);font-size:clamp(19px,1.9vw,28px);color:var(--beige);margin-bottom:4px}
-.cover-kpi span{font-size:12px;color:#A9ABAE;letter-spacing:.03em;line-height:1.45;display:block}
+.cover-kpi b{display:block;font-family:var(--f-mono);font-size:clamp(19px,1.85vw,27px);color:var(--beige);margin-bottom:4px;white-space:nowrap}
+.cover-kpi b span{display:inline;font:inherit;color:inherit;letter-spacing:inherit}
+.cover-kpi>span{font-size:12px;color:#A9ABAE;letter-spacing:.03em;line-height:1.45;display:block}
 .cover-art{
   background:rgba(255,255,255,.042);border:1px solid rgba(221,208,188,.16);border-radius:26px;
   padding:clamp(20px,2.6vh,30px);backdrop-filter:blur(20px);box-shadow:var(--shadow-dark);
@@ -716,7 +717,7 @@ body.hud-hidden #notesPanel{bottom:50px}
         <h1 class="cover-h1" data-piece><em>衣定有位</em><span class="sub-line">智慧宿舍洗衣管理系統</span></h1>
         <p class="cover-lead" data-piece>整合即時機台狀態查詢、智慧時段推薦與行程比對、永續洗程指南及隱私遮蔽社群牆；採<strong>非侵入式外掛感測</strong>與<strong>現場投幣零金流</strong>架構，針對單棟宿舍 B1 洗衣房提出可分階段落地的系統分析與設計方案。</p>
         <div class="cover-authors" data-piece>
-          <span class="tag t-dark" style="padding:2px 8px;font-size:11px">第 16 組</span>
+          <span class="tag t-dark" style="padding:3px 10px;font-size:13px">第 16 組</span>
           <span>邱彥鈞　張展睿　郝浚丞　張耕爾</span>
         </div>
         <div class="cover-kpis" data-piece>
