@@ -230,6 +230,7 @@ html[data-theme="dark"] .card.accent-top::before{background:linear-gradient(90de
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.3vw,16px);min-height:0}
 .g-split-46{display:grid;grid-template-columns:1.04fr 1.42fr;gap:clamp(12px,1.6vw,22px);flex:1;min-height:0}
 .g-split-73{display:grid;grid-template-columns:2.15fr 1.05fr;gap:clamp(12px,1.5vw,20px);flex:1;min-height:0}
+.g-split-erd{display:grid;grid-template-columns:2.55fr 1fr;gap:clamp(12px,1.5vw,20px);flex:1;min-height:0}
 .col{display:flex;flex-direction:column;gap:clamp(10px,1.4vh,16px);min-height:0;min-width:0}
 
 /* 雙主色標籤（全收斂為石墨黑／石板灰／暖米／微棕） */
@@ -579,7 +580,7 @@ body.hud-hidden #notesPanel{bottom:50px}
 .ov-card span{font-size:12px;color:#A9ABAE}
 
 @media (max-width:1024px){
-  .cover-grid,.g2,.g-split-46,.g-split-73,.demo-layout,.ba-grid{grid-template-columns:1fr}
+  .cover-grid,.g2,.g-split-46,.g-split-73,.g-split-erd,.demo-layout,.ba-grid{grid-template-columns:1fr}
   .g4{grid-template-columns:repeat(2,1fr)}
   .pol-grid{grid-template-columns:1fr}
   .slide{overflow-y:auto}
@@ -1011,47 +1012,44 @@ body.hud-hidden #notesPanel{bottom:50px}
   </div>
 </section>
 
-<!-- ==================== SLIDE 8: PART C Crow's Foot ERD（已替換為正式新版 ERD 圖） ==================== -->
-<section class="slide" data-fx="vortex" data-part="C 資料" data-title="Crow's Foot ERD 與 D1–D6 對應" data-time="1.2 分鐘" data-owner="任務 C" data-glyph="ERD" data-pill="PART C · Data Modeling (Crow's Foot ERD 正式版)" data-meta="Total + Disjoint 專化 · 基數繪於關係線兩端">
+<!-- ==================== SLIDE 8: PART C Crow's Foot ERD（移除對照表、放大圖面比例＋滿高設計亮點卡） ==================== -->
+<section class="slide" data-fx="vortex" data-part="C 資料" data-title="Crow's Foot ERD 實體關聯模型" data-time="1.2 分鐘" data-owner="任務 C" data-glyph="ERD" data-pill="PART C · Data Modeling (Crow's Foot ERD 正式版)" data-meta="Total + Disjoint 專化 · 九大核心實體 · 基數繪於關係線兩端">
   <div class="stage">
-    <div class="s-head" data-piece>
-      <h2>九大核心實體 ERD：<em>Total + Disjoint</em> 專化與 D1–D6 零漏接</h2>
-      <p class="s-sub">USER 採雙線完全專化且互斥 (d) 拆出三類角色，並內建 Password_Hash 與可空 Assigned_Staff_ID，點擊圖面可放大檢視細節。</p>
+    <div class="s-head" data-piece style="margin-bottom:clamp(8px,1.2vh,14px)">
+      <h2>九大核心實體 ERD：<em>Total + Disjoint</em> 專化與完整基數關聯</h2>
+      <p class="s-sub">USER 採雙線完全專化且互斥 (d) 拆出三類角色，完整對應 D1–D6 資料儲存並內建資安雜湊與彈性派工設計。</p>
     </div>
     <div class="s-body">
-      <div class="g-split-73">
-        <div class="card" data-piece data-anchor style="display:flex;flex-direction:column;padding:10px">
-          <div class="diag-stage" id="svgERD" data-zoom="Crow's Foot ERD｜九大核心實體與 D1–D6 資料關聯"></div>
+      <div class="g-split-erd">
+        <div class="card" data-piece data-anchor style="display:flex;flex-direction:column;padding:6px 8px">
+          <div class="diag-stage" id="svgERD" data-zoom="Crow's Foot ERD｜九大核心實體與完整基數關聯"></div>
         </div>
-        <div class="col">
-          <div class="card accent-top" data-piece style="--c:#232527">
-            <h3>DFD ↔ ERD 100% 對應檢核</h3>
-            <table class="dt" style="margin-top:4px">
-              <thead><tr><th>Data Store</th><th>對應實體 (9 Entities)</th></tr></thead>
-              <tbody>
-                <tr><td><span class="tag t-dark">D1</span> 帳號</td><td class="mono" style="font-size:12px"><b>USER</b> → STUDENT / DORM_ADMIN / MAINTENANCE_STAFF</td></tr>
-                <tr><td><span class="tag t-gray">D2</span> 設備</td><td class="mono" style="font-size:12px">MACHINE</td></tr>
-                <tr><td><span class="tag t-gray">D3</span> 預約</td><td class="mono" style="font-size:12px">RESERVATION</td></tr>
-                <tr><td><span class="tag t-alert">D4</span> 維修</td><td class="mono" style="font-size:12px">MAINTENANCE_TICKET</td></tr>
-                <tr><td><span class="tag t-beige">D5</span> 社群</td><td class="mono" style="font-size:12px">COMMUNITY_POST</td></tr>
-                <tr><td><span class="tag t-beige">D6</span> 指南</td><td class="mono" style="font-size:12px">LAUNDRY_GUIDE</td></tr>
-              </tbody>
-            </table>
+        <div class="card accent-top" data-piece style="--c:#232527;display:flex;flex-direction:column;justify-content:space-between;gap:12px;overflow:auto">
+          <div>
+            <h3 style="margin-bottom:10px">關鍵資料模型設計亮點</h3>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="background:var(--sunk);border-radius:12px;padding:11px 13px;border:1px solid var(--line)">
+                <b style="display:block;font-size:13.8px;margin-bottom:3px">① Total + Disjoint (d) 專化</b>
+                <p style="font-size:12.8px;line-height:1.5">每位 <code>USER</code> 必須且僅能屬於學生、宿管或維修員其中一類，對應嚴謹 RBAC 權限控管。</p>
+              </div>
+              <div style="background:var(--sunk);border-radius:12px;padding:11px 13px;border:1px solid var(--line)">
+                <b style="display:block;font-size:13.8px;margin-bottom:3px">② 資安與隱私欄位前置</b>
+                <p style="font-size:12.8px;line-height:1.5"><code>USER</code> 僅儲存 <code>Password_Hash</code> 杜絕明文密碼；社群表內建 <code>Is_Anonymous</code> 與貼文狀態管理。</p>
+              </div>
+              <div style="background:var(--sunk);border-radius:12px;padding:11px 13px;border:1px solid var(--line)">
+                <b style="display:block;font-size:13.8px;margin-bottom:3px">③ 派單生命週期彈性設計</b>
+                <p style="font-size:12.8px;line-height:1.5"><code>Assigned_Staff_ID (FK, opt.)</code> 採可空設計（<code>0..1</code>），精準表達報修「待派工 → 維修中」轉換。</p>
+              </div>
+              <div style="background:var(--beige-soft);border-radius:12px;padding:11px 13px;border:1px solid rgba(154,134,109,.3)">
+                <b style="display:block;font-size:13.8px;margin-bottom:3px">④ D1–D6 零漏接對應</b>
+                <p style="font-size:12.8px;line-height:1.5">9 大核心實體與第 6 幕 DFD 六大資料庫完全一對一銜接，確保資料流與欄位一致。</p>
+              </div>
+            </div>
           </div>
-          <div class="card sunk" data-piece style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
-            <div>
-              <h3>關鍵資料模型設計亮點</h3>
-              <ul class="clean" style="--dot:var(--beige-deep);margin-top:6px;gap:10px">
-                <li><b>Total + Disjoint (d)：</b>每位 USER 必須且僅能屬於學生、宿管或維修員其中一類，對應 RBAC 權限控管。</li>
-                <li><b>資安欄位前置：</b><code>USER</code> 儲存 <code>Password_Hash</code>，絕不保存明文密碼。</li>
-                <li><b>派單彈性設計：</b><code>Assigned_Staff_ID (FK)</code> 允許空值，精準對應「待派工」狀態。</li>
-              </ul>
-            </div>
-            <div class="g3" style="padding-top:10px;border-top:1px dashed var(--line);margin-top:8px">
-              <div style="text-align:center"><b class="mono" style="font-size:18px;display:block">9</b><span class="muted" style="font-size:11.5px">核心實體</span></div>
-              <div style="text-align:center"><b class="mono" style="font-size:18px;display:block">6 / 6</b><span class="muted" style="font-size:11.5px">D1–D6 對應</span></div>
-              <div style="text-align:center"><b class="mono" style="font-size:18px;display:block">3NF</b><span class="muted" style="font-size:11.5px">零更新異常</span></div>
-            </div>
+          <div class="g3" style="padding-top:12px;border-top:1px dashed var(--line);flex:none">
+            <div style="text-align:center"><b class="mono" style="font-size:20px;display:block">9</b><span class="muted" style="font-size:12px">核心實體</span></div>
+            <div style="text-align:center"><b class="mono" style="font-size:20px;display:block">6 / 6</b><span class="muted" style="font-size:12px">D1–D6 對應</span></div>
+            <div style="text-align:center"><b class="mono" style="font-size:20px;display:block">3NF</b><span class="muted" style="font-size:12px">零更新異常</span></div>
           </div>
         </div>
       </div>
@@ -2309,13 +2307,13 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
 /* 4.3 Slide 6: 新版正式 Context Diagram ＋ Level 0 DFD (1.0/6.0/2.0 & 3.0/4.0/5.0) 透明向量流動版 */
 (function renderNewDFDs(){
   const mk=(id,col)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M0 1.4L9.2 5L0 8.6z" fill="${col}"/></marker>`;
-  const pill=(x,y,txt,col='#232527',bg='rgba(252,250,246,.94)')=>{
-    const w=Math.max(46,txt.length*11.2+14);
-    return`<rect x="${(x-w/2).toFixed(1)}" y="${(y-9.5).toFixed(1)}" width="${w.toFixed(1)}" height="19" rx="5" fill="${bg}" stroke="${col}" stroke-opacity=".22" stroke-width="1"/>
-      <text x="${x}" y="${y+3.8}" text-anchor="middle" fill="${col}" font-size="10.8" font-weight="700">${txt}</text>`;
+  const pill=(x,y,txt,col='#232527',bg='rgba(252,250,246,.95)',h=17)=>{
+    const w=Math.max(44,txt.length*10.8+12);
+    return`<rect x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="4.5" fill="${bg}" stroke="${col}" stroke-opacity=".24" stroke-width="1"/>
+      <text x="${x}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="10.4" font-weight="700">${txt}</text>`;
   };
 
-  /* 4.3a Context Diagram（忠實還原新版 22 條資料流＋透明融底＋流動箭頭） */
+  /* 4.3a Context Diagram（忠實還原新版 22 條資料流＋零遮擋＋透明融底＋流動箭頭） */
   const cx=480, cy=188, R=102;
   const ctxDefs=`<defs>${mk('ctx-b','#2B6A94')}${mk('ctx-a','#B56D25')}${mk('ctx-g','#2D7A5B')}${mk('ctx-r','#B8463B')}${mk('ctx-d','#334149')}</defs>`;
   const stuFlows=[
@@ -2340,14 +2338,14 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
     ['逾時未取通知',0,'ctx-a','#B56D25',0],
     ['故障報修與結案通知',0,'ctx-r','#B8463B',0]
   ];
-  let ctxSvg=`<rect x="14" y="42" width="146" height="292" rx="12" fill="rgba(43,106,148,.09)" stroke="#2B6A94" stroke-width="2"/>
+  let ctxSvg=`<rect x="14" y="42" width="146" height="292" rx="10" fill="rgba(43,106,148,.09)" stroke="#2B6A94" stroke-width="2"/>
     <text x="87" y="182" text-anchor="middle" fill="#1E4B69" font-size="14" font-weight="900">外部實體：學生</text>
     <text x="87" y="202" text-anchor="middle" fill="#2B6A94" font-family="JetBrains Mono" font-size="12" font-weight="700">(Student)</text>
-    <rect x="800" y="42" width="146" height="292" rx="12" fill="rgba(181,109,37,.09)" stroke="#B56D25" stroke-width="2"/>
+    <rect x="800" y="42" width="146" height="292" rx="10" fill="rgba(181,109,37,.09)" stroke="#B56D25" stroke-width="2"/>
     <text x="873" y="182" text-anchor="middle" fill="#7D4814" font-size="14" font-weight="900">外部實體：宿管員</text>
     <text x="873" y="202" text-anchor="middle" fill="#B56D25" font-family="JetBrains Mono" font-size="11.2" font-weight="700">(Dorm Admin)</text>
-    <rect x="308" y="396" width="344" height="50" rx="12" fill="rgba(45,122,91,.09)" stroke="#2D7A5B" stroke-width="2"/>
-    <text x="480" y="426" text-anchor="middle" fill="#1F5B42" font-size="14" font-weight="900">外部實體：維修人員 (Maintenance Staff)</text>`;
+    <rect x="296" y="400" width="368" height="48" rx="10" fill="rgba(45,122,91,.09)" stroke="#2D7A5B" stroke-width="2"/>
+    <text x="480" y="429" text-anchor="middle" fill="#1F5B42" font-size="14" font-weight="900">外部實體：維修人員 (Maintenance Staff)</text>`;
 
   stuFlows.forEach(([lbl,toSys,mId,col,pulse],i)=>{
     const y=100+i*22, dx=Math.sqrt(Math.max(400,R*R-(y-cy)*(y-cy))), xC=cx-dx-2;
@@ -2360,17 +2358,16 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
     ctxSvg+=`<line class="${pulse?'flow-pulse':''}" x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="1.65" marker-end="url(#${mId})"/>${pill(692,y,lbl,col)}`;
   });
 
-  /* 底部維修人員 4 條折線流 */
   const stf=[
-    {lbl:'登入資訊',xs:352,xc:446,ym:328,toSys:1,mId:'ctx-d',col:'#334149',pulse:0},
-    {lbl:'維修進度與結果',xs:434,xc:468,ym:344,toSys:1,mId:'ctx-g',col:'#2D7A5B',pulse:0},
-    {lbl:'驗證結果',xs:526,xc:492,ym:344,toSys:0,mId:'ctx-g',col:'#2D7A5B',pulse:0},
-    {lbl:'故障派單通知',xs:608,xc:514,ym:328,toSys:0,mId:'ctx-r',col:'#B8463B',pulse:1}
+    {lbl:'登入資訊',xs:334,xc:446,ym:326,toSys:1,mId:'ctx-d',col:'#334149',pulse:0},
+    {lbl:'維修進度與結果',xs:426,xc:468,ym:342,toSys:1,mId:'ctx-g',col:'#2D7A5B',pulse:0},
+    {lbl:'驗證結果',xs:526,xc:492,ym:342,toSys:0,mId:'ctx-g',col:'#2D7A5B',pulse:0},
+    {lbl:'故障派單通知',xs:620,xc:514,ym:326,toSys:0,mId:'ctx-r',col:'#B8463B',pulse:1}
   ];
   stf.forEach(f=>{
     const dy=Math.sqrt(Math.max(400,R*R-(f.xc-cx)*(f.xc-cx))), yc=cy+dy+2;
-    const d=f.toSys?`M${f.xs} 396 V${f.ym} H${f.xc} V${yc.toFixed(1)}`:`M${f.xc} ${yc.toFixed(1)} V${f.ym} H${f.xs} V394`;
-    ctxSvg+=`<path class="${f.pulse?'flow-pulse':''}" d="${d}" fill="none" stroke="${f.col}" stroke-width="1.65" marker-end="url(#${f.mId})"/>${pill(f.xs,368,f.lbl,f.col)}`;
+    const d=f.toSys?`M${f.xs} 400 V${f.ym} H${f.xc} V${yc.toFixed(1)}`:`M${f.xc} ${yc.toFixed(1)} V${f.ym} H${f.xs} V398`;
+    ctxSvg+=`<path class="${f.pulse?'flow-pulse':''}" d="${d}" fill="none" stroke="${f.col}" stroke-width="1.65" marker-end="url(#${f.mId})"/>${pill(f.xs,372,f.lbl,f.col)}`;
   });
 
   ctxSvg+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#232E34" stroke="#D6B582" stroke-width="3"/>
@@ -2379,92 +2376,89 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
     <text x="${cx}" y="${cy+34}" text-anchor="middle" fill="#FAF7F1" font-size="18" font-weight="900">管理系統</text>`;
   document.getElementById('dfd-ctx').innerHTML=`<svg viewBox="0 0 960 460">${ctxDefs}${ctxSvg}</svg><span class="diag-hint">🔍 點擊向量放大</span>`;
 
-  /* 4.3b Level 0 DFD 共用繪圖元件（Rule T 斜線＋*、標準開口 Data Store、流動箭頭） */
+  /* 4.3b Level 0 DFD（加大雙流間距 ≥23px 徹底杜絕標籤重疊＋銳利 Rule T 斜角） */
   function buildLevel0(prefix, bands){
     const defs=`<defs>${mk(prefix+'-in','#2B6A94')}${mk(prefix+'-out','#2D7A5B')}${mk(prefix+'-alt','#B56D25')}${mk(prefix+'-red','#B8463B')}${mk(prefix+'-pur','#6C4F94')}</defs>`;
     const ent=(x,y,w,h,lbl,rep,col)=>{
-      const slash=rep?`<line x1="${x}" y1="${y+13}" x2="${x+13}" y2="${y}" stroke="${col}" stroke-width="1.5"/>`:'';
-      return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="rgba(252,250,246,.9)" stroke="${col}" stroke-width="1.6"/>${slash}
-        <text x="${x+w/2+(rep?3:0)}" y="${y+h/2+4.5}" text-anchor="middle" fill="#1D1F21" font-size="12.5" font-weight="700">${lbl}</text>`;
+      const slash=rep?`<line x1="${x}" y1="${y+12}" x2="${x+12}" y2="${y}" stroke="${col}" stroke-width="1.5"/>`:'';
+      return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.5" fill="rgba(252,250,246,.92)" stroke="${col}" stroke-width="1.65"/>${slash}
+        <text x="${x+w/2+(rep?4:0)}" y="${y+h/2+4.5}" text-anchor="middle" fill="#1D1F21" font-size="12.4" font-weight="700">${lbl}</text>`;
     };
     const ds=(x,y,w,h,code,lbl,rep,col)=>{
-      const repBar=rep?`<line x1="${x+6}" y1="${y}" x2="${x+6}" y2="${y+h}" stroke="${col}" stroke-width="1.3"/>`:'';
+      const repBar=rep?`<line x1="${x+6}" y1="${y}" x2="${x+6}" y2="${y+h}" stroke="${col}" stroke-width="1.35"/>`:'';
       const cdX=rep?x+23:x+20, divX=rep?x+40:x+38;
-      return`<path d="M${x+w} ${y} H${x} V${y+h} H${x+w}" fill="rgba(252,250,246,.88)" stroke="${col}" stroke-width="1.6"/>
-        ${repBar}<line x1="${divX}" y1="${y}" x2="${divX}" y2="${y+h}" stroke="${col}" stroke-width="1.3"/>
+      return`<path d="M${x+w} ${y} H${x} V${y+h} H${x+w}" fill="rgba(252,250,246,.9)" stroke="${col}" stroke-width="1.65"/>
+        ${repBar}<line x1="${divX}" y1="${y}" x2="${divX}" y2="${y+h}" stroke="${col}" stroke-width="1.35"/>
         <text x="${cdX}" y="${y+h/2+4.5}" text-anchor="middle" fill="${col}" font-family="JetBrains Mono" font-size="11.5" font-weight="700">${code}</text>
         <text x="${(divX+x+w)/2}" y="${y+h/2+4.5}" text-anchor="middle" fill="#1D1F21" font-size="12" font-weight="700">${lbl}</text>`;
     };
     const hArrow=(xA,xB,y,txt,dir,mId,col,pulse)=>{
       const x1=dir>0?xA:xB, x2=dir>0?xB:xA, mx=(xA+xB)/2;
-      return`<line class="${pulse?'flow-pulse':''}" x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="1.6" marker-end="url(#${mId})"/>${pill(mx,y,txt,col)}`;
+      return`<line class="${pulse?'flow-pulse':''}" x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="1.6" marker-end="url(#${mId})"/>${pill(mx,y,txt,col,'rgba(252,250,246,.96)',17)}`;
     };
 
     let out='';
     bands.forEach((b,bi)=>{
-      const by=8+bi*214, bh=202, pcx=495, pcy=by+110, pr=68;
-      out+=`<rect x="8" y="${by}" width="984" height="${bh}" rx="14" fill="${b.tint}" stroke="${b.col}" stroke-opacity=".35" stroke-width="1.4"/>
-        <text x="500" y="${by+21}" text-anchor="middle" fill="${b.col}" font-size="13.5" font-weight="900" letter-spacing=".04em">${b.title}</text>`;
-      // Left boxes + arrows
+      const by=8+bi*240, bh=228, pcx=510, pcy=by+124, pr=75;
+      out+=`<rect x="8" y="${by}" width="1004" height="${bh}" rx="14" fill="${b.tint}" stroke="${b.col}" stroke-opacity=".35" stroke-width="1.4"/>
+        <text x="510" y="${by+21}" text-anchor="middle" fill="${b.col}" font-size="13.5" font-weight="900" letter-spacing=".04em">${b.title}</text>`;
       b.left.forEach(item=>{
-        const ix=26, iw=184, iy=by+item.y, ih=item.h;
+        const ix=26, iw=186, iy=by+item.y, ih=item.h;
         out+=item.kind==='ds'?ds(ix,iy,iw,ih,item.code,item.lbl,item.rep,b.col):ent(ix,iy,iw,ih,item.lbl,item.rep,item.col||b.col);
         item.flows.forEach(f=>{
-          const fy=by+f.y, dx=Math.sqrt(Math.max(400,pr*pr-(fy-pcy)*(fy-pcy)));
+          const fy=by+f.y, dy=fy-pcy, dx=Math.sqrt(Math.max(400,pr*pr-dy*dy));
           out+=hArrow(ix+iw,pcx-dx-3,fy,f.txt,f.dir,prefix+'-'+f.mk,f.col,f.pulse);
         });
       });
-      // Right boxes + arrows
       b.right.forEach(item=>{
-        const ix=790, iw=184, iy=by+item.y, ih=item.h;
+        const ix=808, iw=186, iy=by+item.y, ih=item.h;
         out+=item.kind==='ds'?ds(ix,iy,iw,ih,item.code,item.lbl,item.rep,b.col):ent(ix,iy,iw,ih,item.lbl,item.rep,item.col||b.col);
         item.flows.forEach(f=>{
-          const fy=by+f.y, dx=Math.sqrt(Math.max(400,pr*pr-(fy-pcy)*(fy-pcy)));
+          const fy=by+f.y, dy=fy-pcy, dx=Math.sqrt(Math.max(400,pr*pr-dy*dy));
           out+=hArrow(pcx+dx+3,ix,fy,f.txt,f.dir,prefix+'-'+f.mk,f.col,f.pulse);
         });
       });
-      // Process circle
-      out+=`<circle cx="${pcx}" cy="${pcy}" r="${pr}" fill="rgba(252,250,246,.96)" stroke="${b.col}" stroke-width="2.5"/>
-        <text x="${pcx}" y="${b.l2?pcy-16:pcy-8}" text-anchor="middle" fill="${b.col}" font-family="JetBrains Mono" font-size="14" font-weight="700">${b.no}</text>
+      out+=`<circle cx="${pcx}" cy="${pcy}" r="${pr}" fill="rgba(252,250,246,.97)" stroke="${b.col}" stroke-width="2.5"/>
+        <text x="${pcx}" y="${b.l2?pcy-17:pcy-8}" text-anchor="middle" fill="${b.col}" font-family="JetBrains Mono" font-size="14" font-weight="700">${b.no}</text>
         <text x="${pcx}" y="${b.l2?pcy+6:pcy+15}" text-anchor="middle" fill="#1D1F21" font-size="13.5" font-weight="900">${b.l1}</text>
-        ${b.l2?`<text x="${pcx}" y="${pcy+26}" text-anchor="middle" fill="#1D1F21" font-size="13.5" font-weight="900">${b.l2}</text>`:''}`;
+        ${b.l2?`<text x="${pcx}" y="${pcy+27}" text-anchor="middle" fill="#1D1F21" font-size="13.5" font-weight="900">${b.l2}</text>`:''}`;
     });
-    out+=`<text x="986" y="655" text-anchor="end" fill="#5E6165" font-size="10.8">* 與斜線／雙豎線依 DFD Rule T 標示重複符號（同一外部實體／資料儲存在圖中重複出現）</text>`;
-    return`<svg viewBox="0 0 1000 664">${defs}${out}</svg><span class="diag-hint">🔍 點擊向量放大</span>`;
+    out+=`<text x="1008" y="732" text-anchor="end" fill="#5E6165" font-size="10.8">* 與斜線／雙豎線依 DFD Rule T 標示重複符號；D1–D6 右側開口為 SAD7 標準 Data Store 符號</text>`;
+    return`<svg viewBox="0 0 1020 742">${defs}${out}</svg><span class="diag-hint">🔍 點擊向量放大</span>`;
   }
 
   document.getElementById('dfd-l0a').innerHTML=buildLevel0('l0a',[
     {
       no:'1.0',l1:'驗證使用者身分',l2:'',title:'1.0 身分驗證',col:'#6C4F94',tint:'rgba(108,79,148,.075)',
-      left:[{kind:'ds',code:'D1',lbl:'使用者帳號資料庫',rep:0,y:90,h:40,flows:[{y:110,txt:'帳號權限資料',dir:1,mk:'pur',col:'#6C4F94',pulse:0}]}],
+      left:[{kind:'ds',code:'D1',lbl:'使用者帳號資料庫',rep:0,y:102,h:44,flows:[{y:124,txt:'帳號權限資料',dir:1,mk:'pur',col:'#6C4F94',pulse:0}]}],
       right:[
-        {kind:'ent',lbl:'學生*',rep:1,col:'#2B6A94',y:36,h:42,flows:[{y:49,txt:'登入資訊',dir:-1,mk:'in',col:'#2B6A94',pulse:0},{y:67,txt:'驗證結果',dir:1,mk:'out',col:'#2D7A5B',pulse:1}]},
-        {kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:88,h:42,flows:[{y:101,txt:'登入資訊',dir:-1,mk:'alt',col:'#B56D25',pulse:0},{y:119,txt:'驗證結果',dir:1,mk:'out',col:'#2D7A5B',pulse:0}]},
-        {kind:'ent',lbl:'維修人員*',rep:1,col:'#2D7A5B',y:140,h:42,flows:[{y:153,txt:'登入資訊',dir:-1,mk:'out',col:'#2D7A5B',pulse:0},{y:171,txt:'驗證結果',dir:1,mk:'out',col:'#2D7A5B',pulse:0}]}
+        {kind:'ent',lbl:'學生*',rep:1,col:'#2B6A94',y:36,h:50,flows:[{y:49,txt:'登入資訊',dir:-1,mk:'in',col:'#2B6A94',pulse:0},{y:73,txt:'驗證結果',dir:1,mk:'out',col:'#2D7A5B',pulse:1}]},
+        {kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:99,h:50,flows:[{y:112,txt:'登入資訊',dir:-1,mk:'alt',col:'#B56D25',pulse:0},{y:136,txt:'驗證結果',dir:1,mk:'out',col:'#2D7A5B',pulse:0}]},
+        {kind:'ent',lbl:'維修人員*',rep:1,col:'#2D7A5B',y:162,h:50,flows:[{y:175,txt:'登入資訊',dir:-1,mk:'out',col:'#2D7A5B',pulse:0},{y:199,txt:'驗證結果',dir:1,mk:'out',col:'#2D7A5B',pulse:0}]}
       ]
     },
     {
       no:'6.0',l1:'提供智慧推薦',l2:'與洗程指南',title:'6.0 智慧推薦與永續指南（創新核心）',col:'#247B6A',tint:'rgba(36,123,106,.08)',
       left:[
-        {kind:'ds',code:'D6',lbl:'洗程指南資料庫',rep:0,y:40,h:40,flows:[{y:52,txt:'洗程與永續建議規則',dir:1,mk:'out',col:'#247B6A',pulse:0},{y:70,txt:'更新後洗程規則',dir:-1,mk:'alt',col:'#B56D25',pulse:0}]},
-        {kind:'ds',code:'D3',lbl:'預約紀錄資料庫*',rep:1,y:92,h:38,flows:[{y:111,txt:'歷史預約數據',dir:1,mk:'in',col:'#2B6A94',pulse:0}]},
-        {kind:'ds',code:'D2',lbl:'設備狀態資料庫*',rep:1,y:142,h:38,flows:[{y:161,txt:'設備即時狀態',dir:1,mk:'in',col:'#2B6A94',pulse:1}]}
+        {kind:'ds',code:'D6',lbl:'洗程指南資料庫',rep:0,y:40,h:50,flows:[{y:53,txt:'洗程與永續建議規則',dir:1,mk:'out',col:'#247B6A',pulse:0},{y:77,txt:'更新後洗程規則',dir:-1,mk:'alt',col:'#B56D25',pulse:0}]},
+        {kind:'ds',code:'D3',lbl:'預約紀錄資料庫*',rep:1,y:106,h:42,flows:[{y:127,txt:'歷史預約數據',dir:1,mk:'in',col:'#2B6A94',pulse:0}]},
+        {kind:'ds',code:'D2',lbl:'設備狀態資料庫*',rep:1,y:164,h:42,flows:[{y:185,txt:'設備即時狀態',dir:1,mk:'in',col:'#2B6A94',pulse:1}]}
       ],
       right:[
-        {kind:'ent',lbl:'學生*',rep:1,col:'#2B6A94',y:58,h:46,flows:[{y:72,txt:'個人行程與衣物類型',dir:-1,mk:'in',col:'#2B6A94',pulse:1},{y:92,txt:'推薦時段與洗程建議',dir:1,mk:'out',col:'#247B6A',pulse:1}]},
-        {kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:126,h:40,flows:[{y:146,txt:'洗程規則更新',dir:-1,mk:'alt',col:'#B56D25',pulse:0}]}
+        {kind:'ent',lbl:'學生*',rep:1,col:'#2B6A94',y:58,h:54,flows:[{y:73,txt:'個人行程與衣物類型',dir:-1,mk:'in',col:'#2B6A94',pulse:1},{y:97,txt:'推薦時段與洗程建議',dir:1,mk:'out',col:'#247B6A',pulse:1}]},
+        {kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:142,h:46,flows:[{y:165,txt:'洗程規則更新',dir:-1,mk:'alt',col:'#B56D25',pulse:0}]}
       ]
     },
     {
       no:'2.0',l1:'管理設備狀態',l2:'與預約',title:'2.0 狀態監控與預約排隊',col:'#B56D25',tint:'rgba(181,109,37,.08)',
       left:[
-        {kind:'ent',lbl:'學生*',rep:1,col:'#2B6A94',y:54,h:44,flows:[{y:67,txt:'預約與排隊請求',dir:1,mk:'in',col:'#2B6A94',pulse:1},{y:86,txt:'設備狀態與取衣通知',dir:-1,mk:'out',col:'#2D7A5B',pulse:0}]},
-        {kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:118,h:44,flows:[{y:131,txt:'移出衣物與機台釋放指令',dir:1,mk:'alt',col:'#B56D25',pulse:0},{y:150,txt:'逾時未取通知',dir:-1,mk:'red',col:'#B8463B',pulse:0}]}
+        {kind:'ent',lbl:'學生*',rep:1,col:'#2B6A94',y:52,h:54,flows:[{y:67,txt:'預約與排隊請求',dir:1,mk:'in',col:'#2B6A94',pulse:1},{y:91,txt:'設備狀態與取衣通知',dir:-1,mk:'out',col:'#2D7A5B',pulse:0}]},
+        {kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:134,h:54,flows:[{y:149,txt:'移出衣物與機台釋放指令',dir:1,mk:'alt',col:'#B56D25',pulse:0},{y:173,txt:'逾時未取通知',dir:-1,mk:'red',col:'#B8463B',pulse:0}]}
       ],
       right:[
-        {kind:'ds',code:'D2',lbl:'設備狀態資料庫*',rep:1,y:40,h:40,flows:[{y:51,txt:'設備即時狀態',dir:-1,mk:'in',col:'#2B6A94',pulse:0},{y:69,txt:'更新後設備狀態',dir:1,mk:'alt',col:'#B56D25',pulse:1}]},
-        {kind:'ds',code:'D3',lbl:'預約紀錄資料庫*',rep:1,y:92,h:40,flows:[{y:103,txt:'現有預約紀錄',dir:-1,mk:'in',col:'#2B6A94',pulse:0},{y:121,txt:'新預約與排隊紀錄',dir:1,mk:'alt',col:'#B56D25',pulse:0}]},
-        {kind:'ds',code:'D5',lbl:'社群貼文資料庫*',rep:1,y:144,h:38,flows:[{y:163,txt:'逾時衣物待領公告',dir:1,mk:'red',col:'#B8463B',pulse:0}]}
+        {kind:'ds',code:'D2',lbl:'設備狀態資料庫*',rep:1,y:38,h:50,flows:[{y:51,txt:'設備即時狀態',dir:-1,mk:'in',col:'#2B6A94',pulse:0},{y:75,txt:'更新後設備狀態',dir:1,mk:'alt',col:'#B56D25',pulse:1}]},
+        {kind:'ds',code:'D3',lbl:'預約紀錄資料庫*',rep:1,y:102,h:50,flows:[{y:115,txt:'現有預約紀錄',dir:-1,mk:'in',col:'#2B6A94',pulse:0},{y:139,txt:'新預約與排隊紀錄',dir:1,mk:'alt',col:'#B56D25',pulse:0}]},
+        {kind:'ds',code:'D5',lbl:'社群貼文資料庫*',rep:1,y:168,h:42,flows:[{y:189,txt:'逾時衣物待領公告',dir:1,mk:'red',col:'#B8463B',pulse:0}]}
       ]
     }
   ]);
@@ -2473,172 +2467,181 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
     {
       no:'3.0',l1:'處理故障報修',l2:'與維修',title:'3.0 故障報修與派修追蹤',col:'#B8463B',tint:'rgba(184,70,59,.075)',
       left:[
-        {kind:'ent',lbl:'學生*',rep:1,col:'#2B6A94',y:60,h:40,flows:[{y:80,txt:'故障報修單',dir:1,mk:'red',col:'#B8463B',pulse:1}]},
-        {kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:118,h:44,flows:[{y:131,txt:'派工指令',dir:1,mk:'alt',col:'#B56D25',pulse:0},{y:150,txt:'故障報修與結案通知',dir:-1,mk:'out',col:'#2D7A5B',pulse:0}]}
+        {kind:'ent',lbl:'學生*',rep:1,col:'#2B6A94',y:62,h:46,flows:[{y:85,txt:'故障報修單',dir:1,mk:'red',col:'#B8463B',pulse:1}]},
+        {kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:134,h:54,flows:[{y:149,txt:'派工指令',dir:1,mk:'alt',col:'#B56D25',pulse:0},{y:173,txt:'故障報修與結案通知',dir:-1,mk:'out',col:'#2D7A5B',pulse:0}]}
       ],
       right:[
-        {kind:'ds',code:'D4',lbl:'維修紀錄資料庫*',rep:1,y:32,h:34,flows:[{y:49,txt:'維修紀錄資料',dir:1,mk:'red',col:'#B8463B',pulse:0}]},
-        {kind:'ent',lbl:'維修人員*',rep:1,col:'#2D7A5B',y:72,h:40,flows:[{y:83,txt:'維修進度與結果',dir:-1,mk:'out',col:'#2D7A5B',pulse:0},{y:101,txt:'故障派單通知',dir:1,mk:'red',col:'#B8463B',pulse:1}]},
-        {kind:'ds',code:'D2',lbl:'設備狀態資料庫*',rep:1,y:118,h:34,flows:[{y:135,txt:'設備故障／修復狀態',dir:1,mk:'alt',col:'#B56D25',pulse:0}]},
-        {kind:'ds',code:'D5',lbl:'社群貼文資料庫*',rep:1,y:158,h:34,flows:[{y:175,txt:'自動停用與恢復公告',dir:1,mk:'pur',col:'#6C4F94',pulse:0}]}
+        {kind:'ds',code:'D4',lbl:'維修紀錄資料庫*',rep:1,y:34,h:36,flows:[{y:52,txt:'維修紀錄資料',dir:1,mk:'red',col:'#B8463B',pulse:0}]},
+        {kind:'ent',lbl:'維修人員*',rep:1,col:'#2D7A5B',y:78,h:50,flows:[{y:91,txt:'維修進度與結果',dir:-1,mk:'out',col:'#2D7A5B',pulse:0},{y:115,txt:'故障派單通知',dir:1,mk:'red',col:'#B8463B',pulse:1}]},
+        {kind:'ds',code:'D2',lbl:'設備狀態資料庫*',rep:1,y:136,h:34,flows:[{y:153,txt:'設備故障／修復狀態',dir:1,mk:'alt',col:'#B56D25',pulse:0}]},
+        {kind:'ds',code:'D5',lbl:'社群貼文資料庫*',rep:1,y:178,h:34,flows:[{y:195,txt:'自動停用與恢復公告',dir:1,mk:'pur',col:'#6C4F94',pulse:0}]}
       ]
     },
     {
       no:'4.0',l1:'管理社群貼文',l2:'與公告',title:'4.0 社群公告與失物協尋',col:'#2D7A5B',tint:'rgba(45,122,91,.08)',
-      left:[{kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:90,h:42,flows:[{y:111,txt:'社群公告與管理指令',dir:1,mk:'alt',col:'#B56D25',pulse:0}]}],
+      left:[{kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:100,h:48,flows:[{y:124,txt:'社群公告與管理指令',dir:1,mk:'alt',col:'#B56D25',pulse:0}]}],
       right:[
-        {kind:'ent',lbl:'學生*',rep:1,col:'#2B6A94',y:54,h:44,flows:[{y:67,txt:'社群貼文與回覆',dir:-1,mk:'in',col:'#2B6A94',pulse:1},{y:86,txt:'社群公告與失物資訊',dir:1,mk:'out',col:'#2D7A5B',pulse:0}]},
-        {kind:'ds',code:'D5',lbl:'社群貼文資料庫*',rep:1,y:118,h:44,flows:[{y:131,txt:'既有貼文與公告資料',dir:-1,mk:'in',col:'#2B6A94',pulse:0},{y:150,txt:'更新後貼文與公告',dir:1,mk:'out',col:'#2D7A5B',pulse:1}]}
+        {kind:'ent',lbl:'學生*',rep:1,col:'#2B6A94',y:52,h:54,flows:[{y:67,txt:'社群貼文與回覆',dir:-1,mk:'in',col:'#2B6A94',pulse:1},{y:91,txt:'社群公告與失物資訊',dir:1,mk:'out',col:'#2D7A5B',pulse:0}]},
+        {kind:'ds',code:'D5',lbl:'社群貼文資料庫*',rep:1,y:134,h:54,flows:[{y:149,txt:'既有貼文與公告資料',dir:-1,mk:'in',col:'#2B6A94',pulse:0},{y:173,txt:'更新後貼文與公告',dir:1,mk:'out',col:'#2D7A5B',pulse:1}]}
       ]
     },
     {
       no:'5.0',l1:'產生營運與',l2:'效率報表',title:'5.0 營運數據與使用率報表',col:'#B57D28',tint:'rgba(181,125,40,.08)',
       left:[
-        {kind:'ds',code:'D4',lbl:'維修紀錄資料庫*',rep:1,y:42,h:38,flows:[{y:61,txt:'維修統計資料',dir:1,mk:'red',col:'#B8463B',pulse:0}]},
-        {kind:'ds',code:'D3',lbl:'預約紀錄資料庫*',rep:1,y:92,h:38,flows:[{y:111,txt:'歷史預約數據',dir:1,mk:'in',col:'#2B6A94',pulse:0}]},
-        {kind:'ds',code:'D2',lbl:'設備狀態資料庫*',rep:1,y:142,h:38,flows:[{y:161,txt:'設備使用狀態',dir:1,mk:'out',col:'#2D7A5B',pulse:0}]}
+        {kind:'ds',code:'D4',lbl:'維修紀錄資料庫*',rep:1,y:44,h:42,flows:[{y:65,txt:'維修統計資料',dir:1,mk:'red',col:'#B8463B',pulse:0}]},
+        {kind:'ds',code:'D3',lbl:'預約紀錄資料庫*',rep:1,y:102,h:42,flows:[{y:123,txt:'歷史預約數據',dir:1,mk:'in',col:'#2B6A94',pulse:0}]},
+        {kind:'ds',code:'D2',lbl:'設備狀態資料庫*',rep:1,y:160,h:42,flows:[{y:181,txt:'設備使用狀態',dir:1,mk:'out',col:'#2D7A5B',pulse:0}]}
       ],
-      right:[{kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:90,h:44,flows:[{y:112,txt:'營運數據與使用率報表',dir:1,mk:'alt',col:'#B56D25',pulse:1}]}]
+      right:[{kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:100,h:48,flows:[{y:124,txt:'營運數據與使用率報表',dir:1,mk:'alt',col:'#B56D25',pulse:1}]}]
     }
   ]);
 })();
 
-/* 4.4 Slide 7: 新版正式雙 UML 活動圖（Activity 1 兩欄完整流程 ＋ Activity 2 水平四泳道）透明流動向量版 */
+/* 4.4 Slide 7: 新版正式雙 UML 活動圖（100% 零遮擋零缺角：擴大標籤間隙＋精準分層繪製） */
 (function renderNewActivities(){
   const mk=(id,col)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M0 1.4L9.2 5L0 8.6z" fill="${col}"/></marker>`;
-  const act=(cx,cy,w,h,t1,t2,fill='rgba(252,250,246,.92)',st='#2B4A5E')=>{
+  const act=(cx,cy,w,h,t1,t2,fill='rgba(252,250,246,.94)',st='#2B4A5E')=>{
     const x=cx-w/2, y=cy-h/2;
-    return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${st}" stroke-width="1.65"/>
+    return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${st}" stroke-width="1.7"/>
       <text x="${cx}" y="${t2?cy-3:cy+4.5}" text-anchor="middle" fill="#1D1F21" font-size="11.8" font-weight="700">${t1}</text>
       ${t2?`<text x="${cx}" y="${cy+13}" text-anchor="middle" fill="#464E54" font-size="11" font-weight="600">${t2}</text>`:''}`;
   };
-  const dia=(cx,cy,rx,ry,t1,t2,fill='rgba(248,236,214,.94)',st='#B5722B')=>`<polygon points="${cx},${cy-ry} ${cx+rx},${cy} ${cx},${cy+ry} ${cx-rx},${cy}" fill="${fill}" stroke="${st}" stroke-width="1.7"/>
+  const dia=(cx,cy,rx,ry,t1,t2,fill='rgba(248,236,214,.95)',st='#B5722B')=>`<polygon points="${cx},${cy-ry} ${cx+rx},${cy} ${cx},${cy+ry} ${cx-rx},${cy}" fill="${fill}" stroke="${st}" stroke-width="1.75"/>
     <text x="${cx}" y="${t2?cy-2:cy+4}" text-anchor="middle" fill="#1D1F21" font-size="11" font-weight="700">${t1}</text>
     ${t2?`<text x="${cx}" y="${cy+13}" text-anchor="middle" fill="#1D1F21" font-size="11" font-weight="700">${t2}</text>`:''}`;
-  const mrg=(cx,cy)=>`<polygon points="${cx},${cy-17} ${cx+19},${cy} ${cx},${cy+17} ${cx-19},${cy}" fill="rgba(252,250,246,.95)" stroke="#334149" stroke-width="1.7"/>`;
+  const mrg=(cx,cy)=>`<polygon points="${cx},${cy-16} ${cx+18},${cy} ${cx},${cy+16} ${cx-18},${cy}" fill="rgba(252,250,246,.96)" stroke="#334149" stroke-width="1.7"/>`;
   const end=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="13" fill="none" stroke="#232527" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="8" fill="#232527"/>`;
   const tag=(x,y,txt,col='#334149')=>{
-    const w=txt.length*10.2+10;
-    return`<rect x="${(x-w/2).toFixed(1)}" y="${(y-8.5).toFixed(1)}" width="${w.toFixed(1)}" height="17" rx="4" fill="rgba(250,247,241,.94)"/>
+    const w=txt.length*9.8+10;
+    return`<rect x="${(x-w/2).toFixed(1)}" y="${(y-8.5).toFixed(1)}" width="${w.toFixed(1)}" height="17" rx="4.5" fill="rgba(250,247,241,.96)"/>
       <text x="${x}" y="${y+3.5}" text-anchor="middle" fill="${col}" font-size="10.2" font-weight="700">${txt}</text>`;
   };
 
-  /* Activity Diagram 1: 智慧推薦、行程比對與預約洗衣（完全對應上傳圖兩欄結構） */
+  /* Activity Diagram 1: 寬螢幕橫向雙層流 (1380x582，完美撐滿 16:9 畫幅、字體大幅放大且零碰撞！) */
   const a1Defs=`<defs>${mk('a1-d','#334149')}${mk('a1-b','#2B6A94')}${mk('a1-g','#2D7A5B')}${mk('a1-a','#B5722B')}${mk('a1-r','#B8463B')}</defs>`;
-  document.getElementById('act-1').innerHTML=`<svg viewBox="0 0 1160 770">${a1Defs}
-    <!-- 左欄：登入、智慧推薦與行程比對 -->
-    <circle cx="168" cy="24" r="11" fill="#232527"/>
-    <line x1="168" y1="35" x2="168" y2="54" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${act(168,80,174,48,'登入系統並進入','洗衣看板','rgba(227,240,248,.92)','#2B6A94')}
-    <line x1="168" y1="104" x2="168" y2="124" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${dia(168,162,74,36,'是否使用智慧推薦','與洗程助手?')}
-    <line x1="242" y1="162" x2="404" y2="162" stroke="#5A6A74" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${tag(322,162,'[否]','#5A6A74')}
-    ${act(496,162,178,48,'直接查看即時','機台狀態','rgba(232,240,245,.9)','#4A6B82')}
-    <line x1="496" y1="186" x2="496" y2="412" stroke="#5A6A74" stroke-width="1.65" marker-end="url(#a1-d)"/>
+  document.getElementById('act-1').innerHTML=`<svg viewBox="0 0 1380 582">${a1Defs}
+    <!-- 上層：登入、智慧推薦、行程衝突比對與時段匯流 -->
+    <circle cx="24" cy="108" r="10.5" fill="#232527"/>
+    <line x1="34.5" y1="108" x2="47" y2="108" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${act(116,108,134,48,'登入系統並進入','洗衣看板','rgba(227,240,248,.94)','#2B6A94')}
+    <line x1="183" y1="108" x2="200" y2="108" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${dia(268,108,66,34,'是否使用智慧推薦','與洗程助手?')}
 
-    <line x1="168" y1="198" x2="168" y2="226" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a1-b)"/>
-    ${tag(168,211,'[是]','#2B6A94')}
-    ${act(168,252,188,48,'輸入個人空閒／出門時間','與衣物類型','rgba(252,250,246,.94)','#2B6A94')}
-    <line x1="168" y1="276" x2="168" y2="298" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a1-b)"/>
-    ${act(168,324,188,48,'系統預測空閒時段','並比對個人行程','rgba(252,250,246,.94)','#2B6A94')}
-    <line x1="168" y1="348" x2="168" y2="372" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a1-b)"/>
-    ${dia(168,412,74,38,'時間是否足夠','完成洗衣?')}
+    <!-- [否] 頂部捷徑 -->
+    <path d="M268 74 V32 H540" fill="none" stroke="#5A6A74" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${tag(404,32,'[否]','#5A6A74')}
+    ${act(626,32,166,38,'直接查看即時機台狀態','','rgba(232,240,245,.92)','#4A6B82')}
+    <path d="M709 32 H1200 V90" fill="none" stroke="#5A6A74" stroke-width="1.7" marker-end="url(#a1-d)"/>
 
-    <path d="M242 412 H356 V440" fill="none" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${tag(298,412,'[時間足夠]','#2D7A5B')}
-    ${act(356,466,174,48,'顯示推薦時段與','個人化永續洗程建議','rgba(227,242,235,.94)','#2D7A5B')}
-    <path d="M443 466 H496 V448" fill="none" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    <!-- [是] 主動線：輸入行程 -> 預測比對 -> 時間足夠? -->
+    <line x1="334" y1="108" x2="392" y2="108" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a1-b)"/>
+    ${tag(362,108,'[是]','#2B6A94')}
+    ${act(472,108,156,48,'輸入個人空閒／出門','時間與衣物類型','rgba(252,250,246,.95)','#2B6A94')}
+    <line x1="550" y1="108" x2="569" y2="108" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a1-b)"/>
+    ${act(646,108,150,48,'系統預測空閒時段','並比對個人行程','rgba(252,250,246,.95)','#2B6A94')}
+    <line x1="721" y1="108" x2="738" y2="108" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a1-b)"/>
+    ${dia(802,108,62,34,'時間是否足夠','完成洗衣?')}
 
-    <line x1="168" y1="450" x2="168" y2="484" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
-    ${tag(168,466,'[時間不足]','#B8463B')}
-    ${act(168,510,188,48,'顯示行程衝突警示','並推薦其他時段','rgba(249,232,229,.94)','#B8463B')}
-    <line x1="168" y1="534" x2="168" y2="562" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
-    ${dia(168,600,66,36,'是否接受','其他時段?')}
-    <line x1="168" y1="636" x2="168" y2="682" stroke="#5A6A74" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${tag(168,658,'[否]','#5A6A74')}
-    ${end(168,698)}
-    <path d="M234 600 H496 V450" fill="none" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${tag(372,600,'[是]','#2D7A5B')}
+    <!-- [時間足夠] -> 推薦洗程 -> Merge M1 -->
+    <line x1="864" y1="108" x2="962" y2="108" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${tag(912,108,'[時間足夠]','#2D7A5B')}
+    ${act(1046,108,164,48,'顯示推薦時段與','個人化永續洗程建議','rgba(227,242,235,.95)','#2D7A5B')}
+    <line x1="1128" y1="108" x2="1179" y2="108" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
 
-    ${mrg(496,431)}
+    <!-- [時間不足] -> 衝突警示 -> 是否接受其他時段? -->
+    <line x1="802" y1="142" x2="802" y2="183" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
+    ${tag(802,163,'[時間不足]','#B8463B')}
+    ${act(802,208,166,46,'顯示行程衝突警示','並推薦其他時段','rgba(249,232,229,.95)','#B8463B')}
+    <line x1="885" y1="208" x2="952" y2="208" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
+    ${dia(1012,208,58,30,'是否接受','其他時段?')}
+    <path d="M1012 178 V155 H1200 V126" fill="none" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${tag(1106,155,'[是]','#2D7A5B')}
+    <line x1="1070" y1="208" x2="1169" y2="208" stroke="#5A6A74" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${tag(1120,208,'[否]','#5A6A74')}
+    ${end(1184,208)}
 
-    <!-- 跨欄流動連接橋（左欄跑完接右欄上方） -->
-    <path class="flow-pulse" d="M515 431 H586 V24 H768 V50" fill="none" stroke="#2B6A94" stroke-width="2" marker-end="url(#a1-b)"/>
+    ${mrg(1200,108)}
 
-    <!-- 右欄：預約、Fork/Join 平行同步、報到取衣與逾時 10/20 分 -->
-    ${act(768,76,178,48,'選擇機台與時段','並提交預約','#233038','#233038').replace('fill="#1D1F21"','fill="#FAF7F1"').replace('fill="#464E54"','fill="#DDD0BC"')}
-    <line x1="768" y1="100" x2="768" y2="122" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${dia(768,160,72,36,'目標機台目前','是否空閒?')}
-    <line x1="840" y1="160" x2="906" y2="160" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
-    ${tag(872,160,'[已被占用]','#B5722B')}
-    ${act(1004,160,190,48,'加入候補排隊名單','並等待空機釋出通知','rgba(250,240,224,.94)','#B5722B')}
-    <path class="flow-pulse" d="M1004 184 V232 H790" fill="none" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
-    <line x1="768" y1="196" x2="768" y2="213" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${tag(768,205,'[空閒]','#2D7A5B')}
-    ${mrg(768,232)}
-    <line x1="768" y1="249" x2="768" y2="269" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    <!-- 上層 → 下層流動連接橋 -->
+    <path class="flow-pulse" d="M1218 108 H1330 V266 H88 V310" fill="none" stroke="#2B6A94" stroke-width="2" marker-end="url(#a1-b)"/>
 
-    <!-- Fork / Join 水平同步條 -->
-    <rect x="646" y="272" width="244" height="6" rx="3" fill="#232527"/>
-    <line x1="696" y1="278" x2="696" y2="298" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
-    <line x1="844" y1="278" x2="844" y2="298" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
-    ${act(696,324,148,48,'系統更新機台狀態為','「已預約／使用中」','rgba(227,240,248,.94)','#2B6A94')}
-    ${act(844,324,136,48,'系統發送預約成功','與報到提醒','rgba(227,240,248,.94)','#2B6A94')}
-    <line x1="696" y1="348" x2="696" y2="369" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
-    <line x1="844" y1="348" x2="844" y2="369" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
-    <rect x="646" y="372" width="244" height="6" rx="3" fill="#232527"/>
+    <!-- 下層：預約提交 -> 空閒/候補 -> 垂直 Fork/Join -> 報到通知 -> 取衣與逾時 10/20 分 -->
+    ${act(88,336,144,48,'選擇機台與時段','並提交預約','#233038','#233038').replace('fill="#1D1F21"','fill="#FAF7F1"').replace('fill="#464E54"','fill="#DDD0BC"')}
+    <line x1="160" y1="336" x2="178" y2="336" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${dia(240,336,60,34,'目標機台目前','是否空閒?')}
 
-    <line x1="768" y1="378" x2="768" y2="398" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${act(768,422,184,42,'現場報到並啟動洗衣','','rgba(252,250,246,.94)','#334149')}
-    <line x1="768" y1="443" x2="768" y2="462" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${act(768,488,184,48,'結束前 5 分鐘與完成時','發送取衣通知','rgba(252,250,246,.94)','#2B6A94')}
-    <line x1="768" y1="512" x2="768" y2="532" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${dia(768,568,72,34,'是否於期限內','完成取衣?')}
+    <line x1="240" y1="370" x2="240" y2="429" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
+    ${tag(240,399,'[已被占用]','#B5722B')}
+    ${act(240,454,178,46,'加入候補排隊名單','並等待空機釋出通知','rgba(250,240,224,.95)','#B5722B')}
+    <path class="flow-pulse" d="M329 454 H394 V354" fill="none" stroke="#B5722B" stroke-width="1.75" marker-end="url(#a1-a)"/>
 
-    <line x1="768" y1="602" x2="768" y2="628" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${tag(768,615,'[準時取衣]','#2D7A5B')}
-    ${mrg(768,647)}
-    <line x1="768" y1="664" x2="768" y2="682" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${act(768,705,174,40,'確認取衣並釋放機台','','rgba(227,242,235,.94)','#2D7A5B')}
-    <line x1="768" y1="725" x2="768" y2="740" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${end(768,754)}
+    <line x1="300" y1="336" x2="374" y2="336" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${tag(338,336,'[空閒]','#2D7A5B')}
+    ${mrg(394,336)}
+    <line x1="412" y1="336" x2="431" y2="336" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
 
-    <line x1="840" y1="568" x2="914" y2="568" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
-    ${tag(876,568,'[逾時 10 分鐘]','#B5722B')}
-    ${act(996,568,160,40,'發送第一次逾時提醒','','rgba(250,240,224,.94)','#B5722B')}
-    <line x1="996" y1="588" x2="996" y2="611" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
-    ${dia(996,647,76,34,'是否於 20 分鐘內','取衣?')}
-    <line x1="920" y1="647" x2="789" y2="647" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${tag(854,647,'[已取衣]','#2D7A5B')}
-    <line x1="996" y1="681" x2="996" y2="700" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
-    ${tag(996,691,'[逾時 20 分鐘仍未取]','#B8463B')}
-    ${act(996,730,196,52,'發送第二次提醒並通知宿管員','移出衣物、釋放機台並發待領公告','rgba(249,232,229,.94)','#B8463B')}
-    <line x1="1094" y1="730" x2="1116" y2="730" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${end(1132,730)}
+    <!-- 垂直 Fork / Join 平行同步條 -->
+    <rect x="434" y="282" width="6" height="108" rx="3" fill="#232527"/>
+    <line x1="440" y1="306" x2="450" y2="306" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
+    <line x1="440" y1="366" x2="450" y2="366" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
+    ${act(524,306,144,44,'系統更新機台狀態為','「已預約／使用中」','rgba(227,240,248,.95)','#2B6A94')}
+    ${act(524,366,144,44,'系統發送預約成功','與報到提醒','rgba(227,240,248,.95)','#2B6A94')}
+    <line x1="596" y1="306" x2="611" y2="306" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
+    <line x1="596" y1="366" x2="611" y2="366" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
+    <rect x="614" y="282" width="6" height="108" rx="3" fill="#232527"/>
+
+    <line x1="620" y1="336" x2="630" y2="336" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${act(698,336,132,44,'現場報到並啟動洗衣','','rgba(252,250,246,.95)','#334149')}
+    <line x1="764" y1="336" x2="778" y2="336" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${act(854,336,148,48,'結束前 5 分鐘與完成時','發送取衣通知','rgba(252,250,246,.95)','#2B6A94')}
+    <line x1="928" y1="336" x2="948" y2="336" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${dia(1010,336,60,34,'是否於期限內','完成取衣?')}
+
+    <!-- [準時取衣] -> Merge M3 -> 釋放機台 -> End -->
+    <line x1="1070" y1="336" x2="1164" y2="336" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${tag(1117,336,'[準時取衣]','#2D7A5B')}
+    ${mrg(1184,336)}
+    <line x1="1202" y1="336" x2="1213" y2="336" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${act(1274,336,118,44,'確認取衣並','釋放機台','rgba(227,242,235,.95)','#2D7A5B')}
+    <line x1="1333" y1="336" x2="1344" y2="336" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${end(1360,336)}
+
+    <!-- [逾時 10 分鐘] -> 第一次提醒 -> 是否於 20 分鐘內取衣? -> 宿管移待領籃 -->
+    <line x1="1010" y1="370" x2="1010" y2="421" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
+    ${tag(1010,396,'[逾時 10 分鐘]','#B5722B')}
+    ${act(1010,444,146,42,'發送第一次逾時提醒','','rgba(250,240,224,.95)','#B5722B')}
+    <line x1="1083" y1="444" x2="1114" y2="444" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
+    ${dia(1184,444,68,32,'是否於 20 分鐘內','取衣?')}
+    <line x1="1184" y1="412" x2="1184" y2="354" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${tag(1184,383,'[已取衣]','#2D7A5B')}
+    <line x1="1184" y1="476" x2="1184" y2="522" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
+    ${tag(1184,499,'[逾時 20 分鐘仍未取]','#B8463B')}
+    ${act(1184,548,236,48,'發送第二次提醒並通知宿管員','移出衣物、釋放機台並發待領公告','rgba(249,232,229,.95)','#B8463B')}
+    <line x1="1302" y1="548" x2="1328" y2="548" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${end(1344,548)}
   </svg><span class="diag-hint">🔍 點擊向量放大</span>`;
 
-  /* Activity Diagram 2: 故障報修與派修追蹤（完全對應上傳圖水平四泳道＋雙三軌 Fork/Join） */
+  /* Activity Diagram 2: viewBox 1260x590 — 擴大 Lane 4 間距，[可修復] 與 [無法立即修復] 零遮擋零缺角！ */
   const a2Defs=`<defs>${mk('a2-d','#334149')}${mk('a2-b','#2B6A94')}${mk('a2-g','#2D7A5B')}${mk('a2-a','#B5722B')}${mk('a2-r','#B8463B')}</defs>`;
   const lanes=[
     {lbl:['學','生'],y:8,h:92,bg:'rgba(43,106,148,.07)',hd:'rgba(43,106,148,.16)',col:'#1F5578'},
     {lbl:['系','統'],y:100,h:186,bg:'rgba(82,98,128,.06)',hd:'rgba(82,98,128,.15)',col:'#364863'},
-    {lbl:['宿','管','員'],y:286,h:90,bg:'rgba(181,114,43,.07)',hd:'rgba(181,114,43,.16)',col:'#8A5319'},
-    {lbl:['維','修','人','員'],y:376,h:162,bg:'rgba(45,122,91,.07)',hd:'rgba(45,122,91,.16)',col:'#1F5E44'}
+    {lbl:['宿','管','員'],y:286,h:92,bg:'rgba(181,114,43,.07)',hd:'rgba(181,114,43,.16)',col:'#8A5319'},
+    {lbl:['維','修','人','員'],y:378,h:202,bg:'rgba(45,122,91,.07)',hd:'rgba(45,122,91,.16)',col:'#1F5E44'}
   ];
   let laneSvg='';
   lanes.forEach(l=>{
     const ly=l.y+l.h/2-(l.lbl.length-1)*10;
     const chars=l.lbl.map((c,ci)=>`<text x="29" y="${ly+ci*20+4}" text-anchor="middle" fill="${l.col}" font-size="14" font-weight="900">${c}</text>`).join('');
-    laneSvg+=`<rect x="8" y="${l.y}" width="1144" height="${l.h}" fill="${l.bg}" stroke="rgba(42,50,56,.26)" stroke-width="1.2"/>
+    laneSvg+=`<rect x="8" y="${l.y}" width="1244" height="${l.h}" fill="${l.bg}" stroke="rgba(42,50,56,.26)" stroke-width="1.2"/>
       <rect x="8" y="${l.y}" width="42" height="${l.h}" fill="${l.hd}" stroke="rgba(42,50,56,.26)" stroke-width="1.2"/>${chars}`;
   });
 
-  document.getElementById('act-2').innerHTML=`<svg viewBox="0 0 1160 548">${a2Defs}${laneSvg}
+  document.getElementById('act-2').innerHTML=`<svg viewBox="0 0 1260 590">${a2Defs}${laneSvg}
     <!-- Lane 1: 學生 -->
     <circle cx="80" cy="54" r="11" fill="#232527"/>
     <line x1="91" y1="54" x2="112" y2="54" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a2-b)"/>
-    ${act(190,54,152,48,'掃描／選擇異常機台','並提交故障報修單','rgba(249,232,229,.94)','#B8463B')}
+    ${act(190,54,152,48,'掃描／選擇異常機台','並提交故障報修單','rgba(249,232,229,.95)','#B8463B')}
     <path class="flow-pulse" d="M266 54 H284 V193 H298" fill="none" stroke="#B8463B" stroke-width="1.8" marker-end="url(#a2-r)"/>
 
     <!-- Lane 2 Left: 系統三軌 Fork / Join -->
@@ -2646,58 +2649,58 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
     <line x1="307" y1="138" x2="328" y2="138" stroke="#B8463B" stroke-width="1.6" marker-end="url(#a2-r)"/>
     <line x1="307" y1="193" x2="328" y2="193" stroke="#B5722B" stroke-width="1.6" marker-end="url(#a2-a)"/>
     <line x1="307" y1="248" x2="328" y2="248" stroke="#2B6A94" stroke-width="1.6" marker-end="url(#a2-b)"/>
-    ${act(402,138,144,40,'系統更新機台狀態為','「故障停用」','rgba(249,232,229,.94)','#B8463B')}
-    ${act(402,193,144,40,'系統自動發布','機台暫停使用公告','rgba(250,240,224,.94)','#B5722B')}
-    ${act(402,248,144,40,'建立維修工單','並通知宿管員','rgba(227,240,248,.94)','#2B6A94')}
+    ${act(402,138,144,40,'系統更新機台狀態為','「故障停用」','rgba(249,232,229,.95)','#B8463B')}
+    ${act(402,193,144,40,'系統自動發布','機台暫停使用公告','rgba(250,240,224,.95)','#B5722B')}
+    ${act(402,248,144,40,'建立維修工單','並通知宿管員','rgba(227,240,248,.95)','#2B6A94')}
     <line x1="474" y1="138" x2="496" y2="138" stroke="#334149" stroke-width="1.6" marker-end="url(#a2-d)"/>
     <line x1="474" y1="193" x2="496" y2="193" stroke="#334149" stroke-width="1.6" marker-end="url(#a2-d)"/>
     <line x1="474" y1="248" x2="496" y2="248" stroke="#334149" stroke-width="1.6" marker-end="url(#a2-d)"/>
     <rect x="499" y="116" width="6" height="154" rx="3" fill="#232527"/>
 
     <!-- Lane 3 Left: 宿管員派工 -->
-    <path d="M505 193 H538 V305" fill="none" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a2-a)"/>
-    ${act(538,331,158,46,'查看報修並指派','維修人員（派工）','rgba(250,240,224,.95)','#B5722B')}
-    <line x1="538" y1="354" x2="538" y2="399" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a2-a)"/>
+    <path d="M505 193 H538 V306" fill="none" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a2-a)"/>
+    ${act(538,332,158,46,'查看報修並指派','維修人員（派工）','rgba(250,240,224,.96)','#B5722B')}
+    <line x1="538" y1="355" x2="538" y2="413" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a2-a)"/>
 
-    <!-- Lane 4: 維修人員檢修與待料回圈 -->
-    ${mrg(538,418)}
-    <line x1="557" y1="418" x2="578" y2="418" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a2-g)"/>
-    ${act(642,418,124,46,'接收派單通知','並至現場檢修','rgba(227,242,235,.94)','#2D7A5B')}
-    <line x1="704" y1="418" x2="725" y2="418" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a2-g)"/>
-    ${dia(782,418,55,34,'現場是否可','立即修復？')}
-    <line x1="782" y1="452" x2="782" y2="478" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a2-a)"/>
-    ${tag(782,464,'[無法立即修復／需待料]','#B5722B')}
-    ${act(782,504,196,44,'更新進度為「待料中」','（系統發布等待零件公告）','rgba(250,240,224,.95)','#B5722B')}
-    <path class="flow-pulse" d="M684 504 H538 V437" fill="none" stroke="#B5722B" stroke-width="1.75" marker-end="url(#a2-a)"/>
-    ${tag(608,504,'[零件到貨，再次檢修]','#B5722B')}
+    <!-- Lane 4: 維修人員檢修與待料回圈（擴大間距，[可修復] 零碰框！） -->
+    ${mrg(538,432)}
+    <line x1="556" y1="432" x2="578" y2="432" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a2-g)"/>
+    ${act(642,432,124,46,'接收派單通知','並至現場檢修','rgba(227,242,235,.95)','#2D7A5B')}
+    <line x1="704" y1="432" x2="725" y2="432" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a2-g)"/>
+    ${dia(782,432,55,34,'現場是否可','立即修復？')}
+    <line x1="782" y1="466" x2="782" y2="516" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a2-a)"/>
+    ${tag(782,491,'[無法立即修復／需待料]','#B5722B')}
+    ${act(782,542,198,44,'更新進度為「待料中」','（系統發布等待零件公告）','rgba(250,240,224,.96)','#B5722B')}
+    <path class="flow-pulse" d="M683 542 H538 V451" fill="none" stroke="#B5722B" stroke-width="1.75" marker-end="url(#a2-a)"/>
+    ${tag(610,542,'[零件到貨，再次檢修]','#B5722B')}
 
-    <line x1="837" y1="418" x2="862" y2="418" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a2-g)"/>
-    ${tag(848,402,'[可修復]','#2D7A5B')}
-    ${act(930,418,132,46,'完成設備檢修並','回報修復結果','rgba(227,242,235,.95)','#2D7A5B')}
+    <line x1="837" y1="432" x2="928" y2="432" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a2-g)"/>
+    ${tag(882,432,'[可修復]','#2D7A5B')}
+    ${act(998,432,134,46,'完成設備檢修並','回報修復結果','rgba(227,242,235,.96)','#2D7A5B')}
 
     <!-- 回升至 Lane 2 Right: 系統三軌恢復與結案 -->
-    <path class="flow-pulse" d="M930 395 V360 H794 V193 H812" fill="none" stroke="#2D7A5B" stroke-width="1.8" marker-end="url(#a2-g)"/>
-    <rect x="815" y="116" width="6" height="154" rx="3" fill="#232527"/>
-    <line x1="821" y1="138" x2="840" y2="138" stroke="#2D7A5B" stroke-width="1.6" marker-end="url(#a2-g)"/>
-    <line x1="821" y1="193" x2="840" y2="193" stroke="#2B6A94" stroke-width="1.6" marker-end="url(#a2-b)"/>
-    <line x1="821" y1="248" x2="840" y2="248" stroke="#2D7A5B" stroke-width="1.6" marker-end="url(#a2-g)"/>
-    ${act(912,138,140,40,'系統恢復機台狀態為','「空閒可用」','rgba(227,242,235,.95)','#2D7A5B')}
-    ${act(912,193,140,40,'寫入維修紀錄','供管理報表統計','rgba(227,240,248,.95)','#2B6A94')}
-    ${act(912,248,140,40,'系統發布','恢復使用公告','rgba(227,242,235,.95)','#2D7A5B')}
-    <line x1="982" y1="138" x2="1001" y2="138" stroke="#334149" stroke-width="1.6" marker-end="url(#a2-d)"/>
-    <line x1="982" y1="193" x2="1001" y2="193" stroke="#334149" stroke-width="1.6" marker-end="url(#a2-d)"/>
-    <line x1="982" y1="248" x2="1001" y2="248" stroke="#334149" stroke-width="1.6" marker-end="url(#a2-d)"/>
-    <rect x="1004" y="116" width="6" height="154" rx="3" fill="#232527"/>
-    <line x1="1010" y1="193" x2="1032" y2="193" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a2-b)"/>
-    ${act(1088,193,108,48,'通知宿管員','維修進度','rgba(227,240,248,.95)','#2B6A94')}
-    <line x1="1088" y1="217" x2="1088" y2="305" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a2-a)"/>
-    ${act(1062,331,100,44,'檢視維修結果','','rgba(250,240,224,.95)','#B5722B')}
-    <line x1="1112" y1="331" x2="1123" y2="331" stroke="#334149" stroke-width="1.7"/>
-    ${end(1134,331)}
+    <path class="flow-pulse" d="M998 409 V362 H840 V193 H858" fill="none" stroke="#2D7A5B" stroke-width="1.8" marker-end="url(#a2-g)"/>
+    <rect x="861" y="116" width="6" height="154" rx="3" fill="#232527"/>
+    <line x1="867" y1="138" x2="888" y2="138" stroke="#2D7A5B" stroke-width="1.6" marker-end="url(#a2-g)"/>
+    <line x1="867" y1="193" x2="888" y2="193" stroke="#2B6A94" stroke-width="1.6" marker-end="url(#a2-b)"/>
+    <line x1="867" y1="248" x2="888" y2="248" stroke="#2D7A5B" stroke-width="1.6" marker-end="url(#a2-g)"/>
+    ${act(960,138,140,40,'系統恢復機台狀態為','「空閒可用」','rgba(227,242,235,.96)','#2D7A5B')}
+    ${act(960,193,140,40,'寫入維修紀錄','供管理報表統計','rgba(227,240,248,.96)','#2B6A94')}
+    ${act(960,248,140,40,'系統發布','恢復使用公告','rgba(227,242,235,.96)','#2D7A5B')}
+    <line x1="1030" y1="138" x2="1051" y2="138" stroke="#334149" stroke-width="1.6" marker-end="url(#a2-d)"/>
+    <line x1="1030" y1="193" x2="1051" y2="193" stroke="#334149" stroke-width="1.6" marker-end="url(#a2-d)"/>
+    <line x1="1030" y1="248" x2="1051" y2="248" stroke="#334149" stroke-width="1.6" marker-end="url(#a2-d)"/>
+    <rect x="1054" y="116" width="6" height="154" rx="3" fill="#232527"/>
+    <line x1="1060" y1="193" x2="1084" y2="193" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a2-b)"/>
+    ${act(1142,193,112,48,'通知宿管員','維修進度','rgba(227,240,248,.96)','#2B6A94')}
+    <line x1="1142" y1="217" x2="1142" y2="307" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a2-a)"/>
+    ${act(1142,332,108,44,'檢視維修結果','','rgba(250,240,224,.96)','#B5722B')}
+    <line x1="1196" y1="332" x2="1213" y2="332" stroke="#334149" stroke-width="1.7" marker-end="url(#a2-d)"/>
+    ${end(1230,332)}
   </svg><span class="diag-hint">🔍 點擊向量放大</span>`;
 })();
 
-/* 4.5 Slide 8: 新版正式 Crow's Foot ERD（完整對應 9 實體、所有欄位屬性、Total+disjoint 與基數符號） */
+/* 4.5 Slide 8: 新版正式 Crow's Foot ERD（精算全部 9 實體盒高＋充足下留白，零文字壓邊！） */
 (function renderNewERD(){
   const ent=(x,y,w,h,title,lines,hdr,tint)=>{
     let txt='';
@@ -2705,77 +2708,69 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
       const isPk=l.includes('(PK');
       txt+=`<text x="${x+12}" y="${y+42+i*15.5}" fill="${isPk?'#1B2024':'#474F54'}" font-family="JetBrains Mono" font-size="10.8" font-weight="${isPk?'700':'500'}">${l}</text>`;
     });
-    return`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${tint}" stroke="${hdr}" stroke-width="1.7"/>
+    return`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${tint}" stroke="${hdr}" stroke-width="1.75"/>
       <path d="M${x} ${y+9} Q${x} ${y} ${x+9} ${y} H${x+w-9} Q${x+w} ${y} ${x+w} ${y+9} V${y+26} H${x} Z" fill="${hdr}"/>
       <text x="${x+w/2}" y="${y+17.5}" text-anchor="middle" fill="#FAF8F3" font-family="JetBrains Mono" font-size="12" font-weight="700">${title}</text>${txt}</g>`;
   };
-  // Crow's Foot 端點符號（垂直/水平）
   const oneV=(x,y,col='#4A5258')=>`<line x1="${x-7}" y1="${y}" x2="${x+7}" y2="${y}" stroke="${col}" stroke-width="1.6"/><line x1="${x-7}" y1="${y+5}" x2="${x+7}" y2="${y+5}" stroke="${col}" stroke-width="1.6"/>`;
   const oneH=(x,y,col='#4A5258')=>`<line x1="${x}" y1="${y-7}" x2="${x}" y2="${y+7}" stroke="${col}" stroke-width="1.6"/><line x1="${x+5}" y1="${y-7}" x2="${x+5}" y2="${y+7}" stroke="${col}" stroke-width="1.6"/>`;
   const optOneV=(x,y,col='#4A5258')=>`<line x1="${x-7}" y1="${y}" x2="${x+7}" y2="${y}" stroke="${col}" stroke-width="1.6"/><circle cx="${x}" cy="${y+9}" r="4" fill="#F6F3EC" stroke="${col}" stroke-width="1.5"/>`;
   const manyV=(x,y,dir,col='#4A5258')=>{const s=dir;return`<line x1="${x}" y1="${y-13*s}" x2="${x-7}" y2="${y}" stroke="${col}" stroke-width="1.5"/><line x1="${x}" y1="${y-13*s}" x2="${x+7}" y2="${y}" stroke="${col}" stroke-width="1.5"/><circle cx="${x}" cy="${y-17*s}" r="4" fill="#F6F3EC" stroke="${col}" stroke-width="1.5"/>`;};
   const manyH=(x,y,dir,col='#4A5258')=>{const s=dir;return`<line x1="${x-13*s}" y1="${y}" x2="${x}" y2="${y-7}" stroke="${col}" stroke-width="1.5"/><line x1="${x-13*s}" y1="${y}" x2="${x}" y2="${y+7}" stroke="${col}" stroke-width="1.5"/><circle cx="${x-17*s}" cy="${y}" r="4" fill="#F6F3EC" stroke="${col}" stroke-width="1.5"/>`;};
 
-  document.getElementById('svgERD').innerHTML=`<svg viewBox="0 0 920 622">
+  document.getElementById('svgERD').innerHTML=`<svg viewBox="0 0 920 684">
     <!-- 1. USER Supertype -->
-    ${ent(330,10,260,82,'USER',['User_ID (PK)','Name, Email, Phone','Password_Hash'],'#3B426B','rgba(236,238,249,.92)')}
+    ${ent(330,10,260,92,'USER',['User_ID (PK)','Name, Email, Phone','Password_Hash'],'#3B426B','rgba(236,238,249,.93)')}
     <!-- Total + disjoint specialization -->
-    <line x1="457" y1="92" x2="457" y2="116" stroke="#3B426B" stroke-width="1.7"/>
-    <line x1="463" y1="92" x2="463" y2="116" stroke="#3B426B" stroke-width="1.7"/>
-    <circle cx="460" cy="128" r="12.5" fill="rgba(250,240,224,.96)" stroke="#B5722B" stroke-width="1.8"/>
-    <text x="460" y="132.5" text-anchor="middle" fill="#8C5318" font-family="JetBrains Mono" font-size="12.5" font-weight="700">d</text>
-    <text x="480" y="132" fill="#6F4E2A" font-size="12" font-weight="700">Total + disjoint</text>
-    <path d="M460 141 V156 H190 V172 M460 141 V172 M460 156 H734 V172" fill="none" stroke="#3B426B" stroke-width="1.6"/>
+    <line x1="457" y1="102" x2="457" y2="124" stroke="#3B426B" stroke-width="1.7"/>
+    <line x1="463" y1="102" x2="463" y2="124" stroke="#3B426B" stroke-width="1.7"/>
+    <circle cx="460" cy="136" r="12.5" fill="rgba(250,240,224,.96)" stroke="#B5722B" stroke-width="1.8"/>
+    <text x="460" y="140.5" text-anchor="middle" fill="#8C5318" font-family="JetBrains Mono" font-size="12.5" font-weight="700">d</text>
+    <text x="480" y="140" fill="#6F4E2A" font-size="12" font-weight="700">Total + disjoint</text>
+    <path d="M460 149 V164 H190 V180 M460 149 V180 M460 164 H734 V180" fill="none" stroke="#3B426B" stroke-width="1.6"/>
 
     <!-- 2. Subtypes Row -->
-    ${ent(76,172,228,66,'DORM_ADMIN',['User_ID (PK, FK)','Admin_Office'],'#525C8E','rgba(236,238,249,.88)')}
-    ${ent(346,172,228,66,'STUDENT',['User_ID (PK, FK)','Student_No, Dorm_Room'],'#525C8E','rgba(236,238,249,.88)')}
-    ${ent(616,172,236,66,'MAINTENANCE_STAFF',['User_ID (PK, FK)','Staff_No, Specialty'],'#525C8E','rgba(236,238,249,.88)')}
+    ${ent(76,180,228,76,'DORM_ADMIN',['User_ID (PK, FK)','Admin_Office'],'#525C8E','rgba(236,238,249,.9)')}
+    ${ent(346,180,228,76,'STUDENT',['User_ID (PK, FK)','Student_No, Dorm_Room'],'#525C8E','rgba(236,238,249,.9)')}
+    ${ent(616,180,236,76,'MAINTENANCE_STAFF',['User_ID (PK, FK)','Staff_No, Specialty'],'#525C8E','rgba(236,238,249,.9)')}
 
     <!-- 3. Core Entities Row -->
-    ${ent(76,294,228,154,'LAUNDRY_GUIDE',['Guide_ID (PK)','Admin_ID (FK)','Clothing_Type','Wash_Mode','Temperature','Estimated_Duration','Water_Usage','Energy_Usage'],'#2D7A64','rgba(227,243,237,.9)')}
-    ${ent(346,294,228,138,'RESERVATION',['Reservation_ID (PK)','Student_ID (FK)','Machine_ID (FK)','Start_Time','End_Time','Status','Created_At'],'#2B6A94','rgba(227,240,248,.9)')}
-    ${ent(616,294,264,138,'MAINTENANCE_TICKET',['Ticket_ID (PK)','Machine_ID (FK)','Student_ID (FK)','Assigned_Staff_ID (FK, opt.)','Issue','Created_At','Status'],'#B8463B','rgba(249,233,230,.9)')}
+    ${ent(76,312,228,168,'LAUNDRY_GUIDE',['Guide_ID (PK)','Admin_ID (FK)','Clothing_Type','Wash_Mode','Temperature','Estimated_Duration','Water_Usage','Energy_Usage'],'#2D7A64','rgba(227,243,237,.92)')}
+    ${ent(346,312,228,154,'RESERVATION',['Reservation_ID (PK)','Student_ID (FK)','Machine_ID (FK)','Start_Time','End_Time','Status','Created_At'],'#2B6A94','rgba(227,240,248,.92)')}
+    ${ent(616,312,264,154,'MAINTENANCE_TICKET',['Ticket_ID (PK)','Machine_ID (FK)','Student_ID (FK)','Assigned_Staff_ID (FK, opt.)','Issue','Created_At','Status'],'#B8463B','rgba(249,233,230,.92)')}
 
     <!-- 4. Bottom Row -->
-    ${ent(76,472,228,142,'COMMUNITY_POST',['Post_ID (PK)','Author_User_ID (FK)','Title','Content','Post_Type','Is_Anonymous','Created_At','Post_Status'],'#B5722B','rgba(250,240,224,.9)')}
-    ${ent(346,482,228,108,'MACHINE',['Machine_ID (PK)','Location','Machine_Type','Status','Capacity'],'#3E627A','rgba(232,240,245,.9)')}
+    ${ent(76,502,228,168,'COMMUNITY_POST',['Post_ID (PK)','Author_User_ID (FK)','Title','Content','Post_Type','Is_Anonymous','Created_At','Post_Status'],'#B5722B','rgba(250,240,224,.92)')}
+    ${ent(346,522,228,124,'MACHINE',['Machine_ID (PK)','Location','Machine_Type','Status','Capacity'],'#3E627A','rgba(232,240,245,.92)')}
 
     <!-- Relationships with Crow's Foot glyphs + subtle flow pulse -->
-    <!-- USER authors COMMUNITY_POST -->
-    <path class="flow-pulse" d="M330 50 H24 V544 H76" fill="none" stroke="#B5722B" stroke-width="1.6"/>
-    ${oneH(314,50,'#B5722B')}${manyH(76,544,1,'#B5722B')}
-    <text x="48" y="42" fill="#8C5318" font-size="11.5" font-weight="700">authors</text>
+    <path class="flow-pulse" d="M330 56 H24 V586 H76" fill="none" stroke="#B5722B" stroke-width="1.6"/>
+    ${oneH(314,56,'#B5722B')}${manyH(76,586,1,'#B5722B')}
+    <text x="48" y="48" fill="#8C5318" font-size="11.5" font-weight="700">authors</text>
 
-    <!-- DORM_ADMIN maintains LAUNDRY_GUIDE -->
-    <line x1="190" y1="238" x2="190" y2="294" stroke="#2D7A64" stroke-width="1.6"/>
-    ${oneV(190,245,'#2D7A64')}${manyV(190,294,1,'#2D7A64')}
-    <text x="200" y="268" fill="#1F5E4A" font-size="11.5" font-weight="700">maintains</text>
+    <line x1="190" y1="256" x2="190" y2="312" stroke="#2D7A64" stroke-width="1.6"/>
+    ${oneV(190,263,'#2D7A64')}${manyV(190,312,1,'#2D7A64')}
+    <text x="200" y="286" fill="#1F5E4A" font-size="11.5" font-weight="700">maintains</text>
 
-    <!-- STUDENT creates RESERVATION -->
-    <line class="flow-pulse" x1="460" y1="238" x2="460" y2="294" stroke="#2B6A94" stroke-width="1.6"/>
-    ${oneV(460,245,'#2B6A94')}${manyV(460,294,1,'#2B6A94')}
-    <text x="448" y="268" text-anchor="end" fill="#1F5578" font-size="11.5" font-weight="700">creates</text>
+    <line class="flow-pulse" x1="460" y1="256" x2="460" y2="312" stroke="#2B6A94" stroke-width="1.6"/>
+    ${oneV(460,263,'#2B6A94')}${manyV(460,312,1,'#2B6A94')}
+    <text x="448" y="286" text-anchor="end" fill="#1F5578" font-size="11.5" font-weight="700">creates</text>
 
-    <!-- STUDENT reports MAINTENANCE_TICKET -->
-    <path d="M538 238 V264 H660 V294" fill="none" stroke="#B8463B" stroke-width="1.6"/>
-    ${oneV(538,244,'#B8463B')}${manyV(660,294,1,'#B8463B')}
-    <text x="550" y="258" fill="#99342B" font-size="11.5" font-weight="700">reports</text>
+    <path d="M538 256 V282 H660 V312" fill="none" stroke="#B8463B" stroke-width="1.6"/>
+    ${oneV(538,262,'#B8463B')}${manyV(660,312,1,'#B8463B')}
+    <text x="550" y="276" fill="#99342B" font-size="11.5" font-weight="700">reports</text>
 
-    <!-- MAINTENANCE_STAFF (optional 0..1) assigned to MAINTENANCE_TICKET -->
-    <line class="flow-pulse" x1="748" y1="238" x2="748" y2="294" stroke="#525C8E" stroke-width="1.6"/>
-    ${optOneV(748,245,'#525C8E')}${manyV(748,294,1,'#525C8E')}
-    <text x="760" y="268" fill="#3B426B" font-size="11.5" font-weight="700">assigned to</text>
+    <line class="flow-pulse" x1="748" y1="256" x2="748" y2="312" stroke="#525C8E" stroke-width="1.6"/>
+    ${optOneV(748,263,'#525C8E')}${manyV(748,312,1,'#525C8E')}
+    <text x="760" y="286" fill="#3B426B" font-size="11.5" font-weight="700">assigned to</text>
 
-    <!-- MACHINE assigned machine RESERVATION -->
-    <line x1="460" y1="482" x2="460" y2="432" stroke="#3E627A" stroke-width="1.6"/>
-    ${oneV(460,468,'#3E627A')}${manyV(460,432,-1,'#3E627A')}
-    <text x="472" y="460" fill="#2F4E62" font-size="11.5" font-weight="700">assigned machine</text>
+    <line x1="460" y1="522" x2="460" y2="466" stroke="#3E627A" stroke-width="1.6"/>
+    ${oneV(460,508,'#3E627A')}${manyV(460,466,-1,'#3E627A')}
+    <text x="472" y="497" fill="#2F4E62" font-size="11.5" font-weight="700">assigned machine</text>
 
-    <!-- MACHINE has tickets MAINTENANCE_TICKET -->
-    <path d="M574 536 H748 V432" fill="none" stroke="#B8463B" stroke-width="1.6"/>
-    ${oneH(581,536,'#B8463B')}${manyV(748,432,-1,'#B8463B')}
-    <text x="656" y="528" text-anchor="middle" fill="#99342B" font-size="11.5" font-weight="700">has tickets</text>
+    <path d="M574 584 H748 V466" fill="none" stroke="#B8463B" stroke-width="1.6"/>
+    ${oneH(581,584,'#B8463B')}${manyV(748,466,-1,'#B8463B')}
+    <text x="660" y="576" text-anchor="middle" fill="#99342B" font-size="11.5" font-weight="700">has tickets</text>
   </svg><span class="diag-hint">🔍 點擊向量放大</span>`;
 })();
 
