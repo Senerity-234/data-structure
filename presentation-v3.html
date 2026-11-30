@@ -88,18 +88,6 @@ code{font-family:var(--f-mono);font-size:.88em;padding:1px 6px;border-radius:5px
 #orbital-rig svg{width:100%;height:100%;display:block}
 #orbital-rig circle,#orbital-rig path,#orbital-rig line{transition:stroke .9s ease}
 
-#bg-word-wrap{
-  position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;
-  display:flex;align-items:center;justify-content:flex-end;padding-right:4vw;
-}
-#bg-word{
-  font-family:var(--f-serif);font-weight:900;font-size:clamp(120px,22vw,310px);
-  letter-spacing:-.03em;line-height:.88;white-space:nowrap;
-  color:var(--ink);opacity:.04;
-  transition:transform .95s var(--ease-cinema),opacity .5s ease,color .8s ease;
-}
-#bg-word.shifting{opacity:0}
-
 #grain{
   position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.03;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -146,6 +134,17 @@ code{font-family:var(--f-mono);font-size:.88em;padding:1px 6px;border-radius:5px
   border-radius:50%;opacity:0;
   background:radial-gradient(circle,#FFFFFF 0%,#EAE0D0 46%,rgba(164,167,170,0) 76%);
   box-shadow:0 0 36px 10px rgba(214,199,178,.88),0 0 62px 16px rgba(164,167,170,.42);
+}
+#sketch-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#eraser-fx{
+  position:absolute;top:0;left:0;width:92px;height:58px;margin:-46px 0 0 -12px;
+  transform-origin:12px 46px;opacity:0;will-change:transform,opacity;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.32));
+}
+#pencil-fx{
+  position:absolute;top:0;left:0;width:98px;height:98px;margin:-92px 0 0 -6px;
+  transform-origin:6px 92px;opacity:0;will-change:transform,opacity;
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.34));
 }
 
 /* ==================== LAYER 2: 常駐變形頂欄 ==================== */
@@ -195,16 +194,18 @@ body.hud-hidden .slide{padding-bottom:clamp(22px,3.2vh,34px)}
 
 .s-head{margin-bottom:clamp(12px,1.7vh,18px);flex:none}
 .s-head h2{
-  font-family:var(--f-serif);font-size:clamp(25px,2.8vw,41px);font-weight:900;
-  letter-spacing:.03em;line-height:1.18;color:var(--ink);
+  font-family:var(--f-serif);font-size:clamp(22px,2.3vw,35px);font-weight:900;
+  letter-spacing:.02em;line-height:1.18;color:var(--ink);
 }
+.head-row h2{font-size:clamp(20px,2.05vw,32px)}
+@media (min-width:1025px){.s-head h2{white-space:nowrap}}
 .s-head h2 em{
   font-style:normal;color:var(--ink);
-  background:linear-gradient(120deg,transparent 0%,transparent 60%,rgba(214,199,178,.68) 60%);
-  padding-inline:4px;
+  background:linear-gradient(180deg,transparent 0%,transparent 68%,rgba(214,199,178,.65) 68%);
+  padding-inline:3px;border-radius:2px;
 }
 html[data-theme="dark"] .s-head h2 em{color:var(--beige);background:none}
-.s-sub{font-size:clamp(13.5px,1.12vw,16px);color:var(--muted);margin-top:5px;line-height:1.5;max-width:82ch}
+.s-sub{font-size:clamp(13.5px,1.1vw,15.8px);color:var(--muted);margin-top:5px;line-height:1.5;max-width:none}
 .s-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(11px,1.5vh,16px)}
 
 /* 建築雙色雕塑卡片 */
@@ -228,6 +229,7 @@ html[data-theme="dark"] .card.accent-top::before{background:linear-gradient(90de
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,18px);min-height:0}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.3vw,16px);min-height:0}
 .g-split-46{display:grid;grid-template-columns:1.04fr 1.42fr;gap:clamp(12px,1.6vw,22px);flex:1;min-height:0}
+.g-split-cpa{display:grid;grid-template-columns:1.12fr 1.28fr;gap:clamp(14px,1.6vw,22px);flex:1;min-height:0}
 .g-split-73{display:grid;grid-template-columns:2.15fr 1.05fr;gap:clamp(12px,1.5vw,20px);flex:1;min-height:0}
 .g-split-erd{display:grid;grid-template-columns:2.55fr 1fr;gap:clamp(12px,1.5vw,20px);flex:1;min-height:0}
 .col{display:flex;flex-direction:column;gap:clamp(10px,1.4vh,16px);min-height:0;min-width:0}
@@ -242,22 +244,30 @@ html[data-theme="dark"] .t-dark{background:rgba(221,208,188,.2);color:#F3EFE8;bo
 html[data-theme="dark"] .t-alert{background:rgba(221,208,188,.14);color:#E5CBB0;border:1px solid rgba(221,208,188,.32)}
 .t-line{background:transparent;color:var(--muted);border:1px solid var(--line)}
 
-/* Before / After 對照徽章與卡片 */
-.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,20px);flex:1;min-height:0}
+/* Before / After 對照徽章與卡片（滿高彈性撐開、字級放大、不留多餘空白） */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,24px);flex:1;min-height:0}
 .ba-box{
-  border-radius:16px;padding:clamp(14px,1.8vh,20px) clamp(16px,1.7vw,22px);
-  display:flex;flex-direction:column;gap:10px;min-height:0;
+  border-radius:18px;padding:clamp(16px,2.2vh,26px) clamp(18px,2vw,28px);
+  display:flex;flex-direction:column;gap:clamp(11px,1.5vh,17px);min-height:0;
 }
+.ba-box h3{font-size:clamp(17px,1.45vw,22px);margin:0;flex:none}
 .ba-before{background:var(--sunk);border:1px dashed rgba(94,97,101,.42)}
 .ba-after{background:var(--glass-strong);border:1.5px solid #2A2D30;box-shadow:var(--shadow)}
 html[data-theme="dark"] .ba-after{background:rgba(221,208,188,.08);border:1.5px solid var(--beige)}
 .ba-row{
-  display:flex;flex-direction:column;gap:4px;padding:10px 13px;border-radius:11px;
-  background:rgba(255,255,255,.58);border:1px solid var(--line);
+  flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;
+  padding:clamp(12px,1.8vh,20px) clamp(15px,1.7vw,22px);border-radius:13px;
+  background:rgba(255,255,255,.62);border:1px solid var(--line);
 }
+.ba-row b{font-size:clamp(15.2px,1.22vw,18.2px);color:var(--ink);letter-spacing:.02em}
+.ba-row p{font-size:clamp(13.8px,1.1vw,16.2px);line-height:1.62;color:var(--ink)}
 html[data-theme="dark"] .ba-row{background:rgba(255,255,255,.055)}
-.ba-before .ba-row{background:rgba(255,255,255,.34)}
+.ba-before .ba-row{background:rgba(255,255,255,.36)}
 html[data-theme="dark"] .ba-before .ba-row{background:rgba(255,255,255,.03)}
+
+table.dt.cpa-dt{height:100%;font-size:clamp(13.2px,1.12vw,15.5px)}
+table.dt.cpa-dt th{padding:10px 9px;font-size:clamp(12.2px,.98vw,14px)}
+table.dt.cpa-dt td{padding:9.5px 9px}
 
 .kpi-box{display:flex;flex-direction:column;gap:3px}
 .kpi-val{font-family:var(--f-mono);font-size:clamp(26px,2.7vw,42px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
@@ -268,6 +278,8 @@ html[data-theme="dark"] .ba-before .ba-row{background:rgba(255,255,255,.03)}
 .seg-tabs button.on{background:#232527;color:#F8F5EE;box-shadow:0 4px 14px rgba(0,0,0,.16)}
 html[data-theme="dark"] .seg-tabs button.on{background:var(--beige);color:#141516}
 .head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.head-row>div:first-child{flex:1;min-width:0}
+.head-row .seg-tabs,.head-row .swatch-bar{flex:none}
 
 table.dt{width:100%;border-collapse:collapse;font-size:clamp(12px,.98vw,14px)}
 table.dt th{background:var(--sunk);color:var(--muted);font-weight:700;text-align:left;padding:8.5px 10px;font-size:clamp(11.5px,.88vw,12.8px);letter-spacing:.04em}
@@ -405,12 +417,12 @@ html[data-theme="dark"] ul.clean li::before{background:var(--dot,var(--beige))}
 }
 
 /* 第 2 頁左下角色卡片滿版精緻化 */
-.role-stack{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:space-between;margin-top:6px}
+.role-stack{display:flex;flex-direction:column;gap:10px;flex:1;margin-top:8px}
 .role-row{
-  display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:12px;
+  flex:1;display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:12px;
   background:var(--sunk);border:1px solid var(--line);
 }
-.role-row p{font-size:clamp(12.8px,1.02vw,14.4px);line-height:1.48;margin:0}
+.role-row p{font-size:clamp(13.6px,1.08vw,15.2px);line-height:1.56;margin:0}
 
 /* 第 3 頁 Demo 滿版對齊（支援 390px 手機切換＋深淺模式即時切換＋6 步新腳本） */
 .demo-layout{flex:1;min-height:0;display:grid;grid-template-columns:1fr 358px;gap:16px;transition:grid-template-columns .45s var(--ease-cinema)}
@@ -438,14 +450,24 @@ html[data-theme="dark"] ul.clean li::before{background:var(--dot,var(--beige))}
   box-shadow:0 0 42px rgba(0,0,0,.6);
 }
 .demo-guide{
+  position:relative;
   background:rgba(255,255,255,.05);backdrop-filter:blur(18px);border:1px solid rgba(221,208,188,.16);
   border-radius:18px;padding:14px 15px;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto;
 }
 .demo-guide-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
-.demo-guide h3{font-family:var(--f-serif);font-size:15.8px;color:var(--beige);margin:0}
+.demo-guide h3{font-family:var(--f-serif);font-size:15.2px;color:var(--beige);margin:0;white-space:nowrap}
+.demo-hd-acts{display:flex;align-items:center;gap:5px;flex:none}
+.demo-act-btn{
+  display:inline-flex;align-items:center;gap:4px;padding:3.5px 9px;border-radius:8px;
+  font-size:11.2px;font-weight:700;letter-spacing:.03em;white-space:nowrap;
+  background:rgba(221,208,188,.14);color:var(--beige);border:1px solid rgba(221,208,188,.3);
+  transition:all .2s var(--ease-cinema);
+}
+.demo-act-btn:hover{background:rgba(221,208,188,.24);border-color:rgba(221,208,188,.55)}
+.demo-act-btn.on{background:var(--beige);color:#141516;border-color:var(--beige)}
 .demo-steps-list{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:space-between}
 .demo-step{
-  text-align:left;padding:8.5px 11px;border-radius:11px;border:1px solid rgba(221,208,188,.14);
+  text-align:left;padding:9px 11px;border-radius:11px;border:1px solid rgba(221,208,188,.14);
   background:rgba(255,255,255,.038);color:#EFECE6;transition:all .22s var(--ease-cinema);
   display:flex;gap:9px;align-items:flex-start;flex:1;
 }
@@ -453,15 +475,21 @@ html[data-theme="dark"] ul.clean li::before{background:var(--dot,var(--beige))}
 .demo-step.done{border-color:rgba(221,208,188,.62);background:rgba(221,208,188,.16)}
 .demo-step .snum{width:21px;height:21px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;font-weight:700;background:rgba(221,208,188,.2);color:var(--beige);margin-top:1px}
 .demo-step.done .snum{background:var(--beige);color:#141516}
-.demo-step b{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.8px;margin-bottom:2px;color:#FAF7F1}
+.demo-step b{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;margin-bottom:2px;color:#FAF7F1}
 .demo-step b i{font-style:normal;font-family:var(--f-mono);font-size:10.5px;color:var(--beige);opacity:.85;font-weight:500}
-.demo-step span{display:block;font-size:11.6px;color:#B8B9BC;line-height:1.42}
+.demo-step span{display:block;font-size:11.8px;color:#B8B9BC;line-height:1.45}
 .demo-quickbox{
-  flex:none;background:rgba(221,208,188,.08);border:1px solid rgba(221,208,188,.2);
-  border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;gap:4px;
+  position:absolute;top:48px;left:14px;right:14px;z-index:25;
+  background:rgba(22,23,25,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(221,208,188,.45);border-radius:12px;padding:12px 14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.65);
+  display:flex;flex-direction:column;gap:5px;
+  opacity:0;transform:translateY(-6px);pointer-events:none;
+  transition:opacity .2s var(--ease-cinema),transform .22s var(--ease-cinema);
 }
-.demo-quickbox b{font-size:11.6px;color:var(--beige);letter-spacing:.05em}
-.demo-quickbox p{font-size:11.2px;color:#C5C4C0;line-height:1.45}
+.demo-quickbox.open{opacity:1;transform:translateY(0);pointer-events:auto}
+.demo-quickbox b{font-size:12px;color:var(--beige);letter-spacing:.05em}
+.demo-quickbox p{font-size:11.8px;color:#E6E3DC;line-height:1.58}
 
 .swatch-bar{display:flex;gap:7px;align-items:center}
 .sw{display:flex;align-items:center;gap:6px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px 11px 4px 6px;font-size:12px}
@@ -485,15 +513,20 @@ html[data-theme="dark"] ul.clean li::before{background:var(--dot,var(--beige))}
   backdrop-filter:blur(18px);display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden;
 }
 .fin-kpi::after{content:"";position:absolute;inset:auto 0 0;height:2.5px;background:linear-gradient(90deg,var(--c,var(--beige)),transparent)}
-.fin-rows{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between}
+.fin-rows{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between}
 .fin-row-box{
-  flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;
-  border-radius:13px;padding:12px 16px;border:1px solid rgba(221,208,188,.16);
-  background:rgba(255,255,255,.045);
+  flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;
+  border-radius:14px;padding:clamp(13px,1.7vh,20px) clamp(16px,1.7vw,22px);border:1px solid rgba(221,208,188,.18);
+  background:rgba(255,255,255,.048);
 }
-.fin-row-box.hi{background:rgba(221,208,188,.11);border-color:rgba(221,208,188,.34)}
-.fin-row-hd{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:clamp(13.5px,1.08vw,15.5px);color:var(--beige)}
-.fin-row-box p{font-size:clamp(12.6px,1vw,14.2px);line-height:1.52;color:#E2DFD9}
+.fin-row-box.hi{background:rgba(221,208,188,.12);border-color:rgba(221,208,188,.36)}
+.fin-row-hd{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:clamp(15px,1.24vw,18px);color:var(--beige)}
+.fin-row-box p{font-size:clamp(14px,1.12vw,16.2px);line-height:1.6;color:#E8E5DF}
+table.dt.fin-dt{font-size:clamp(13.6px,1.14vw,16px)}
+table.dt.fin-dt th{padding:10.5px 9px;font-size:clamp(12.5px,1vw,14.2px)}
+table.dt.fin-dt td{padding:10px 9px}
+#fin-ba .fin-row-hd{font-size:clamp(16px,1.32vw,19.5px)}
+#fin-ba .fin-row-box p{font-size:clamp(14.6px,1.18vw,17px);line-height:1.68}
 
 .pol-card{
   background:linear-gradient(135deg,#1B1D1F 0%,#292C2F 100%);color:#F4F0E8;
@@ -501,11 +534,12 @@ html[data-theme="dark"] ul.clean li::before{background:var(--dot,var(--beige))}
   box-shadow:var(--shadow);border-left:4px solid var(--beige);
   display:flex;flex-direction:column;justify-content:space-between;gap:10px;
 }
-.pol-card h3{font-family:var(--f-serif);color:var(--beige);font-size:clamp(16px,1.3vw,19px);margin:0;display:flex;align-items:center;justify-content:space-between}
-.pol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;flex:1}
-.pol-item{background:rgba(255,255,255,.06);border:1px solid rgba(221,208,188,.16);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:5px}
-.pol-item b{display:block;font-size:13.8px;color:var(--beige)}
-.pol-item p{font-size:12.6px;color:#DDDAD4;line-height:1.5}
+.pol-card h3{font-family:var(--f-serif);color:var(--beige);font-size:clamp(17px,1.38vw,20.5px);margin:0;display:flex;align-items:center;justify-content:space-between}
+.pol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1}
+.pol-item{background:rgba(255,255,255,.06);border:1px solid rgba(221,208,188,.18);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.pol-item>b{display:block;font-family:var(--f-serif);font-size:clamp(17px,1.35vw,20px);font-weight:700;color:var(--beige);letter-spacing:.02em;line-height:1.25}
+.pol-item p{font-size:clamp(13.8px,1.08vw,15.6px);color:#E4E1DB;line-height:1.56}
+.pol-item p b{display:inline;font-size:inherit;color:var(--beige);font-weight:700}
 
 .mtbf-banner{
   background:linear-gradient(95deg,#1B1D1F 0%,#2A2D30 68%,#36393C 100%);color:#F5F1E9;
@@ -587,7 +621,7 @@ body.hud-hidden #notesPanel{bottom:50px}
 .ov-card span{font-size:12px;color:#A9ABAE}
 
 @media (max-width:1024px){
-  .cover-grid,.g2,.g-split-46,.g-split-73,.g-split-erd,.demo-layout,.ba-grid{grid-template-columns:1fr}
+  .cover-grid,.g2,.g-split-46,.g-split-cpa,.g-split-73,.g-split-erd,.demo-layout,.ba-grid{grid-template-columns:1fr}
   .g4{grid-template-columns:repeat(2,1fr)}
   .pol-grid{grid-template-columns:1fr}
   .slide{overflow-y:auto}
@@ -620,16 +654,46 @@ body.hud-hidden #notesPanel{bottom:50px}
     </svg>
   </div>
 </div>
-<div id="bg-word-wrap" aria-hidden="true"><div id="bg-word">衣定</div></div>
 <div id="grain" aria-hidden="true"></div>
 <div id="top-stripe" aria-hidden="true"></div>
 
-<!-- 專屬超現實轉場特效層 -->
+<!-- 專屬超現實與手繪素描轉場特效層 -->
 <div id="fx-stage" aria-hidden="true">
+  <canvas id="sketch-canvas"></canvas>
   <div id="vortex-fx"><div class="vortex-disk"></div><div class="vortex-core"></div><div class="vortex-wave"></div></div>
   <div class="portal-ring" id="portal-a"></div>
   <div class="portal-ring" id="portal-b"></div>
   <div id="comet-fx"></div>
+  <div id="eraser-fx">
+    <svg viewBox="0 0 92 58" fill="none">
+      <g transform="rotate(-18 46 29)">
+        <!-- 橡皮擦本體（軟白擦拭頭＋暖米／石墨紙套） -->
+        <rect x="6" y="13" width="30" height="32" rx="5" fill="#F4F1EA" stroke="#6E7074" stroke-width="1.5"/>
+        <path d="M6 34 Q14 39 24 38 L24 45 H11 Q6 45 6 40 Z" fill="#C9C6BE" opacity=".68"/>
+        <rect x="28" y="12" width="54" height="34" rx="4" fill="#25282B" stroke="#D6C7B2" stroke-width="1.5"/>
+        <rect x="34" y="13.5" width="41" height="31" rx="2.5" fill="#D6C7B2"/>
+        <rect x="34" y="13.5" width="11" height="31" fill="#25282B"/>
+        <line x1="51" y1="24" x2="69" y2="24" stroke="#25282B" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <line x1="51" y1="31" x2="64" y2="31" stroke="#6A5B47" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+      </g>
+    </svg>
+  </div>
+  <div id="pencil-fx">
+    <svg viewBox="0 0 98 98" fill="none">
+      <!-- 45度建築製圖鉛筆：筆尖精準對齊 (6, 92) -->
+      <polygon points="6,92 17,71 27,81" fill="#E3C7A3" stroke="#5A4B3A" stroke-width="1.2" stroke-linejoin="round"/>
+      <polygon points="6,92 11.5,81.5 16.5,86.5" fill="#1D1F21"/>
+      <polygon points="17,71 67,21 72,26 22,76" fill="#3A3F45"/>
+      <polygon points="22,76 72,26 77,31 27,81" fill="#222528"/>
+      <line x1="17" y1="71" x2="67" y2="21" stroke="#686D73" stroke-width="1.1"/>
+      <line x1="27" y1="81" x2="77" y2="31" stroke="#141618" stroke-width="1.1"/>
+      <!-- 暖米金屬筆箍與尾端橡皮 -->
+      <polygon points="67,21 74,14 84,24 77,31" fill="#D6C7B2" stroke="#6E5F4B" stroke-width="1.1"/>
+      <line x1="70" y1="18" x2="80" y2="28" stroke="#8C7B64" stroke-width="1"/>
+      <line x1="72.5" y1="15.5" x2="82.5" y2="25.5" stroke="#8C7B64" stroke-width="1"/>
+      <path d="M74 14 L80 8 Q84 4 88 8 L90 10 Q94 14 90 18 L84 24 Z" fill="#EFE8DC" stroke="#8C7B64" stroke-width="1.2"/>
+    </svg>
+  </div>
 </div>
 
 <!-- 常駐平滑變形頂欄 -->
@@ -639,7 +703,6 @@ body.hud-hidden #notesPanel{bottom:50px}
     <span id="rail-pill">NCCU SAD · 第 16 組期末報告</span>
   </div>
   <nav id="filmstrip" aria-label="場景導覽點"></nav>
-  <div id="rail-meta" class="mono">B1 LAUNDRY · 12 UNITS · 9 WEEKS</div>
 </header>
 
 <main id="deck" aria-live="polite">
@@ -649,18 +712,18 @@ body.hud-hidden #notesPanel{bottom:50px}
   <div class="stage">
     <div class="cover-grid">
       <div>
-        <div class="cover-eyebrow" data-piece>不再白跑 B1 ・ 讓每一缸都「衣」切就緒</div>
+        <div class="cover-eyebrow" data-piece>政大系統分析與設計 (SAD) · 第 16 組期末報告</div>
         <h1 class="cover-h1" data-piece><em>衣定有位</em><span class="sub-line">智慧宿舍洗衣管理系統</span></h1>
-        <p class="cover-lead" data-piece>整合即時機台看板、智慧時段推薦與行程衝突比對、永續洗程小幫手及隱私遮蔽社群牆——以<strong>非侵入式外掛感測</strong>與<strong>現場投幣零金流</strong>架構，為校園宿舍 B1 洗衣房打造高可行性數位轉型方案。</p>
+        <p class="cover-lead" data-piece>整合即時機台狀態查詢、智慧時段推薦與行程比對、永續洗程指南及隱私遮蔽社群牆；採<strong>非侵入式外掛感測</strong>與<strong>現場投幣零金流</strong>架構，針對單棟宿舍 B1 洗衣房提出可分階段落地的系統分析與設計方案。</p>
         <div class="cover-authors" data-piece>
           <span class="tag t-dark" style="padding:2px 8px;font-size:11px">第 16 組</span>
           <span>邱彥鈞　張展睿　郝浚丞　張耕爾</span>
         </div>
         <div class="cover-kpis" data-piece>
-          <div class="cover-kpi"><b data-count="95" data-suffix="%">95%</b><span>19–22 點尖峰解套</span></div>
+          <div class="cover-kpi"><b>78–<span data-count="95" data-suffix="%">95%</span></b><span>19–22 點尖峰使用率基準</span></div>
           <div class="cover-kpi"><b><span data-count="33">33</span> / 45天</b><span>關鍵路徑 / 12天緩衝</span></div>
-          <div class="cover-kpi"><b data-count="88493" data-prefix="+$" data-comma="1">+$88,493</b><span>五年淨現值 (ROI 45.2%)</span></div>
-          <div class="cover-kpi"><b data-count="2.59" data-dec="2" data-suffix=" 年">2.59 年</b><span>損益兩平回收期</span></div>
+          <div class="cover-kpi"><b data-count="88493" data-prefix="+$" data-comma="1">+$88,493</b><span>五年情境估算 NPV</span></div>
+          <div class="cover-kpi"><b data-count="2.59" data-dec="2" data-suffix=" 年">2.59 年</b><span>預估損益兩平回收期</span></div>
         </div>
       </div>
       <div class="cover-art" data-piece data-anchor>
@@ -682,8 +745,8 @@ body.hud-hidden #notesPanel{bottom:50px}
 <section class="slide" data-fx="vortex" data-part="開場" data-title="B1 洗衣房痛點與核心數據" data-time="0.5 分鐘" data-owner="問題洞察" data-glyph="95%" data-pill="01 · 問題洞察與場域基準" data-meta="單棟 B1 洗衣房 · 8 洗 + 4 烘 = 12 台">
   <div class="stage">
     <div class="s-head" data-piece>
-      <h2>為何總在 B1 白跑一趟？尖峰使用率飆破 <em>95%</em> 的結構痛點</h2>
-      <p class="s-sub">資訊不透明、逾時占用與洗程誤選交織成宿舍日常困擾；期末將系統角色由期中 4 類精簡聚焦為 3 大核心。</p>
+      <h2>場域現況與痛點：晚間尖峰使用率達 <em>78%–95%</em></h2>
+      <p class="s-sub">以單棟宿舍 B1 洗衣房（8 洗 4 烘）為評估基準，梳理資訊不透明、逾時占用與管理斷鏈問題，並將系統角色由期中 4 類精簡為 3 類。</p>
     </div>
     <div class="s-body">
       <div class="g-split-46">
@@ -716,7 +779,7 @@ body.hud-hidden #notesPanel{bottom:50px}
                 <p>接收派工單號、現場檢修更新「待料中／已修復」，修畢自動連動恢復機台上線並通知雙方。</p>
               </div>
             </div>
-            <div style="font-size:12.5px;color:var(--muted);padding-top:9px;margin-top:9px;border-top:1px dashed var(--line)">
+            <div style="font-size:13.2px;line-height:1.52;color:var(--muted);padding-top:10px;margin-top:10px;border-top:1px dashed var(--line)">
               <b>Before → After 角色收斂：</b>原期中「宿委會」改列外部利害關係人負責試點與宣傳；逾時衣物改由其他住宿生移至待領籃，大幅減輕宿管現場負擔。
             </div>
           </div>
@@ -761,8 +824,15 @@ body.hud-hidden #notesPanel{bottom:50px}
       </div>
       <aside class="demo-guide" data-piece>
         <div class="demo-guide-hd">
-          <h3>新版 Demo 6 步腳本（約 4:30）</h3>
-          <span class="tag t-beige" style="font-size:11px;padding:2px 8px">點選勾記</span>
+          <h3>Demo 6 步腳本（4:30）</h3>
+          <div class="demo-hd-acts">
+            <button class="demo-act-btn" id="btnDemoToggleAll" type="button" title="一次勾選或取消全部 6 個步驟">✓ 全選</button>
+            <button class="demo-act-btn" id="btnDemoMemo" type="button" aria-expanded="false" aria-controls="demoQuickbox" title="展開／收合 Demo 快速備忘">📋 備忘 ▾</button>
+          </div>
+        </div>
+        <div class="demo-quickbox" id="demoQuickbox">
+          <b>LIVE DEMO 快速備忘</b>
+          <p>• 學生帳號：<code>113000123@g.nccu.edu.tw</code> ／ 密碼：<code>demo1234</code><br>• 模擬時鐘：<b>18:30 起跳</b>（右上 <code>+5/+15/自動播放</code>；逾 10 分未報到自動取消）<br>• 可用頂列 <b>📱 390px</b> 與 <b>◐ 深淺</b> 直接驗證 S-05 響應式與深色模式</p>
         </div>
         <div class="demo-steps-list">
           <button class="demo-step" type="button" data-dstep>
@@ -790,22 +860,18 @@ body.hud-hidden #notesPanel{bottom:50px}
             <div><b>3.0 / 5.0 報修派工閉環與報表<i>3:40–4:30</i></b><span>學生空送報修看防呆（W-05 擋重複）→ 宿管派工 → 維修「待料／已修復」→ 切回宿管檢視 24H 尖峰報表。</span></div>
           </button>
         </div>
-        <div class="demo-quickbox">
-          <b>LIVE DEMO 快速備忘</b>
-          <p>• 學生帳號：<code>113000123@g.nccu.edu.tw</code> ／ 密碼：<code>demo1234</code><br>• 模擬時鐘：<b>18:30 起跳</b>（右上 <code>+5/+15/自動播放</code>；逾 10 分未報到自動取消）<br>• 可用頂列 <b>📱 390px</b> 與 <b>◐ 深淺</b> 直接驗證 S-05 響應式與深色模式</p>
-        </div>
       </aside>
     </div>
   </div>
 </section>
 
 <!-- ==================== SLIDE 4: PART A UI/UX 與防呆亮點 ==================== -->
-<section class="slide" data-fx="portal" data-part="A 原型" data-title="四大創新功能與 UI/UX 設計亮點" data-time="1.0 分鐘" data-owner="任務 A" data-glyph="UX" data-pill="PART A · 介面設計與易用性 (SAD10/11)" data-meta="霧嶼初霜低疲勞介面 · Table 11-6/11-9/11-10 防呆回饋">
+<section class="slide" data-fx="sketch" data-part="A 原型" data-title="四大創新功能與 UI/UX 設計亮點" data-time="1.0 分鐘" data-owner="任務 A" data-glyph="UX" data-pill="PART A · 介面設計與易用性 (SAD10/11)" data-meta="霧嶼初霜低疲勞介面 · Table 11-6/11-9/11-10 防呆回饋">
   <div class="stage">
     <div class="s-head head-row" data-piece>
       <div>
-        <h2>以人因直覺驅動防呆：<em>四大創新模組</em> × 嚴謹輸入驗證</h2>
-        <p class="s-sub">採低視覺疲勞「霧嶼初霜」配色與投幣上掀機台圖示，分頁直接標示 DFD 編號與 D1–D6 儲存徽章，支援深色與 390px 手機版。</p>
+        <h2>介面設計與防呆：<em>四大模組</em>與 SAD10/11 驗證</h2>
+        <p class="s-sub">採低對比「霧嶼初霜」配色與上掀投幣機台圖示，分頁直接標註 DFD 編號與 D1–D6 資料儲存，並支援深色模式與 390px 手機版面。</p>
       </div>
       <div class="swatch-bar">
         <span class="sw"><i style="background:#F3F1EC;border:1px solid #C8BFA8"></i>紙感暖底</span>
@@ -836,7 +902,7 @@ body.hud-hidden #notesPanel{bottom:50px}
       <div class="card" data-piece style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <h3 style="margin:0">SAD11 七類輸入驗證與系統回饋對照（Table 11-6 / 11-9 / 11-10 / 11-14）</h3>
-          <span class="tag t-dark">與任務 D 32 項測試案例 100% 連動</span>
+          <span class="tag t-dark">對應任務 D 32 項原型測試案例</span>
         </div>
         <table class="dt" style="flex:1">
           <thead><tr><th style="width:190px">驗證類型 (Table 11-9)</th><th style="width:125px">應用模組</th><th>具體防呆規則與預設值 (Table 11-6)</th><th>三種回饋與改善式錯誤訊息 (Table 11-10)</th></tr></thead>
@@ -857,8 +923,8 @@ body.hud-hidden #notesPanel{bottom:50px}
   <div class="stage">
     <div class="s-head head-row" data-piece>
       <div>
-        <h2>清楚界定系統邊界：消除硬體改裝與<em>金流風險</em></h2>
-        <p class="s-sub">對照期中簡報（Before）與期末終版（After），四項關鍵邊界全面對齊新版原型並收斂核心價值。</p>
+        <h2>專案範疇與邊界修正：排除硬體改裝與<em>金流風險</em></h2>
+        <p class="s-sub">對照期中簡報（Before）與期末修訂版（After），完成工期、功能範疇、系統角色與付款邊界四項對齊修正。</p>
       </div>
       <div class="seg-tabs" role="tablist" data-tabgroup="scope">
         <button type="button" class="on" data-target="scope-main">期末完整範疇 (After)</button>
@@ -939,12 +1005,12 @@ body.hud-hidden #notesPanel{bottom:50px}
 </section>
 
 <!-- ==================== SLIDE 6: PART B DFD（依新版 Mermaid 22 條資料流重繪透明向量流動版） ==================== -->
-<section class="slide" data-fx="dive" data-part="B 流程" data-title="系統資料流程圖：Context 與 Level 0 DFD" data-time="1.1 分鐘" data-owner="任務 B" data-glyph="DFD" data-pill="PART B · Process Modeling (DFD 新流程同步版)" data-meta="SAD7 Table 7-2 · 22 條上下層平衡 · Rule T 重複標示">
+<section class="slide" data-fx="sketch" data-part="B 流程" data-title="系統資料流程圖：Context 與 Level 0 DFD" data-time="1.1 分鐘" data-owner="任務 B" data-glyph="DFD" data-pill="PART B · Process Modeling (DFD 新流程同步版)" data-meta="SAD7 Table 7-2 · 22 條上下層平衡 · Rule T 重複標示">
   <div class="stage">
     <div class="s-head head-row" data-piece>
       <div>
-        <h2>新版資料流程圖：100% 同步原型與<em>上下層平衡</em></h2>
-        <p class="s-sub">同步新版原型 5 項新資料流（移出待領確認、派工指令、洗程規則更新、逾時移出／故障報修與結案通知、D4 重複檢核），點擊可無限放大。</p>
+        <h2>資料流程圖修正：對齊新版原型與<em>上下層平衡</em></h2>
+        <p class="s-sub">同步新版原型 5 項新資料流（移出待領、派工、洗程更新、通知與 D4 防重），點擊圖面可放大檢視。</p>
       </div>
       <div class="seg-tabs" role="tablist" data-tabgroup="dfd">
         <button type="button" class="on" data-target="dfd-ctx">Context Diagram</button>
@@ -962,7 +1028,7 @@ body.hud-hidden #notesPanel{bottom:50px}
           <div id="dfd-ba" data-panel="dfd" style="display:none;flex:1;flex-direction:column;justify-content:center;padding:8px">
             <div class="ba-grid">
               <div class="ba-box ba-before">
-                <h3 style="margin:0"><span class="tag t-gray">BEFORE</span> 期中 DFD 問題（p.12–14）</h3>
+                <h3 style="margin:0"><span class="tag t-gray">BEFORE</span> 期中 DFD 問題</h3>
                 <div class="ba-row"><b>階層標示錯置</b><p>將 Context Diagram 誤標為 <code>level 0</code>，展開圖又誤標為 <code>level 1</code> / <code>level 0</code> 混用。</p></div>
                 <div class="ba-row"><b>1.0 驗證黑洞與漏流</b><p>三方登入無「驗證結果」輸出；缺少派工指令、D4 查重複報修、自動公告與 D6 寫入流。</p></div>
                 <div class="ba-row"><b>雙向箭頭與舊流程</b><p>資料庫使用雙向箭頭、非標準圓柱圖示，且逾時衣物仍誤由宿管員親自下令移出。</p></div>
@@ -989,10 +1055,10 @@ body.hud-hidden #notesPanel{bottom:50px}
           <div class="card sunk" data-piece style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
             <h3 style="margin-bottom:6px">D1–D6 六大資料儲存索引</h3>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1;align-content:space-evenly">
-              <div style="background:var(--glass);padding:9px 11px;border-radius:10px;border:1px solid var(--line);font-size:13.2px"><span class="tag t-dark" style="margin-right:6px">D1</span>使用者帳號</div>
-              <div style="background:var(--glass);padding:9px 11px;border-radius:10px;border:1px solid var(--line);font-size:13.2px"><span class="tag t-gray" style="margin-right:6px">D2</span>設備狀態</div>
-              <div style="background:var(--glass);padding:9px 11px;border-radius:10px;border:1px solid var(--line);font-size:13.2px"><span class="tag t-gray" style="margin-right:6px">D3</span>預約紀錄</div>
-              <div style="background:var(--glass);padding:9px 11px;border-radius:10px;border:1px solid var(--line);font-size:13.2px"><span class="tag t-alert" style="margin-right:6px">D4</span>維修紀錄</div>
+              <div style="background:var(--glass);padding:9px 11px;border-radius:10px;border:1px solid var(--line);font-size:13.2px"><span class="tag t-beige" style="margin-right:6px">D1</span>使用者帳號</div>
+              <div style="background:var(--glass);padding:9px 11px;border-radius:10px;border:1px solid var(--line);font-size:13.2px"><span class="tag t-beige" style="margin-right:6px">D2</span>設備狀態</div>
+              <div style="background:var(--glass);padding:9px 11px;border-radius:10px;border:1px solid var(--line);font-size:13.2px"><span class="tag t-beige" style="margin-right:6px">D3</span>預約紀錄</div>
+              <div style="background:var(--glass);padding:9px 11px;border-radius:10px;border:1px solid var(--line);font-size:13.2px"><span class="tag t-beige" style="margin-right:6px">D4</span>維修紀錄</div>
               <div style="background:var(--glass);padding:9px 11px;border-radius:10px;border:1px solid var(--line);font-size:13.2px"><span class="tag t-beige" style="margin-right:6px">D5</span>社群貼文</div>
               <div style="background:var(--glass);padding:9px 11px;border-radius:10px;border:1px solid var(--line);font-size:13.2px"><span class="tag t-beige" style="margin-right:6px">D6</span>洗程指南</div>
             </div>
@@ -1008,8 +1074,8 @@ body.hud-hidden #notesPanel{bottom:50px}
   <div class="stage">
     <div class="s-head head-row" data-piece>
       <div>
-        <h2>從預約取衣到報修閉環：以 <em>Fork / Join</em> 與泳道鎖定一致</h2>
-        <p class="s-sub">同步新版原型防呆與逾時出口機制（限一機預約、10 分鐘報到取消、其他住宿生移待領籃、報修欄位與防重檢核），點擊可向量放大。</p>
+        <h2>核心業務流程：預約取衣與報修<em>雙 UML 活動圖</em></h2>
+        <p class="s-sub">同步新版原型防呆與逾時出口（限一機、10 分報到、住宿生移待領籃與報修防重），點擊圖面可放大檢視。</p>
       </div>
       <div class="seg-tabs" role="tablist" data-tabgroup="act">
         <button type="button" class="on" data-target="act-1">Activity 1：智慧推薦與預約洗衣</button>
@@ -1031,11 +1097,11 @@ body.hud-hidden #notesPanel{bottom:50px}
 </section>
 
 <!-- ==================== SLIDE 8: PART C Crow's Foot ERD ==================== -->
-<section class="slide" data-fx="vortex" data-part="C 資料" data-title="Crow's Foot ERD 實體關聯模型" data-time="1.2 分鐘" data-owner="任務 C" data-glyph="ERD" data-pill="PART C · Data Modeling (Crow's Foot ERD 正式版)" data-meta="Total + Disjoint 專化 · 九大核心實體 · 基數繪於關係線兩端">
+<section class="slide" data-fx="sketch" data-part="C 資料" data-title="Crow's Foot ERD 實體關聯模型" data-time="1.2 分鐘" data-owner="任務 C" data-glyph="ERD" data-pill="PART C · Data Modeling (Crow's Foot ERD 正式版)" data-meta="Total + Disjoint 專化 · 九大核心實體 · 基數繪於關係線兩端">
   <div class="stage">
     <div class="s-head" data-piece style="margin-bottom:clamp(8px,1.2vh,14px)">
-      <h2>九大核心實體 ERD：<em>Total + Disjoint</em> 專化與完整基數關聯</h2>
-      <p class="s-sub">USER 採雙線完全專化且互斥 (d) 拆出三類角色，完整對應 D1–D6 資料儲存並內建資安雜湊與彈性派工設計。</p>
+      <h2>實體關聯模型（ERD）：九大核心實體與 <em>Total + Disjoint</em> 專化</h2>
+      <p class="s-sub">USER 採雙線完全專化且互斥 (d) 拆出三類角色，對應 D1–D6 資料儲存並納入密碼雜湊與彈性派工設計。</p>
     </div>
     <div class="s-body">
       <div class="g-split-erd">
@@ -1059,15 +1125,15 @@ body.hud-hidden #notesPanel{bottom:50px}
                 <p style="font-size:12.8px;line-height:1.5"><code>Assigned_Staff_ID (FK, opt.)</code> 採可空設計（<code>0..1</code>），精準表達報修「待派工 → 維修中」轉換。</p>
               </div>
               <div style="background:var(--beige-soft);border-radius:12px;padding:11px 13px;border:1px solid rgba(154,134,109,.3)">
-                <b style="display:block;font-size:13.8px;margin-bottom:3px">④ D1–D6 零漏接對應</b>
-                <p style="font-size:12.8px;line-height:1.5">9 大核心實體與第 6 幕 DFD 六大資料庫完全一對一銜接，確保資料流與欄位一致。</p>
+                <b style="display:block;font-size:13.8px;margin-bottom:3px">④ 與 D1–D6 資料儲存一致對應</b>
+                <p style="font-size:12.8px;line-height:1.5">9 大核心實體與第 6 頁 DFD 六大資料儲存一一對應，確保資料流與欄位結構一致。</p>
               </div>
             </div>
           </div>
           <div class="g3" style="padding-top:12px;border-top:1px dashed var(--line);flex:none">
             <div style="text-align:center"><b class="mono" style="font-size:20px;display:block">9</b><span class="muted" style="font-size:12px">核心實體</span></div>
             <div style="text-align:center"><b class="mono" style="font-size:20px;display:block">6 / 6</b><span class="muted" style="font-size:12px">D1–D6 對應</span></div>
-            <div style="text-align:center"><b class="mono" style="font-size:20px;display:block">3NF</b><span class="muted" style="font-size:12px">零更新異常</span></div>
+            <div style="text-align:center"><b class="mono" style="font-size:20px;display:block">3NF</b><span class="muted" style="font-size:12px">符合正規化</span></div>
           </div>
         </div>
       </div>
@@ -1080,8 +1146,8 @@ body.hud-hidden #notesPanel{bottom:50px}
   <div class="stage">
     <div class="s-head head-row" data-piece>
       <div>
-        <h2>以預約紀錄為例：三階段拆表根除冗餘與<em>更新異常</em></h2>
-        <p class="s-sub">將複合主鍵表單 <code>RESERVATION_RECORD(Reservation_ID, Machine_ID, ...)</code> 逐步拆解為 4 張精準 3NF 資料表。</p>
+        <h2>資料庫正規化（1NF → 3NF）：降低冗餘與<em>更新異常</em></h2>
+        <p class="s-sub">以預約紀錄複合主鍵表單 <code>RESERVATION_RECORD(Reservation_ID, Machine_ID, ...)</code> 為例，逐步拆解為 4 張符合 3NF 的資料表。</p>
       </div>
       <div class="seg-tabs" role="tablist" data-tabgroup="nf">
         <button type="button" class="on" data-target="nf-all">全流程對照</button>
@@ -1195,8 +1261,8 @@ body.hud-hidden #notesPanel{bottom:50px}
   <div class="stage">
     <div class="s-head head-row" data-piece>
       <div>
-        <h2>9 週（45 工作天）精準排程：<em>33 天</em>關鍵路徑 ＋ 12 天緩衝</h2>
-        <p class="s-sub">修正期中報告（p.10–11）34 天誤算與任務重疊矛盾；關鍵路徑 <code class="mono">T2 → T3 → T5 → T7 → T8 → T9 = 33 天</code>。</p>
+        <h2>9 週時程修正：<em>33 天</em>關鍵路徑與 12 天緩衝</h2>
+        <p class="s-sub">修正期中 34 天誤算與任務重疊矛盾；關鍵路徑 <code class="mono">T2 → T3 → T5 → T7 → T8 → T9 = 33 天</code>。</p>
       </div>
       <div class="seg-tabs" role="tablist" data-tabgroup="sched">
         <button type="button" class="on" data-target="sched-gantt">修正版甘特圖</button>
@@ -1225,14 +1291,14 @@ body.hud-hidden #notesPanel{bottom:50px}
       </div>
 
       <div id="sched-cpa" data-panel="sched" style="flex:1;min-height:0;display:none;flex-direction:column;gap:10px">
-        <div class="g-split-46" style="flex:1">
-          <div class="card" data-piece data-anchor style="display:flex;flex-direction:column;padding:14px">
+        <div class="g-split-cpa" style="flex:1">
+          <div class="card" data-piece data-anchor style="display:flex;flex-direction:column;padding:12px 14px">
             <h3 style="margin-bottom:4px">修正版 CPA 網路圖</h3>
-            <div class="svg-wrap" id="svgCPA"></div>
+            <div class="diag-stage" id="svgCPA" data-zoom="修正版 CPA 網路圖｜關鍵路徑 T2 → T3 → T5 → T7 → T8 → T9 = 33 工作天"></div>
           </div>
-          <div class="card" data-piece style="display:flex;flex-direction:column;padding:14px;overflow:auto">
-            <h3 style="margin-bottom:6px">關鍵路徑計算表 (ES / EF / LS / LF / Slack)</h3>
-            <table class="dt">
+          <div class="card" data-piece style="display:flex;flex-direction:column;padding:12px 16px;overflow:auto">
+            <h3 style="margin-bottom:8px">關鍵路徑計算表 (ES / EF / LS / LF / Slack)</h3>
+            <table class="dt cpa-dt">
               <thead><tr><th>代號</th><th>任務名稱</th><th class="num">工期</th><th class="num">ES</th><th class="num">EF</th><th class="num">LS</th><th class="num">LF</th><th class="num">Slack</th></tr></thead>
               <tbody id="cpaTableBody"></tbody>
             </table>
@@ -1243,7 +1309,7 @@ body.hud-hidden #notesPanel{bottom:50px}
       <div id="sched-ba" data-panel="sched" style="flex:1;min-height:0;display:none;flex-direction:column">
         <div class="ba-grid">
           <div class="ba-box ba-before" data-piece>
-            <h3 style="margin:0"><span class="tag t-gray">BEFORE</span> 期中排程缺漏（期中簡報 p.10–11）</h3>
+            <h3 style="margin:0"><span class="tag t-gray">BEFORE</span> 期中排程缺漏</h3>
             <div class="ba-row"><b>關鍵路徑天數誤算</b><p>CPA 標題標示 <code>Total = 34 working days</code>，但節點實際總和 <code>3+3+5+12+5+5 = 33</code> 天，自相矛盾。</p></div>
             <div class="ba-row"><b>任務重疊違反前後置</b><p>甘特圖中 <code>T2/T3</code>（W1–W2）及 <code>T6/T7/T8</code>（W6–W7）平行重疊，與 CPA 箭頭邏輯不符。</p></div>
             <div class="ba-row"><b>無緩衝說明與英文拼誤</b><p>標題誤拼 <code>Gant Chart</code>，節點寫 <code>Lecture &amp; Planning</code>，且未說明 45 天中剩餘天數用途。</p></div>
@@ -1265,8 +1331,8 @@ body.hud-hidden #notesPanel{bottom:50px}
   <div class="stage">
     <div class="s-head head-row" data-piece>
       <div>
-        <h2>低門檻高報酬：<em>2.59 年</em>回收成本，五年淨現值達 <em>+$88,493</em></h2>
-        <p class="s-sub">將期中定性敘述（p.7–8）深化為單棟 B1 五年期折現模型（r=10%，單位：新台幣元），創造持續節能與工時紅利。</p>
+        <h2>五年期成本效益：預估 <em>2.59 年</em>回本、NPV <em>+$88,493</em></h2>
+        <p class="s-sub">以單棟 B1 洗衣房（12 台、年洗約 13,500 缸）建立五年期情境折現模型（折現率 r = 10%，單位：新台幣元），補充期中定性敘述。</p>
       </div>
       <div class="seg-tabs" role="tablist" data-tabgroup="fin">
         <button type="button" class="on" data-target="fin-struct">成本效益拆解</button>
@@ -1324,10 +1390,10 @@ body.hud-hidden #notesPanel{bottom:50px}
           </div>
         </div>
 
-        <div class="card" data-piece id="fin-table" data-panel="fin" style="display:none;flex-direction:column;justify-content:space-between;overflow:auto">
-          <div>
-            <h3 style="margin-bottom:8px">五年期財務試算總表（折現率 10%，新台幣元）</h3>
-            <table class="dt">
+        <div class="card" data-piece id="fin-table" data-panel="fin" style="display:none;flex-direction:column;justify-content:space-between;gap:10px;overflow:auto">
+          <div style="flex:1;display:flex;flex-direction:column">
+            <h3 style="margin-bottom:10px">五年期財務試算總表（折現率 10%，新台幣元）</h3>
+            <table class="dt fin-dt" style="flex:1">
               <thead><tr><th>項目</th><th class="num">Y0</th><th class="num">Y1</th><th class="num">Y2</th><th class="num">Y3</th><th class="num">Y4</th><th class="num">Y5</th><th class="num">合計</th></tr></thead>
               <tbody>
                 <tr><td>有形效益</td><td class="num">0</td><td class="num">75,000</td><td class="num">75,000</td><td class="num">75,000</td><td class="num">75,000</td><td class="num">75,000</td><td class="num"><b>375,000</b></td></tr>
@@ -1340,8 +1406,8 @@ body.hud-hidden #notesPanel{bottom:50px}
             </table>
           </div>
           <div class="fin-row-box hi" style="flex:none;margin-top:10px">
-            <div class="fin-row-hd"><span>損益兩平精算公式</span><span class="mono">2 + (24,545 ÷ 41,322) ≈ 2.59 年</span></div>
-            <p>約 <b>2 年 7 個月</b>即完全回收初期 $120,000 建置投入，後兩年純享年均 $3.5 萬以上淨現值紅利。</p>
+            <div class="fin-row-hd"><span>損益兩平估算公式</span><span class="mono">2 + (24,545 ÷ 41,322) ≈ 2.59 年</span></div>
+            <p>依情境估算約 <b>2 年 7 個月</b>可回收初期 $120,000 建置投入，第 4–5 年預估每年維持約 $3.4 萬以上淨現值現金流。</p>
           </div>
         </div>
 
@@ -1349,12 +1415,12 @@ body.hud-hidden #notesPanel{bottom:50px}
           <h3 style="margin:0">財務分析深度演進（期中 Before → 期末 After）</h3>
           <div class="fin-rows">
             <div class="fin-row-box">
-              <div class="fin-row-hd"><span style="color:#B4B7BA">BEFORE・期中報告（p.7–9）</span><span class="tag t-line">無量化數字</span></div>
-              <p>僅列出使用者／管理者 4 條定性效益與 3 類成本名稱；經濟可行性只寫「免費開發工具與 AI 輔助、無外包費用」，無法證明投資價值。</p>
+              <div class="fin-row-hd"><span style="color:#B4B7BA">BEFORE・期中報告</span><span class="tag t-line">無量化數字</span></div>
+              <p>僅列出使用者／管理者 4 條定性效益與 3 類成本名稱；經濟可行性只寫「免費開發工具與 AI 輔助、無外包費用」，缺乏量化投資評估。</p>
             </div>
             <div class="fin-row-box hi">
-              <div class="fin-row-hd"><span>AFTER・期末實務導入財務模型</span><span class="tag t-dark">100% 可驗證</span></div>
-              <p>以單棟 12 台、年洗 13,500 缸與折現率 <b>10%</b> 完整估算軟硬體與雲端維運成本，算出 <b>PV 效益 $284,309 vs PV 成本 $195,816</b>，證實 NPV +$88,493、ROI 45.19%。</p>
+              <div class="fin-row-hd"><span>AFTER・期末情境財務試算模型</span><span class="tag t-dark">量化情境試算</span></div>
+              <p>以單棟 12 台、年洗 13,500 缸與折現率 <b>10%</b> 估算軟硬體與雲端維運成本，算出 <b>PV 效益 $284,309 vs PV 成本 $195,816</b>，預估 NPV +$88,493、ROI 45.19%。</p>
             </div>
           </div>
         </div>
@@ -1367,8 +1433,8 @@ body.hud-hidden #notesPanel{bottom:50px}
 <section class="slide" data-fx="dive" data-part="D 財務" data-title="六大可行性分析與政治推動策略" data-time="0.8 分鐘" data-owner="任務 D" data-glyph="6×" data-pill="PART D · Six Feasibility Dimensions" data-meta="期中 4 構面 → 期末 6 構面全面升級 (Before / After)">
   <div class="stage">
     <div class="s-head" data-piece>
-      <h2>從期中 4 構面升級 <em>6 大可行性</em>：以三方策略化解政治阻力</h2>
-      <p class="s-sub">期中報告（p.9）僅評估技術／經濟／作業／時程四項；期末全面補齊「法律與合約」及「政治可行性」落地對策。</p>
+      <h2>六大可行性評估：補齊<em>法律合約</em>與政治推動對策</h2>
+      <p class="s-sub">期中報告僅評估技術／經濟／作業／時程四項；期末補齊「法律與合約」及「政治可行性」之評估與推動策略。</p>
     </div>
     <div class="s-body">
       <div class="g-split-46">
@@ -1426,10 +1492,10 @@ body.hud-hidden #notesPanel{bottom:50px}
 </section>
 
 <!-- ==================== SLIDE 13: PART D 系統測試計畫（對齊給D組_測試案例 32 項＋SAD10 五大易用性指標） ==================== -->
-<section class="slide" data-fx="portal" data-part="D 財務" data-title="系統測試計畫：三層功能 ＋ Alpha & Beta" data-time="0.9 分鐘" data-owner="任務 D" data-glyph="TEST" data-pill="PART D · Test Plan (SAD10 / SAD13)" data-meta="U-01..15 / I-01..12 / S-01..05 · Alpha 四大測項 + Beta 五大易用性">
+<section class="slide" data-fx="sketch" data-part="D 財務" data-title="系統測試計畫：三層功能 ＋ Alpha & Beta" data-time="0.9 分鐘" data-owner="任務 D" data-glyph="TEST" data-pill="PART D · Test Plan (SAD10 / SAD13)" data-meta="U-01..15 / I-01..12 / S-01..05 · Alpha 四大測項 + Beta 五大易用性">
   <div class="stage">
     <div class="s-head" data-piece>
-      <h2>雙重品保防線：<em>32 項原型連動測試</em> × 量化效能資安驗收</h2>
+      <h2>系統測試計畫：<em>32 項功能測試</em>與 Alpha／Beta 驗收</h2>
       <p class="s-sub">開發期逐層驗證 U-01–U-15、I-01–I-12 與 S-01–S-05 案例；上線前以 Alpha 四大測項與 SAD10 五大易用性指標把關。</p>
     </div>
     <div class="s-body">
@@ -1483,77 +1549,105 @@ body.hud-hidden #notesPanel{bottom:50px}
 </section>
 
 <!-- ==================== SLIDE 14: PART D 導入、培訓、維運與 MTBF ==================== -->
-<section class="slide" data-fx="prism" data-part="D 財務" data-title="導入策略、雙軌培訓、維運與 MTBF" data-time="0.9 分鐘" data-owner="任務 D" data-glyph="MTBF" data-pill="PART D · Implementation & Maintenance" data-meta="Pilot + Phased · 四維運 · 月可用率 ≥ 99.5%">
+<section class="slide" data-fx="prism" data-part="D 財務" data-title="導入策略、雙軌培訓、維運與 MTBF" data-time="0.9 分鐘" data-owner="任務 D" data-glyph="MTBF" data-pill="PART D · Implementation & Maintenance" data-meta="Pilot + Phased · 四類維運 · MTBF 雙軌追蹤">
   <div class="stage">
     <div class="s-head" data-piece>
-      <h2>風險可控的兩階段上線，以 <em>MTBF</em> 守護 <span data-count="99.5" data-dec="1" data-suffix="%">99.5%</span> 穩定營運</h2>
-      <p class="s-sub">避開全校直接切換高風險與無舊系統可供平行的限制，從單棟 B1 試點出發，穩健複製推廣至全校宿舍。</p>
+      <h2>導入策略、雙軌培訓與 <em>MTBF</em> 維運追蹤</h2>
+      <p class="s-sub">因全校直接切換風險高且無既有數位系統可平行運作，規劃以單棟 B1 試點並分兩階段上線，待驗證穩定後再評估推廣。</p>
     </div>
     <div class="s-body">
-      <div class="g2" style="flex:none">
-        <div class="card accent-top" data-piece style="--c:#232527;padding:13px 17px">
-          <h3>導入策略：Location (Pilot) ＋ Phased</h3>
-          <div class="g2" style="gap:10px;margin-top:6px">
-            <div style="background:var(--sunk);border-radius:11px;padding:10px 13px">
-              <div style="font-weight:700;font-size:13px;color:var(--ink)">Phase 1（第 1–2 週・核心痛點）</div>
-              <p style="font-size:12.6px;margin-top:3px">B1 單棟試點：登入、即時看板、預約候補、取衣提醒與逾時自助移待領籃、報修派單。</p>
+      <div class="g2" style="flex:1">
+        <div class="card accent-top" data-piece style="--c:#232527;display:flex;flex-direction:column;gap:10px;padding:15px 19px">
+          <h3 style="margin:0">導入策略：Location (Pilot) ＋ Phased</h3>
+          <div class="g2" style="gap:11px;flex:1">
+            <div style="background:var(--sunk);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;justify-content:center;gap:6px">
+              <div style="font-weight:700;font-size:clamp(13.8px,1.08vw,15.5px);color:var(--ink)">Phase 1（第 1–2 週・核心痛點）</div>
+              <p style="font-size:clamp(13.2px,1.02vw,14.6px);line-height:1.58">B1 單棟試點：帳號登入、即時看板、預約候補、取衣提醒與逾時自助移待領籃、故障報修與派單。</p>
             </div>
-            <div style="background:var(--beige-soft);border-radius:11px;padding:10px 13px">
-              <div style="font-weight:700;font-size:13px;color:var(--ink)">Phase 2（第 3–4 週・加值創新）</div>
-              <p style="font-size:12.6px;margin-top:3px">校準真實數據後開放：智慧推薦、行程比對、洗程小幫手、失物牆與報表。</p>
+            <div style="background:var(--beige-soft);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;justify-content:center;gap:6px">
+              <div style="font-weight:700;font-size:clamp(13.8px,1.08vw,15.5px);color:var(--ink)">Phase 2（第 3–4 週・加值創新）</div>
+              <p style="font-size:clamp(13.2px,1.02vw,14.6px);line-height:1.58">結合初期真實數據校準模型後開放：智慧時段推薦、個人行程比對、洗程小幫手、失物牆與營運報表。</p>
             </div>
           </div>
         </div>
-        <div class="card accent-top" data-piece style="--c:var(--beige-deep);padding:13px 17px">
-          <h3>雙軌培訓規劃（對應 C 組 T9：5 工作天）</h3>
-          <div class="g2" style="gap:10px;margin-top:6px">
-            <div style="background:var(--sunk);border-radius:11px;padding:10px 13px">
-              <div style="font-weight:700;font-size:13px;color:var(--ink)">學生端（輕量自助）</div>
-              <p style="font-size:12.6px;margin-top:3px">機台上方 QR Code 海報（標明投幣／保留 10 分／逾時移待領籃規則）＋ <b>30 秒短影音</b>。</p>
+        <div class="card accent-top" data-piece style="--c:var(--beige-deep);display:flex;flex-direction:column;gap:10px;padding:15px 19px">
+          <h3 style="margin:0">雙軌培訓規劃（對應 C 組 T9：5 工作天）</h3>
+          <div class="g2" style="gap:11px;flex:1">
+            <div style="background:var(--sunk);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;justify-content:center;gap:6px">
+              <div style="font-weight:700;font-size:clamp(13.8px,1.08vw,15.5px);color:var(--ink)">學生端（輕量自助引導）</div>
+              <p style="font-size:clamp(13.2px,1.02vw,14.6px);line-height:1.58">機台上方張貼 QR Code 海報（標明投幣／保留 10 分／逾時移待領籃規則），輔以線上 FAQ 與 <b>30 秒短影音</b>。</p>
             </div>
-            <div style="background:var(--beige-soft);border-radius:11px;padding:10px 13px">
-              <div style="font-weight:700;font-size:13px;color:var(--ink)">管理／維修端（實體演練）</div>
-              <p style="font-size:12.6px;margin-top:3px">角色專屬操作手冊（派單／待料／洗程規則維護／社群隱藏／報表）＋ <b>60 分鐘實機訓練</b>。</p>
+            <div style="background:var(--beige-soft);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;justify-content:center;gap:6px">
+              <div style="font-weight:700;font-size:clamp(13.8px,1.08vw,15.5px);color:var(--ink)">管理／維修端（手冊＋實機）</div>
+              <p style="font-size:clamp(13.2px,1.02vw,14.6px);line-height:1.58">提供角色專屬操作手冊（派單／待料／洗程規則維護／社群隱藏／報表），並辦理 <b>1 場 60 分鐘實機訓練</b>。</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="g4" style="flex:1">
-        <div class="card" data-piece style="display:flex;flex-direction:column;justify-content:space-between;gap:8px">
-          <div>
-            <span class="tag t-dark" style="margin-bottom:9px">Corrective 修正型</span>
-            <p style="font-size:13.6px;line-height:1.56">修復推播漏發、跨午夜 (<code>00:00</code>) 預約計算異常、外掛感測器斷線誤報等線上 Bug。</p>
+      <div class="g4" style="flex:1.18">
+        <div class="card" data-piece style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px 18px">
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+              <span class="tag t-dark" style="font-size:12.5px">Corrective 修正型</span>
+            </div>
+            <b style="font-size:clamp(14px,1.08vw,15.5px);color:var(--ink)">修復上線後系統錯誤與異常</b>
+            <ul class="clean" style="--dot:#232527;gap:6px;font-size:clamp(13px,1.02vw,14.5px)">
+              <li>修復推播漏發與延遲異常</li>
+              <li>修正跨午夜 (<code>00:00</code>) 預約計算</li>
+              <li>排除外掛感測器斷線誤報</li>
+            </ul>
           </div>
-          <div style="padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)">目標：異常即時回報與快速熱修</div>
+          <div style="padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)">重點：異常即時回報與快速熱修</div>
         </div>
-        <div class="card" data-piece style="display:flex;flex-direction:column;justify-content:space-between;gap:8px">
-          <div>
-            <span class="tag t-gray" style="margin-bottom:9px">Adaptive 調適型</span>
-            <p style="font-size:13.6px;line-height:1.56">配合新學期宿舍名單批次匯入、新增不同型號機台洗程參數、行動瀏覽器排版適配。</p>
+        <div class="card" data-piece style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px 18px">
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+              <span class="tag t-gray" style="font-size:12.5px">Adaptive 調適型</span>
+            </div>
+            <b style="font-size:clamp(14px,1.08vw,15.5px);color:var(--ink)">因應外部環境與規格變更</b>
+            <ul class="clean" style="--dot:#676C70;gap:6px;font-size:clamp(13px,1.02vw,14.5px)">
+              <li>新學期宿舍名單批次匯入</li>
+              <li>新增不同型號機台洗程參數</li>
+              <li>因應手機瀏覽器更新調適排版</li>
+            </ul>
           </div>
-          <div style="padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)">目標：隨學期與硬體規格彈性延伸</div>
+          <div style="padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)">重點：隨學期與硬體規格彈性延伸</div>
         </div>
-        <div class="card" data-piece style="display:flex;flex-direction:column;justify-content:space-between;gap:8px">
-          <div>
-            <span class="tag t-beige" style="margin-bottom:9px">Perfective 完善型</span>
-            <p style="font-size:13.6px;line-height:1.56">依試點數據優化智慧推薦準確率、補齊瀏覽器上一頁路由與實測水電規格，未來擴充英文介面。</p>
+        <div class="card" data-piece style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px 18px">
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+              <span class="tag t-beige" style="font-size:12.5px">Perfective 完善型</span>
+            </div>
+            <b style="font-size:clamp(14px,1.08vw,15.5px);color:var(--ink)">依回饋優化效能與擴充功能</b>
+            <ul class="clean" style="--dot:var(--beige-deep);gap:6px;font-size:clamp(13px,1.02vw,14.5px)">
+              <li>依試點數據校準推薦準確率</li>
+              <li>補齊上一頁路由與實測水電表</li>
+              <li>評估擴充英文介面與行動支付</li>
+            </ul>
           </div>
-          <div style="padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)">目標：持續迭代提升使用滿意度</div>
+          <div style="padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)">重點：持續迭代提升使用體驗</div>
         </div>
-        <div class="card" data-piece style="display:flex;flex-direction:column;justify-content:space-between;gap:8px">
-          <div>
-            <span class="tag t-dark" style="margin-bottom:9px">Preventive 預防型</span>
-            <p style="font-size:13.6px;line-height:1.56">定期資料庫備份與索引清理、SSL 憑證到期前自動更新、每學期開學前壓測與感測器巡檢。</p>
+        <div class="card" data-piece style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px 18px">
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+              <span class="tag t-dark" style="font-size:12.5px">Preventive 預防型</span>
+            </div>
+            <b style="font-size:clamp(14px,1.08vw,15.5px);color:var(--ink)">主動維護以降低未來故障率</b>
+            <ul class="clean" style="--dot:#232527;gap:6px;font-size:clamp(13px,1.02vw,14.5px)">
+              <li>定期資料庫備份與索引清理</li>
+              <li>SSL 憑證到期前自動更新</li>
+              <li>每學期開學前壓測與感測巡檢</li>
+            </ul>
           </div>
-          <div style="padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)">目標：防範尖峰塞車與資安斷鏈</div>
+          <div style="padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)">重點：防範尖峰塞車與資安風險</div>
         </div>
       </div>
 
-      <div class="mtbf-banner" data-piece data-anchor>
+      <div class="mtbf-banner" data-piece data-anchor style="padding:16px 24px">
         <div>
-          <b style="font-family:var(--f-serif);font-size:16.5px;color:var(--beige)">MTBF 雙軌系統穩定度追蹤</b>
-          <p style="font-size:13px;color:#DFDDD7;margin-top:3px">① 系統面：監控服務月度可用率 <b>≥ 99.5%</b>　｜　② 設備面：整合 <code>MAINTENANCE_TICKET</code> 工單統計各台機台故障間隔，提供預防保養與設備汰換依據。</p>
+          <b style="font-family:var(--f-serif);font-size:17.5px;color:var(--beige)">MTBF 雙軌穩定度追蹤指標</b>
+          <p style="font-size:13.8px;color:#DFDDD7;margin-top:4px;line-height:1.5">① 系統面：監控服務可用率（設定<b>目標</b>月度可用率 <b>≥ 99.5%</b>，即單月異常與維護停機上限約 3.6 小時） ｜ ② 設備面：整合 <code>MAINTENANCE_TICKET</code> 工單計算各台機台故障間隔，供預防保養與設備汰換參考。</p>
         </div>
         <div class="mtbf-formula">MTBF = 總正常運行時間 ÷ 故障次數</div>
       </div>
@@ -1562,18 +1656,18 @@ body.hud-hidden #notesPanel{bottom:50px}
 </section>
 
 <!-- ==================== SLIDE 15: 總結與 Q&A ==================== -->
-<section class="slide" data-fx="vortex" data-part="結尾" data-title="總結與 Q&amp;A" data-time="0.5 分鐘" data-owner="第 16 組總結" data-glyph="FIN" data-pill="CONCLUSION · 衣切就緒，洗出望外" data-meta="Q&A SESSION · 第 16 組 THANK YOU">
+<section class="slide" data-fx="vortex" data-part="結尾" data-title="總結與 Q&amp;A" data-time="0.5 分鐘" data-owner="第 16 組總結" data-glyph="FIN" data-pill="CONCLUSION · 期末總結與 Q&A" data-meta="Q&A SESSION · 第 16 組 THANK YOU">
   <div class="stage" style="justify-content:center;gap:clamp(22px,3.5vh,40px)">
     <div style="text-align:center;max-width:920px;margin:0 auto">
       <div class="cover-eyebrow" data-piece style="margin-bottom:16px">SAD FINAL PRESENTATION · 第 16 組｜邱彥鈞・張展睿・郝浚丞・張耕爾</div>
-      <h2 class="serif" data-piece data-anchor style="font-size:clamp(40px,5.4vw,78px);font-weight:900;letter-spacing:.08em;color:#F8F5EE;line-height:1.1">衣切就緒，<span style="background:linear-gradient(115deg,#FAF5EC,var(--beige),#A6A9AC);-webkit-background-clip:text;-webkit-text-fill-color:transparent">洗出望外</span></h2>
-      <p data-piece style="font-size:clamp(14.5px,1.28vw,18px);color:#C5C3BE;margin-top:14px;line-height:1.72">從期中雛形全面進化，串聯互動原型、零黑洞流程、3NF 資料模型與五年量化財務——<br>為宿舍洗衣房交出一份<b>零金流風險、2.59 年回本、開箱即用</b>的智慧落地藍圖。</p>
+      <h2 class="serif" data-piece data-anchor style="font-size:clamp(36px,4.8vw,68px);font-weight:900;letter-spacing:.06em;color:#F8F5EE;line-height:1.12">智慧宿舍洗衣管理系統<br><span style="background:linear-gradient(115deg,#FAF5EC,var(--beige),#A6A9AC);-webkit-background-clip:text;-webkit-text-fill-color:transparent">期末總結與 Q&amp;A</span></h2>
+      <p data-piece style="font-size:clamp(14.5px,1.24vw,17.5px);color:#C5C3BE;margin-top:16px;line-height:1.72">彙整互動網頁原型、平衡 DFD 與雙活動圖、3NF 資料模型、33 天關鍵路徑排程，以及五年情境財務估算與測試維運規劃——<br>為宿舍 B1 洗衣房提出<b>零金流風險、預估 2.59 年回本、可分階段驗證</b>的系統分析與設計方案。</p>
     </div>
     <div class="g4">
-      <div class="cover-kpi" data-piece style="border-top:3px solid var(--beige)"><b>互動原型驗證</b><span>滾輪選時＋逾時自助移出<br>深淺雙色與 390px 實機演示</span></div>
-      <div class="cover-kpi" data-piece style="border-top:3px solid #969A9E"><b>流程全面對齊</b><span>9 週範疇零金流邊界<br>22 流平衡 DFD＋雙活動圖</span></div>
-      <div class="cover-kpi" data-piece style="border-top:3px solid var(--beige)"><b>資料與排程精算</b><span>9 實體 3NF 零冗餘<br>33 天關鍵路徑＋12 天緩衝</span></div>
-      <div class="cover-kpi" data-piece style="border-top:3px solid #969A9E"><b>財務與穩健落地</b><span>NPV +$88.5K / ROI 45.2%<br>32 項測試 / 99.5% 可用率</span></div>
+      <div class="cover-kpi" data-piece style="border-top:3px solid var(--beige)"><b>互動原型實作</b><span>滾輪選時＋逾時自助移出<br>深淺雙色與 390px 響應式介面</span></div>
+      <div class="cover-kpi" data-piece style="border-top:3px solid #969A9E"><b>流程模型對齊</b><span>9 週範疇與零金流邊界<br>22 流平衡 DFD＋雙活動圖</span></div>
+      <div class="cover-kpi" data-piece style="border-top:3px solid var(--beige)"><b>資料與時程修正</b><span>9 實體 3NF 拆表設計<br>33 天關鍵路徑＋12 天緩衝</span></div>
+      <div class="cover-kpi" data-piece style="border-top:3px solid #969A9E"><b>財務估算與維運</b><span>情境 NPV +$88.5K / ROI 45.2%<br>32 項測試 / 目標可用率 ≥ 99.5%</span></div>
     </div>
     <div data-piece style="display:flex;justify-content:center;align-items:center;gap:14px">
       <button class="hbtn on" id="btnJumpDemo" type="button" style="height:42px;padding:0 22px;font-size:14px;border-radius:999px">▶ 回到第 3 幕體驗新版互動原型</button>
@@ -1601,7 +1695,6 @@ body.hud-hidden #notesPanel{bottom:50px}
   </div>
   <div class="hud-group">
     <button class="hbtn hud-hide-sm" id="btnFxMode" type="button" title="切換轉場特效模式">✦ 劇本特效</button>
-    <button class="hbtn hud-hide-sm mono" id="btnTimer" type="button" title="單擊開始/暫停，雙擊歸零">⏱ 00:00</button>
     <button class="hbtn" id="btnNotes" type="button" title="切換講者備忘錄 (N)">📝 講者稿</button>
     <button class="hbtn" id="btnFS" type="button" title="全螢幕切換 (F)">⛶ 全螢幕</button>
     <button class="hbtn" id="btnHideHud" type="button" title="隱藏底部控制列 (H)">⌄ 隱藏</button>
@@ -2791,21 +2884,21 @@ const SCENES=[
 
 /* ---------- 2. 講者稿資料（同步新版原型與新流程） ---------- */
 const NOTES=[
-  {tip:'開場建立品牌記憶點「衣定有位」，直接拋出四組核心數據。',text:'各位老師、同學大家好！我們是第 16 組邱彥鈞、張展睿、郝浚丞、張耕爾。相信住過宿舍的同學都有同一個惡夢——抱著一大桶衣服走到 B1，才發現 8 台洗衣機全滿。今天我們帶來「衣定有位」智慧宿舍洗衣管理系統，用 9 週規劃、33 天關鍵路徑、五年淨現值 +$88,493 與 2.59 年回本的高可行性方案，讓住宿生從此不再白跑 B1。'},
-  {tip:'用 24 小時尖峰圖表定調問題嚴重度，點出逾時改由其他住宿生自助移出與 3 角色分工。',text:'以單棟 B1 洗衣房 8 洗 4 烘共 12 台機台為基準，每天平均洗滌 37 缸、一年約 13,500 缸。右側 4 週歷史使用率顯示每晚 19 到 22 點飆升至 78% 到 95%。期末我們收斂為學生、宿管員與維修人員三類核心操作者，並將逾時 20 分鐘的衣物移出機制交由其他住宿生確認自助移至待領籃，宿管僅接收通知，更貼近宿舍實務。'},
-  {tip:'新版互動原型主秀（約 4 分 30 秒）：依右側 6 步腳本演示，並可用頂列「📱 390px」與「◐ 深淺」實測跨裝置與深色模式！',text:'接下來直接進入新版互動原型 Live Demo！打開停在 18:30 登入頁：第一步先故意輸入 abc@gmail.com 觸發紅框防呆，再以 113000123@g.nccu.edu.tw 登入；第二步看 2.0 即時看板並按「+5 分」使 W-04 滿 20 分，現場示範住宿生勾選確認移至待領籃；第三步用 6.0 時／分滾輪先選 19:00 顯示時間不夠（37+10=47分），改選 20:30 預約最推薦時段；第四步按自動播放或 +5/+15 分完成 10 分鐘報到並檢視通知；第五步看洗程小幫手與失物牆「先預覽遮蔽再確認發布」；最後切換宿管與維修端走完報修派工、待料修復與 24H 報表。'},
-  {tip:'對照 SAD10/11 表格：七類輸入驗證、三種回饋、改善式錯誤訊息，並誠實點出單頁無法使用瀏覽器上一頁之限制。',text:'新版介面採低疲勞「霧嶼初霜」配色與上掀投幣式機台圖示，每個分頁皆標註 DFD 編號與 D1–D6 儲存來源，並支援深色模式與 390px 手機版。表格完整對照 SAD11 Table 11-9 的七大驗證規則與 Table 11-10 改善式錯誤訊息，也依 Table 10-11 誠實標註單頁原型暫不支援瀏覽器上一頁，列為正式版優先改善項。'},
-  {tip:'可切換「期中 → 期末對照」頁籤，強調逾時衣物移至待領籃、洗程指南維護與零金流三項對齊！',text:'接著說明系統範疇與期中修正對照。我們對齊新版原型完成四項關鍵修正：統一 9 週 45 工作天與每缸 37 分鐘參數、在 In Scope 補入學生端「逾時衣物移至待領籃」與管理端「洗程指南維護」、精簡三類角色，並將 Out of Scope 明確定調為系統只做預約與通知、不處理任何付款、維持現場投幣。'},
-  {tip:'可切換 Context、Level 0 (1.0/6.0/2.0)、Level 0 (3.0/4.0/5.0) 與前後對照四頁籤，強調 22 條資料流 100% 平衡！',text:'新版 Context 與 Level 0 DFD 與剛才的原型 100% 同步：共有 22 條外部資料流達成上下層完全平衡，補齊學生「移出待領確認」、宿管「派工指令」「洗程規則更新」及只通知不需處理的「逾時移出通知」「故障報修與結案通知」；3.0 新增 D4 讀出「既有維修紀錄」阻擋重複報修，6.0 補上 D6 寫入流，徹底消除黑洞。'},
-  {tip:'切換橫向寬幅 Activity 1 與水平四泳道 Activity 2，強調準時取衣／逾時分流、住宿生移出、報修防重與宿管結案！',text:'兩張 UML 活動圖皆融合新版原型防呆與完整結案邏輯：橫向寬幅 Activity 1 涵蓋 37+10 分時間判斷與永續洗程建議、一人限一機預約檢核、Fork/Join 保留 10 分鐘與報到提醒、10 分未報到自動取消，並明確分流「準時取衣」與「逾時 10 分提醒 → 20 分開放其他住宿生勾選移至待領籃」；四泳道 Activity 2 則納入報修欄位與防重檢核、雙組三軌 Fork/Join、待料公告回圈，並由系統通知雙方後交宿管員檢視結案。'},
-  {tip:'指明 USER 的 Total + Disjoint 專化、Password_Hash 與 D1–D6 零漏接。',text:'資料塑模方面，我們的 Crow’s Foot ERD 將基數符號直接畫在關係線兩端，9 大實體 100% 對應 D1 到 D6。USER 超類型採雙線 Total + Disjoint (d) 專化，並預置 Password_Hash 與允許空值的 Assigned_Staff_ID 以精準支援待派工流程。'},
-  {tip:'可停留在「全流程對照」，若老師追問細節可點選 1NF/2NF/3NF 分頁放大。',text:'以預約紀錄複合主鍵表單展示 1NF 到 3NF 正規化：2NF 消除對複合主鍵的部分相依拆出 MACHINE 與關聯表，3NF 切斷對學生姓名與 Email 的遞移相依獨立出 STUDENT 表，達成四表 3NF 架構與單一事實來源。'},
-  {tip:'可切換「期中 → 期末對照」頁籤，凸顯我們修正了期中 34 天誤算與任務重疊！',text:'針對期中甘特圖與 CPA 出現 34 天誤算及 T2/T3、T6/T7/T8 重疊矛盾，我們全面重算修正：關鍵路徑 T2→T3→T5→T7→T8→T9 精準為 33 天，Day 34 到 45 明確定性為 12 天整體專案緩衝，T1 浮時 30 天、T4 與 T6 浮時 2 天。'},
-  {tip:'強調「期中定性 → 期末五年量化」大升級，報出 NPV、ROI 與 2.59 年回本。',text:'財務分析是期末大幅深化的亮點：期中僅條列定性效益，期末建立單棟 12 台、年洗 13,500 缸與折現率 10% 五年模型。初期建置 $120,000、年維運 $20,000、年有形效益 $75,000，整體 NPV 達 +$88,493、ROI 45.19%、僅 2.59 年回本，外加消除排隊焦慮與 ESG 等無形價值。'},
-  {tip:'指著左側雷達圖虛線(期中4構面)與實線(期末6構面)，重點講解政治可行性策略！',text:'左側雷達圖直接疊合了期中與期末對照：虛線是期中原本僅評估的 4 個構面，實線則是期末補齊法律合約與政治可行性後的完整 6 構面。尤其針對政治阻力，我們為怕麻煩的學生設計免裝 QR 網頁、為宿管強調逾時由住宿生自助移出與阻擋重複報修來真正減負，並邀宿委會擔任試點評測夥伴。'},
-  {tip:'呼應任務 A 32 項測試案例（U-01..15、I-01..12、S-01..05）與 SAD10 五大易用性指標！',text:'測試計畫與新版原型 32 項測試案例 100% 連動：包含 15 項 Unit 驗證、12 項 Integration 資料流（含 I-12 逾時移至待領籃核取確認）與 5 項 System 端到端測試（含 S-05 390px 手機與深色模式）；上線前執行 Alpha 四大測項（正式版必移除示範身分切換鈕），再以單棟 1 週 Beta 追蹤 SAD10 五大易用性指標。'},
-  {tip:'說明 Pilot+Phased 兩階段上線、T9 雙軌培訓、四種維運與 MTBF 收尾。',text:'導入策略採單棟 B1 試點加兩階段功能開放，前兩週解核心痛點、後兩週開放智慧推薦與報表；搭配 T9 五天雙軌培訓與四種維運實務（包含完善型補齊瀏覽器上一頁路由），最後以 MTBF 雙軌追蹤系統月可用率 ≥ 99.5% 與各機台故障間隔。'},
-  {tip:'總結收束，歡迎老師與同學提問，隨時可跳回第 3 幕實機操作！',text:'總結來說，「衣定有位」完整對齊了新版互動原型、22 條平衡 DFD、新版雙活動圖、3NF 資料模型與五年量化財務——交出一份零金流風險、2.59 年回本、開箱即用的智慧落地藍圖。以上是第 16 組期末報告，感謝老師與各位同學聆聽，歡迎提問指教！'}
+  {tip:'開場簡要介紹專案背景與四項核心評估基準。',text:'各位老師、同學大家好，我們是第 16 組邱彥鈞、張展睿、郝浚丞、張耕爾。針對宿舍同學常遇到的 B1 洗衣機滿載、排隊等待與逾時占用問題，我們設計了「衣定有位」智慧宿舍洗衣管理系統。本次期末報告涵蓋互動原型、9 週 33 天關鍵路徑排程、單棟五年情境財務估算（NPV +$88,493、預估 2.59 年回本）與分階段導入規劃。'},
+  {tip:'用 24 小時尖峰圖表說明場域基準，點出逾時改由其他住宿生自助移出與 3 角色分工。',text:'以單棟 B1 洗衣房 8 洗 4 烘共 12 台機台為基準，模擬日均洗滌約 37 缸、一年約 13,500 缸。右側 4 週模擬使用率顯示晚間 19 到 22 點為 78% 到 95% 的尖峰時段。期末我們收斂為學生、宿管員與維修人員三類核心操作者，並將逾時 20 分鐘的衣物改由其他住宿生確認移至待領籃，宿管僅接收通知，較符合現場實務。'},
+  {tip:'新版互動原型演示（約 4 分 30 秒）：依右側 6 步腳本操作，並可用頂列「📱 390px」與「◐ 深淺」實測跨裝置與深色模式。',text:'接下來直接進入新版互動原型 Live Demo。打開停在 18:30 登入頁：第一步先輸入 abc@gmail.com 驗證紅框防呆，再以 113000123@g.nccu.edu.tw 登入；第二步看 2.0 即時看板並按「+5 分」使 W-04 滿 20 分，示範住宿生勾選確認移至待領籃；第三步用 6.0 時／分滾輪先選 19:00 顯示時間不夠（37+10=47分），改選 20:30 預約推薦時段；第四步按自動播放或 +5/+15 分完成 10 分鐘報到並檢視通知；第五步看洗程小幫手與失物牆「先預覽遮蔽再確認發布」；最後切換宿管與維修端走完報修派工、待料修復與 24H 報表。'},
+  {tip:'對照 SAD10/11 表格：七類輸入驗證、三種回饋、改善式錯誤訊息，並誠實點出單頁無法使用瀏覽器上一頁之限制。',text:'新版介面採低對比「霧嶼初霜」配色與上掀投幣式機台圖示，每個分頁皆標註 DFD 編號與 D1–D6 儲存來源，並支援深色模式與 390px 手機版。表格對照 SAD11 Table 11-9 的七大驗證規則與 Table 11-10 改善式錯誤訊息，同時依 Table 10-11 誠實標註單頁原型暫不支援瀏覽器上一頁，列為正式版優先改善項。'},
+  {tip:'可切換「期中 → 期末對照」頁籤，強調逾時衣物移至待領籃、洗程指南維護與零金流三項對齊。',text:'接著說明專案範疇與期中修正對照。我們對齊新版原型完成四項關鍵修正：統一 9 週 45 工作天與每缸 37 分鐘參數、在 In Scope 補入學生端「逾時衣物移至待領籃」與管理端「洗程指南維護」、精簡三類角色，並將 Out of Scope 明確定調為系統只做預約與通知、不處理付款、維持現場投幣。'},
+  {tip:'可切換 Context、Level 0 (1.0/6.0/2.0)、Level 0 (3.0/4.0/5.0) 與前後對照四頁籤，強調 22 條資料流上下層平衡。',text:'新版 Context 與 Level 0 DFD 與剛才的原型保持對齊：22 條外部資料流達成上下層平衡，補齊學生「移出待領確認」、宿管「派工指令」「洗程規則更新」及只通知不需處理的「逾時移出通知」「故障報修與結案通知」；3.0 新增 D4 讀出「既有維修紀錄」供重複報修檢核，6.0 補上 D6 寫入流，消除原本 1.0 黑洞。'},
+  {tip:'切換橫向寬幅 Activity 1 與水平四泳道 Activity 2，強調準時取衣／逾時分流、住宿生移出、報修防重與宿管結案。',text:'兩張 UML 活動圖皆反映新版原型邏輯：橫向寬幅 Activity 1 涵蓋 37+10 分時間判斷與永續洗程建議、一人限一機預約檢核、Fork/Join 保留 10 分鐘與報到提醒、10 分未報到自動取消，並分流「準時取衣」與「逾時 10 分提醒 → 20 分開放其他住宿生勾選移至待領籃」；四泳道 Activity 2 則納入報修欄位與防重檢核、雙組三軌 Fork/Join、待料公告回圈，最後由系統通知雙方並交宿管員檢視結案。'},
+  {tip:'指明 USER 的 Total + Disjoint 專化、Password_Hash 與 D1–D6 一致對應。',text:'資料塑模方面，Crow’s Foot ERD 將基數符號直接畫在關係線兩端，9 大實體與 D1 到 D6 資料儲存一一對應。USER 超類型採雙線 Total + Disjoint (d) 專化，並設計 Password_Hash 與允許空值的 Assigned_Staff_ID 以表達待派工至維修中的狀態轉換。'},
+  {tip:'可停留在「全流程對照」，若老師追問細節可點選 1NF/2NF/3NF 分頁放大。',text:'以預約紀錄複合主鍵表單示範 1NF 到 3NF 正規化：2NF 消除對複合主鍵的部分相依拆出 MACHINE 與關聯表，3NF 切斷對學生姓名與 Email 的遞移相依獨立出 STUDENT 表，形成四表 3NF 架構以降低資料冗餘與更新異常。'},
+  {tip:'可切換「期中 → 期末對照」頁籤，說明修正期中 34 天誤算與任務重疊的計算過程。',text:'針對期中甘特圖與 CPA 出現 34 天誤算及 T2/T3、T6/T7/T8 重疊矛盾，我們重新推導 Forward 與 Backward Pass：關鍵路徑 T2→T3→T5→T7→T8→T9 共 33 工作天，Day 34 到 45 定性為 12 天整體專案緩衝，T1 浮時 30 天、T4 與 T6 浮時 2 天。'},
+  {tip:'強調此為「單棟 12 台五年期情境估算」，說明假設條件與 NPV、ROI、2.59 年回本結果。',text:'財務評估補齊了期中缺乏量化試算的部分：以實際導入單棟 B1 洗衣房 12 台、年洗約 13,500 缸與折現率 10% 進行五年期情境估算。一次性建置成本估 $120,000、經常性年維運 $20,000、預估年有形效益 $75,000，試算 NPV 為 +$88,493、ROI 45.19%、預估約 2.59 年回本，並輔以減輕排隊等待與管理數據等無形效益。'},
+  {tip:'對照左側雷達圖虛線(期中4構面)與實線(期末6構面)，說明補齊的法律合約與政治可行性策略。',text:'左側雷達圖對照期中與期末評估範圍：虛線是期中原有的 4 個構面，實線為期末補齊法律合約與政治可行性後的完整 6 構面。針對政治可行性，我們分別提出對策：學生採免裝 App 的 QR 網頁、宿管透過阻擋重複報修與住宿生自助移出減輕負擔並配實機訓練，並邀請宿委會參與單棟試點評測與宣傳。'},
+  {tip:'呼應任務 A 32 項測試案例（U-01..15、I-01..12、S-01..05）與 SAD10 五大易用性指標。',text:'測試計畫對應新版原型整理出 32 項測試案例，包含 15 項 Unit、12 項 Integration（含 I-12 逾時移至待領籃核取確認）與 5 項 System 測試（含 S-05 390px 手機與深色模式）；上線前規劃 Alpha 四大測項（正式版必移除示範身分切換鈕），並透過單棟 1 週 Beta 追蹤 SAD10 五大易用性指標。'},
+  {tip:'說明 Pilot+Phased 兩階段上線理由、T9 雙軌培訓、四類維運，並明確區分 99.5% 為系統服務目標可用率。',text:'導入策略考量全校直接切換風險高且無既有數位系統可平行運作，規劃以單棟 B1 試點並分兩階段上線；搭配 T9 五天雙軌培訓與四類維運作業，最後導入 MTBF 雙軌指標：系統面設定目標月度可用率 ≥ 99.5%（單月異常與維護停機容許上限約 3.6 小時），設備面則整合維修工單統計各台機台故障間隔。'},
+  {tip:'簡要收束並邀請老師與同學提問，隨時可跳回第 3 幕操作原型。',text:'以上是第 16 組「智慧宿舍洗衣管理系統」的期末報告，涵蓋互動網頁原型、對齊修正後的 DFD 與活動圖、3NF 資料模型、33 天關鍵路徑排程，以及五年情境財務估算與測試維運規劃。感謝老師與各位同學聆聽，歡迎提問指教。'}
 ];
 
 /* ---------- 3. 載入內嵌新版互動原型（完整保留 <head> 字型與樣式＋支援 390px 手機／深淺主題切換） ---------- */
@@ -2853,7 +2946,36 @@ document.getElementById('btnOpenProto').onclick=()=>{
   const blob=new Blob([buildProtoDoc()],{type:'text/html;charset=utf-8'});
   window.open(URL.createObjectURL(blob),'_blank');
 };
-document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.classList.toggle('done'));
+const demoSteps=[...document.querySelectorAll('[data-dstep]')];
+const btnDemoToggleAll=document.getElementById('btnDemoToggleAll');
+function syncDemoToggleBtn(){
+  const allDone=demoSteps.length>0&&demoSteps.every(b=>b.classList.contains('done'));
+  btnDemoToggleAll.classList.toggle('on',allDone);
+  btnDemoToggleAll.textContent=allDone?'✕ 清除':'✓ 全選';
+}
+demoSteps.forEach(btn=>btn.onclick=()=>{btn.classList.toggle('done');syncDemoToggleBtn();});
+btnDemoToggleAll.onclick=()=>{
+  const allDone=demoSteps.every(b=>b.classList.contains('done'));
+  demoSteps.forEach(b=>b.classList.toggle('done',!allDone));
+  syncDemoToggleBtn();
+};
+const btnDemoMemo=document.getElementById('btnDemoMemo');
+const demoQuickbox=document.getElementById('demoQuickbox');
+function setDemoMemo(open){
+  demoQuickbox.classList.toggle('open',open);
+  btnDemoMemo.classList.toggle('on',open);
+  btnDemoMemo.setAttribute('aria-expanded',String(open));
+  btnDemoMemo.textContent=open?'📋 備忘 ▴':'📋 備忘 ▾';
+}
+btnDemoMemo.onclick=e=>{
+  e.stopPropagation();
+  setDemoMemo(!demoQuickbox.classList.contains('open'));
+};
+document.addEventListener('click',e=>{
+  if(demoQuickbox.classList.contains('open')&&!demoQuickbox.contains(e.target)&&e.target!==btnDemoMemo){
+    setDemoMemo(false);
+  }
+});
 
 /* ---------- 4. 繪製多元色彩・透明融合・動態流動箭頭向量 SVG 圖表 ---------- */
 /* 4.1 Slide 1: 封面 6 機台多元狀態看板 */
@@ -3473,33 +3595,42 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
   }
   tasks.forEach((t,i)=>{
     const y=T+i*rh+4,bh=rh-9,bx=x(t.s),bw=x(t.e)-x(t.s),delay=(0.24+i*0.065).toFixed(3);
+    const hasFloat=t.id==='T4'||t.id==='T6';
+    const lblX=hasFloat?x(t.e+2)+8:bx+bw+8;
     g+=`<text x="${L-10}" y="${y+bh/2+4}" text-anchor="end" fill="${t.cp?'#A8382B':'#2D3A42'}" font-size="12.5" font-weight="${t.cp?'700':'500'}">${t.id} ${t.name}</text>`;
-    if(t.id==='T4'||t.id==='T6')g+=`<rect x="${x(t.e)}" y="${y+3}" width="${x(t.e+2)-x(t.e)}" height="${bh-6}" rx="4" fill="none" stroke="#4E80A6" stroke-dasharray="3 2" stroke-width="1.4"/>`;
+    if(hasFloat)g+=`<rect x="${x(t.e)+1}" y="${y+3}" width="${x(t.e+2)-x(t.e)-1}" height="${bh-6}" rx="4" fill="rgba(78,128,166,.1)" stroke="#4E80A6" stroke-dasharray="3 2" stroke-width="1.4"/>`;
     g+=`<rect class="${t.cp?'gantt-cp-live':'gantt-norm-live'}" style="--d:${delay}s" x="${bx}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${t.col}"/>
-      <text x="${bx+bw+7}" y="${y+bh/2+4}" fill="#2A2D30" font-family="JetBrains Mono" font-size="11" font-weight="700">D${t.s+1}–${t.e} (${t.dur}d)</text>`;
+      <text x="${lblX}" y="${y+bh/2+4}" fill="#2A2D30" font-family="JetBrains Mono" font-size="11" font-weight="700">D${t.s+1}–${t.e} (${t.dur}d${hasFloat?' +2d浮時':''})</text>`;
   });
   document.getElementById('svgGantt').innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
 
   const nodes=[
-    {id:'START',x:44,y:150,sub:'0d',cp:false,r:22},{id:'T1',x:138,y:44,sub:'3d',cp:false,r:21},{id:'T2',x:138,y:198,sub:'3d',cp:true,r:22},
-    {id:'T3',x:228,y:198,sub:'3d',cp:true,r:22},{id:'T4',x:324,y:106,sub:'3d',cp:false,r:21},{id:'T5',x:324,y:236,sub:'5d',cp:true,r:22},
-    {id:'T6',x:432,y:106,sub:'10d',cp:false,r:21},{id:'T7',x:432,y:236,sub:'12d',cp:true,r:22},{id:'T8',x:526,y:172,sub:'5d',cp:true,r:22},
-    {id:'T9',x:608,y:172,sub:'5d',cp:true,r:22},{id:'END',x:682,y:172,sub:'33d',cp:false,r:22}
+    {id:'START',x:46,y:218,sub:'0d',cp:false,r:27},{id:'T1',x:166,y:54,sub:'3d',cp:false,r:26},{id:'T2',x:166,y:276,sub:'3d',cp:true,r:27},
+    {id:'T3',x:290,y:276,sub:'3d',cp:true,r:27},{id:'T4',x:416,y:156,sub:'3d',cp:false,r:26},{id:'T5',x:416,y:326,sub:'5d',cp:true,r:27},
+    {id:'T6',x:548,y:156,sub:'10d',cp:false,r:26},{id:'T7',x:548,y:326,sub:'12d',cp:true,r:27},{id:'T8',x:668,y:240,sub:'5d',cp:true,r:27},
+    {id:'T9',x:778,y:240,sub:'5d',cp:true,r:27},{id:'END',x:882,y:240,sub:'33d',cp:false,r:27}
   ];
   const nm=Object.fromEntries(nodes.map(n=>[n.id,n]));
   const edges=[['START','T1',0],['T1','END',0],['START','T2',1],['T2','T3',1],['T3','T4',0],['T3','T5',1],['T4','T6',0],['T5','T6',0],['T5','T7',1],['T6','T8',0],['T7','T8',1],['T8','T9',1],['T9','END',1]];
-  let cpa=`<defs><marker id="cpa-ca" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#6E94B0"/></marker><marker id="cpa-cp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#C44839"/></marker></defs>`;
+  let cpa=`<defs><marker id="cpa-ca" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#6E94B0"/></marker><marker id="cpa-cp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1.5L9 5L0 8.5z" fill="#C44839"/></marker></defs>`;
   edges.forEach(([a,b,cp])=>{
-    const na=nm[a],nb=nm[b],dx=nb.x-na.x,dy=nb.y-na.y,len=Math.hypot(dx,dy);
-    cpa+=`<line class="${cp?'flow-pulse':''}" x1="${na.x+dx/len*na.r}" y1="${na.y+dy/len*na.r}" x2="${nb.x-dx/len*(nb.r+3)}" y2="${nb.y-dy/len*(nb.r+3)}" stroke="${cp?'#C44839':'#7C9DB5'}" stroke-width="${cp?2.5:1.5}" marker-end="url(#${cp?'cpa-cp':'cpa-ca'})"/>`;
+    const na=nm[a],nb=nm[b];
+    if(a==='T1'&&b==='END'){
+      const cx=740,cy=32,vx=nb.x-cx,vy=nb.y-cy,vl=Math.hypot(vx,vy);
+      const ex=(nb.x-vx/vl*(nb.r+5)).toFixed(1),ey=(nb.y-vy/vl*(nb.r+5)).toFixed(1);
+      cpa+=`<path d="M${na.x+na.r},${na.y} Q${cx},${cy} ${ex},${ey}" fill="none" stroke="#7C9DB5" stroke-width="1.9" marker-end="url(#cpa-ca)"/>`;
+      return;
+    }
+    const dx=nb.x-na.x,dy=nb.y-na.y,len=Math.hypot(dx,dy);
+    cpa+=`<line class="${cp?'flow-pulse':''}" x1="${(na.x+dx/len*(na.r+1)).toFixed(1)}" y1="${(na.y+dy/len*(na.r+1)).toFixed(1)}" x2="${(nb.x-dx/len*(nb.r+5)).toFixed(1)}" y2="${(nb.y-dy/len*(nb.r+5)).toFixed(1)}" stroke="${cp?'#C44839':'#7C9DB5'}" stroke-width="${cp?2.8:1.9}" marker-end="url(#${cp?'cpa-cp':'cpa-ca'})"/>`;
   });
   nodes.forEach(n=>{
-    cpa+=`<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.cp?'#C44839':'#E3EFF7'}" stroke="${n.cp?'#872B20':'#3B6E94'}" stroke-width="2"/>
-      <text x="${n.x}" y="${n.y-1}" text-anchor="middle" fill="${n.cp?'#FAF7F1':'#1D2C38'}" font-family="JetBrains Mono" font-size="11" font-weight="700">${n.id}</text>
-      <text x="${n.x}" y="${n.y+12}" text-anchor="middle" fill="${n.cp?'#F7DFDA':'#4E687A'}" font-family="JetBrains Mono" font-size="9.5">${n.sub}</text>`;
+    cpa+=`<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.cp?'#C44839':'#E3EFF7'}" stroke="${n.cp?'#872B20':'#3B6E94'}" stroke-width="2.2"/>
+      <text x="${n.x}" y="${n.y-1}" text-anchor="middle" fill="${n.cp?'#FAF7F1':'#1D2C38'}" font-family="JetBrains Mono" font-size="13.5" font-weight="700">${n.id}</text>
+      <text x="${n.x}" y="${n.y+15}" text-anchor="middle" fill="${n.cp?'#F7DFDA':'#4E687A'}" font-family="JetBrains Mono" font-size="11.5">${n.sub}</text>`;
   });
-  cpa+=`<text x="360" y="294" text-anchor="middle" fill="#B23A2D" font-family="JetBrains Mono" font-size="12" font-weight="700">Critical Path: T2 → T3 → T5 → T7 → T8 → T9 = 33 Working Days (Before: 34d)</text>`;
-  document.getElementById('svgCPA').innerHTML=`<svg viewBox="0 0 720 308">${cpa}</svg>`;
+  cpa+=`<text x="460" y="396" text-anchor="middle" fill="#B23A2D" font-family="JetBrains Mono" font-size="14.5" font-weight="700">Critical Path: T2 → T3 → T5 → T7 → T8 → T9 = 33 Working Days (Before: 34d)</text>`;
+  document.getElementById('svgCPA').innerHTML=`<svg viewBox="0 0 920 420">${cpa}</svg><span class="diag-hint">🔍 點擊向量放大</span>`;
   document.getElementById('cpaTableBody').innerHTML=tasks.map(t=>`<tr class="${t.cp?'cp':''}"><td class="mono"><b>${t.id}</b></td><td>${t.name}</td><td class="num">${t.dur}</td><td class="num">${t.s}</td><td class="num">${t.e}</td><td class="num">${t.ls}</td><td class="num">${t.lf}</td><td class="num">${t.cp?'<span class="tag t-dark">0 (CP)</span>':t.sl+'d'}</td></tr>`).join('');
 })();
 
@@ -3592,13 +3723,14 @@ function animateCounters(slide){
   });
 }
 
-/* ---------- 7. 超現實 WAAPI 轉場引擎 ---------- */
+/* ---------- 7. 超現實 WAAPI ＋ 手繪擦除素描轉場引擎 ---------- */
 const slides=[...document.querySelectorAll('.slide')];
 const total=slides.length;
-let cur=-1, notesOpen=false, lockUntil=0, activeAnims=[], cleanupTimer=null;
+let cur=-1, notesOpen=false, lockUntil=0, activeAnims=[], cleanupTimer=null, sketchRaf=null;
 
 const FX_MODES=[
   {id:'auto',  label:'✦ 劇本特效'},
+  {id:'sketch',label:'✏ 擦除素描'},
   {id:'vortex',label:'🕳 慢速黑洞'},
   {id:'dive',  label:'🦅 3D 俯衝'},
   {id:'portal',label:'🌀 元素傳送'},
@@ -3608,14 +3740,16 @@ let fxModeIdx=0;
 
 const rootEl=document.documentElement;
 const orb1=document.getElementById('orb1'), orb2=document.getElementById('orb2'), orb3=document.getElementById('orb3');
-const rig=document.getElementById('orbital-rig'), bgWord=document.getElementById('bg-word');
-const railPill=document.getElementById('rail-pill'), railMeta=document.getElementById('rail-meta');
+const rig=document.getElementById('orbital-rig');
+const railPill=document.getElementById('rail-pill');
 const filmstrip=document.getElementById('filmstrip');
 const counterEl=document.getElementById('slideCounter'), progEl=document.getElementById('progress-fill');
 const notesPanel=document.getElementById('notesPanel'), notesTitle=document.getElementById('notesTitle'), notesMeta=document.getElementById('notesMeta'), notesBody=document.getElementById('notesBody');
 const btnNotes=document.getElementById('btnNotes'), overview=document.getElementById('overview'), ovGrid=document.getElementById('ovGrid');
 const vortexFx=document.getElementById('vortex-fx'), vortexDisk=vortexFx.querySelector('.vortex-disk'), vortexWave=vortexFx.querySelector('.vortex-wave');
 const portalA=document.getElementById('portal-a'), portalB=document.getElementById('portal-b'), cometFx=document.getElementById('comet-fx');
+const sketchCanvas=document.getElementById('sketch-canvas'), sketchCtx=sketchCanvas.getContext('2d');
+const eraserFx=document.getElementById('eraser-fx'), pencilFx=document.getElementById('pencil-fx');
 
 filmstrip.innerHTML=slides.map((sl,i)=>`<button class="fdot" type="button" data-fdot="${i}" title="${i+1}. ${sl.dataset.title}" aria-label="前往第 ${i+1} 幕"></button>`).join('');
 filmstrip.addEventListener('click',e=>{const b=e.target.closest('[data-fdot]');if(b)go(Number(b.dataset.fdot));});
@@ -3651,15 +3785,19 @@ function applyWorld(sc){
   rigTiltX*=0.92;
   const [rx,ry,rs,ra]=rigState;
   rig.style.transform=`perspective(1000px) rotateX(${rigTiltX.toFixed(2)}deg) translate3d(${(rx-curMouseX*1.8).toFixed(2)}vw,${(ry-curMouseY*1.8).toFixed(2)}vh,0) scale(${rs}) rotate(${(ra+curMouseX*4).toFixed(2)}deg)`;
-  if(!bgWord.classList.contains('shifting')){
-    bgWord.style.transform=`translate3d(${(-curMouseX*2.4).toFixed(2)}vw,${(-curMouseY*1.6).toFixed(2)}vh,0)`;
-  }
   requestAnimationFrame(parallaxLoop);
 })();
 
+function clearSketch(){
+  if(sketchRaf){cancelAnimationFrame(sketchRaf);sketchRaf=null;}
+  if(sketchCtx)sketchCtx.clearRect(0,0,sketchCanvas.width,sketchCanvas.height);
+  eraserFx.style.opacity='0';
+  pencilFx.style.opacity='0';
+}
 function track(anim){activeAnims.push(anim);return anim;}
 function clearAnims(){
   if(cleanupTimer){clearTimeout(cleanupTimer);cleanupTimer=null;}
+  clearSketch();
   activeAnims.forEach(a=>{try{a.cancel();}catch(_){}});
   activeAnims=[];
   slides.forEach(s=>s.classList.remove('exiting'));
@@ -3850,6 +3988,258 @@ function playPrism(outSlide,inSlide,fwd){
   return 940;
 }
 
+/* --- 特效 5: ✏ 橡皮擦斜向擦除前一頁 → 建築鉛筆素描勾邊並著色畫出下一頁 (~1.95s) --- */
+function playSketch(outSlide,inSlide,fwd,curIdx){
+  const W=window.innerWidth, H=window.innerHeight, dpr=Math.min(window.devicePixelRatio||1,2);
+  sketchCanvas.width=Math.round(W*dpr); sketchCanvas.height=Math.round(H*dpr);
+  sketchCtx.setTransform(dpr,0,0,dpr,0,0);
+
+  const inSc=SCENES[curIdx]||SCENES[0];
+  const isDark=inSc.theme==='dark';
+  const paperCol=inSc.bg;
+  const leadMain=isDark?'rgba(221,208,188,.92)':'rgba(35,38,42,.88)';
+  const leadSoft=isDark?'rgba(176,172,164,.42)':'rgba(98,94,88,.38)';
+  const crumbCols=isDark?['#DDD0BC','#9A9EA2','#C4B49C']:['#C6B8A3','#8D8A84','#E1D8C9'];
+
+  const rawPieces=getPieces(inSlide);
+  if(!rawPieces.length)return playPrism(outSlide,inSlide,fwd);
+
+  // 依閱讀順序（上→下、左→右）排列，讓鉛筆像設計師般自然落筆
+  const items=rawPieces.map((el,idx)=>({el,r:el.getBoundingClientRect(),idx}))
+    .sort((a,b)=>Math.abs(a.r.top-b.r.top)>36?a.r.top-b.r.top:a.r.left-b.r.left);
+
+  const eraseDur=outSlide?760:0;
+  const drawStart=outSlide?780:30;
+  const drawSpan=960;
+  const fadeDur=220;
+  const totalDur=drawStart+drawSpan+fadeDur;
+
+  // 1. 橡皮擦階段：outSlide 隨四道橫向來回擦拭逐帶消失，同時暫隱 inSlide 防閃現
+  if(outSlide){
+    track(outSlide.animate([
+      {clipPath:'inset(0% 0% 0% 0%)',opacity:1},
+      {clipPath:'inset(23% 0% 0% 0%)',opacity:.98,offset:.26},
+      {clipPath:'inset(50% 0% 0% 0%)',opacity:.94,offset:.54},
+      {clipPath:'inset(79% 0% 0% 0%)',opacity:.86,offset:.82},
+      {clipPath:'inset(100% 0% 0% 0%)',opacity:0}
+    ],{duration:740,easing:'linear',fill:'forwards'}));
+    track(inSlide.animate([
+      {opacity:0},{opacity:0,offset:.96},{opacity:1}
+    ],{duration:drawStart+16,fill:'none'}));
+  }
+
+  // 橡皮擦 4 道斜向來回軌跡
+  const xL=fwd?W*.04:W*.96, xR=fwd?W*.96:W*.04;
+  const erasePts=[[xL,H*.13],[xR,H*.24],[xL,H*.43],[xR,H*.57],[xL,H*.76],[xR,H*.91]];
+  const eraseSegs=[]; let eraseTotalLen=0;
+  for(let i=0;i<erasePts.length-1;i++){
+    const len=Math.hypot(erasePts[i+1][0]-erasePts[i][0],erasePts[i+1][1]-erasePts[i][1]);
+    eraseSegs.push({a:erasePts[i],b:erasePts[i+1],len,cum:eraseTotalLen});
+    eraseTotalLen+=len;
+  }
+  function samplePoly(segs,totLen,t){
+    const d=Math.max(0,Math.min(1,t))*totLen;
+    for(let i=0;i<segs.length;i++){
+      const s=segs[i];
+      if(d<=s.cum+s.len||i===segs.length-1){
+        const u=s.len>0?Math.max(0,Math.min(1,(d-s.cum)/s.len)):1;
+        return[s.a[0]+(s.b[0]-s.a[0])*u, s.a[1]+(s.b[1]-s.a[1])*u];
+      }
+    }
+    return segs[0].a;
+  }
+
+  // 2. 為每個元件預生成「穩定不抖動」的建築鉛筆手繪路徑（微出頭外框＋斜線排線）
+  const wob=(seed)=>{const v=Math.sin(seed*12.9898)*43758.5453;return(v-Math.floor(v))-.5;};
+  function makeHandLine(x1,y1,x2,y2,seed,steps=4){
+    const pts=[];
+    for(let k=0;k<=steps;k++){
+      const u=k/steps, amp=(k===0||k===steps)?0:2.4;
+      pts.push([x1+(x2-x1)*u+wob(seed+k*1.7)*amp, y1+(y2-y1)*u+wob(seed+k*3.1)*amp]);
+    }
+    return pts;
+  }
+  const nItems=items.length;
+  const pieceDur=Math.max(220,Math.min(340,drawSpan*.44));
+  const stepGap=nItems>1?(drawSpan-pieceDur)/(nItems-1):0;
+
+  const sketches=items.map((it,k)=>{
+    const {left:x,top:y,width:w,height:h}=it.r, ov=6;
+    const strokes=[
+      makeHandLine(x-ov,y,x+w+ov,y,k*19+1,5),
+      makeHandLine(x+w,y-ov,x+w,y+h+ov,k*19+2,4),
+      makeHandLine(x+w+ov,y+h,x-ov,y+h,k*19+3,5),
+      makeHandLine(x,y+h+ov,x,y-ov,k*19+4,4)
+    ];
+    if(w>90&&h>55){
+      strokes.push(
+        makeHandLine(x+w*.08,y+h*.34,x+w*.38,y+h*.08,k*19+5,3),
+        makeHandLine(x+w*.16,y+h*.72,x+w*.72,y+h*.16,k*19+6,4),
+        makeHandLine(x+w*.46,y+h*.90,x+w*.92,y+h*.44,k*19+7,3)
+      );
+    }
+    let tot=0;
+    const segs=[];
+    strokes.forEach((pts,si)=>{
+      for(let j=0;j<pts.length-1;j++){
+        const len=Math.hypot(pts[j+1][0]-pts[j][0],pts[j+1][1]-pts[j][1]);
+        segs.push({a:pts[j],b:pts[j+1],len,cum:tot,hatch:si>=4});
+        tot+=len;
+      }
+    });
+    const t0=drawStart+k*stepGap, t1=t0+pieceDur;
+
+    // 同步驅動每個 DOM 元件：隨鉛筆排線斜向展開，由鉛筆素描灰階過渡至 100% 銳利全彩
+    const animTot=t1+140;
+    const h0=Math.min(.90,(t0+pieceDur*.26)/animTot);
+    const h1=Math.max(h0+.04,Math.min(.97,(t0+pieceDur*.74)/animTot));
+    track(it.el.animate([
+      {opacity:0,clipPath:'polygon(0% 0%,0% 0%,0% 0%,0% 0%)',filter:'grayscale(.92) contrast(1.18)'},
+      {opacity:0,clipPath:'polygon(0% 0%,0% 0%,0% 0%,0% 0%)',filter:'grayscale(.92) contrast(1.18)',offset:h0},
+      {opacity:.94,clipPath:'polygon(0% 0%,100% 0%,68% 100%,0% 100%)',filter:'grayscale(.52) contrast(1.06)',offset:h1},
+      {opacity:1,clipPath:'polygon(0% 0%,100% 0%,100% 100%,0% 100%)',filter:'none'}
+    ],{duration:animTot,easing:'cubic-bezier(.22,1,.36,1)',fill:'none'}));
+
+    return{segs,tot,t0,t1};
+  });
+
+  const crumbs=[], sparks=[], eraseTrail=[];
+  const tStart=performance.now();
+
+  function frame(now){
+    const elapsed=now-tStart;
+    sketchCtx.clearRect(0,0,W,H);
+
+    // A. 橡皮擦擦拭軌跡與橡皮擦屑
+    if(outSlide&&elapsed<drawStart+160){
+      if(elapsed<=eraseDur){
+        const ep=elapsed/eraseDur;
+        const [bx,by]=samplePoly(erasePts.length?eraseSegs:[],eraseTotalLen,ep);
+        const ex=bx, ey=by+Math.sin(elapsed*.055)*7;
+        eraseTrail.push([ex,ey]);
+        const eOp=ep<.08?ep/.08:(ep>.88?(1-ep)/.12:1);
+        const tilt=-14+Math.cos(elapsed*.045)*9;
+        eraserFx.style.opacity=eOp.toFixed(3);
+        eraserFx.style.transform=`translate3d(${ex.toFixed(1)}px,${ey.toFixed(1)}px,0) rotate(${tilt.toFixed(1)}deg)`;
+        // 產生散落橡皮擦屑
+        for(let c=0;c<2;c++){
+          crumbs.push({
+            x:ex+(Math.random()-.5)*22, y:ey+(Math.random()-.5)*14,
+            vx:(Math.random()-.5)*2.6, vy:-1.1-Math.random()*1.6,
+            r:1.6+Math.random()*2.5, a:Math.random()*6.28, va:(Math.random()-.5)*.22,
+            life:1, col:crumbCols[crumbs.length%crumbCols.length]
+          });
+        }
+      }else{
+        eraserFx.style.opacity='0';
+      }
+      // 柔和粉塵擦拭帶（淡出還原乾淨畫紙）
+      const trailAlpha=elapsed<=eraseDur?.9:Math.max(0,1-(elapsed-eraseDur)/160)*.9;
+      if(eraseTrail.length>1&&trailAlpha>.01){
+        sketchCtx.save();
+        sketchCtx.lineCap='round'; sketchCtx.lineJoin='round';
+        sketchCtx.strokeStyle=paperCol;
+        sketchCtx.globalAlpha=trailAlpha;
+        sketchCtx.lineWidth=Math.max(82,H*.16);
+        sketchCtx.beginPath();
+        sketchCtx.moveTo(eraseTrail[0][0],eraseTrail[0][1]);
+        for(let i=1;i<eraseTrail.length;i++)sketchCtx.lineTo(eraseTrail[i][0],eraseTrail[i][1]);
+        sketchCtx.stroke();
+        sketchCtx.restore();
+      }
+    }else{
+      eraserFx.style.opacity='0';
+    }
+
+    // 更新並繪製橡皮擦屑
+    for(let i=crumbs.length-1;i>=0;i--){
+      const c=crumbs[i];
+      c.x+=c.vx; c.y+=c.vy; c.vy+=.22; c.a+=c.va; c.life-=.026;
+      if(c.life<=0){crumbs.splice(i,1);continue;}
+      sketchCtx.save();
+      sketchCtx.globalAlpha=c.life*.85;
+      sketchCtx.translate(c.x,c.y); sketchCtx.rotate(c.a);
+      sketchCtx.fillStyle=c.col;
+      sketchCtx.fillRect(-c.r,-c.r*.55,c.r*2,c.r*1.1);
+      sketchCtx.restore();
+    }
+
+    // B. 鉛筆素描階段：勾勒建築線稿＋排線，筆尖精準鎖定當前落筆點
+    if(elapsed>=drawStart){
+      const drawElapsed=elapsed-drawStart;
+      const globalFade=drawElapsed>drawSpan?Math.max(0,1-(drawElapsed-drawSpan)/fadeDur):1;
+      let tipX=null, tipY=null;
+
+      sketchCtx.save();
+      sketchCtx.lineCap='round'; sketchCtx.lineJoin='round';
+      sketches.forEach(sk=>{
+        if(elapsed<sk.t0)return;
+        const lp=Math.min(1,(elapsed-sk.t0)/(sk.t1-sk.t0));
+        const maxD=lp*sk.tot;
+        // 個別線稿隨元件顯影完畢緩慢融入邊框
+        const localFade=lp>=1?Math.max(0,1-(elapsed-sk.t1)/360):1;
+        const alpha=globalFade*localFade;
+        if(alpha<=.01)return;
+
+        for(let j=0;j<sk.segs.length;j++){
+          const sg=sk.segs[j];
+          if(sg.cum>=maxD)break;
+          const u=sg.len>0?Math.min(1,(maxD-sg.cum)/sg.len):1;
+          const ex=sg.a[0]+(sg.b[0]-sg.a[0])*u;
+          const ey=sg.a[1]+(sg.b[1]-sg.a[1])*u;
+
+          // 主石墨線
+          sketchCtx.globalAlpha=alpha*(sg.hatch?.36:.88);
+          sketchCtx.strokeStyle=sg.hatch?leadSoft:leadMain;
+          sketchCtx.lineWidth=sg.hatch?1.15:1.65;
+          sketchCtx.beginPath(); sketchCtx.moveTo(sg.a[0],sg.a[1]); sketchCtx.lineTo(ex,ey); sketchCtx.stroke();
+
+          // 雙筆重疊質感副線
+          if(!sg.hatch){
+            sketchCtx.globalAlpha=alpha*.34;
+            sketchCtx.lineWidth=.85;
+            sketchCtx.beginPath(); sketchCtx.moveTo(sg.a[0]+1.3,sg.a[1]+1.1); sketchCtx.lineTo(ex+1.3,ey+1.1); sketchCtx.stroke();
+          }
+          if(lp<1){tipX=ex; tipY=ey;}
+        }
+      });
+      sketchCtx.restore();
+
+      // 移動鉛筆筆尖至最新落筆點並散出微細石墨粉塵
+      if(tipX!==null&&drawElapsed<=drawSpan+40){
+        const pOp=drawElapsed<60?drawElapsed/60:(drawElapsed>drawSpan-80?Math.max(0,(drawSpan+40-drawElapsed)/120):1);
+        const pTilt=-4+Math.sin(elapsed*.06)*6;
+        pencilFx.style.opacity=pOp.toFixed(3);
+        pencilFx.style.transform=`translate3d(${tipX.toFixed(1)}px,${tipY.toFixed(1)}px,0) rotate(${pTilt.toFixed(1)}deg)`;
+        if(Math.random()<.55){
+          sparks.push({x:tipX,y:tipY,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4,r:1+Math.random()*1.3,life:1});
+        }
+      }else{
+        pencilFx.style.opacity='0';
+      }
+
+      for(let i=sparks.length-1;i>=0;i--){
+        const sp=sparks[i];
+        sp.x+=sp.vx; sp.y+=sp.vy; sp.life-=.055;
+        if(sp.life<=0){sparks.splice(i,1);continue;}
+        sketchCtx.save();
+        sketchCtx.globalAlpha=sp.life*.65;
+        sketchCtx.fillStyle=leadMain;
+        sketchCtx.beginPath(); sketchCtx.arc(sp.x,sp.y,sp.r,0,6.28); sketchCtx.fill();
+        sketchCtx.restore();
+      }
+    }
+
+    if(elapsed<totalDur){
+      sketchRaf=requestAnimationFrame(frame);
+    }else{
+      clearSketch();
+    }
+  }
+  sketchRaf=requestAnimationFrame(frame);
+  return totalDur+40;
+}
+
 function updateNotes(){
   const sl=slides[cur], n=NOTES[cur];
   notesTitle.textContent=`第 ${cur+1} 幕｜${sl.dataset.title}`;
@@ -3884,7 +4274,8 @@ function go(idx){
     if(prevIdx<0){
       dur=playVortex(null,inSlide,true);
     }else{
-      if(fx==='vortex')dur=playVortex(outSlide,inSlide,fwd);
+      if(fx==='sketch')dur=playSketch(outSlide,inSlide,fwd,cur);
+      else if(fx==='vortex')dur=playVortex(outSlide,inSlide,fwd);
       else if(fx==='dive')dur=playDive(outSlide,inSlide,fwd);
       else if(fx==='portal')dur=playPortal(outSlide,inSlide);
       else dur=playPrism(outSlide,inSlide,fwd);
@@ -3899,19 +4290,7 @@ function go(idx){
 
   applyWorld(SCENES[cur]);
 
-  bgWord.classList.add('shifting');
-  bgWord.style.transform=`translate3d(${fwd?'-6vw':'6vw'},0,0) scale(1.06)`;
-  setTimeout(()=>{
-    bgWord.textContent=inSlide.dataset.glyph||'';
-    bgWord.style.transform=`translate3d(${fwd?'5vw':'-5vw'},0,0) scale(.94)`;
-    requestAnimationFrame(()=>{
-      bgWord.classList.remove('shifting');
-      bgWord.style.transform='translate3d(0,0,0) scale(1)';
-    });
-  },240);
-
   railPill.textContent=inSlide.dataset.pill;
-  railMeta.textContent=inSlide.dataset.meta;
   counterEl.textContent=`${cur+1} / ${total}`;
   progEl.style.width=((cur+1)/total*100)+'%';
   const part=inSlide.dataset.part;
@@ -4013,15 +4392,6 @@ document.addEventListener('touchend',e=>{
   const dx=e.changedTouches[0].clientX-tx; tx=null;
   if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));
 },{passive:true});
-
-let sec=0, tHandle=null;
-const btnTimer=document.getElementById('btnTimer');
-function fmtT(){return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;}
-btnTimer.onclick=()=>{
-  if(tHandle){clearInterval(tHandle);tHandle=null;btnTimer.classList.remove('on');}
-  else{tHandle=setInterval(()=>{sec++;btnTimer.textContent='⏱ '+fmtT();},1000);btnTimer.classList.add('on');}
-};
-btnTimer.ondblclick=()=>{sec=0;btnTimer.textContent='⏱ 00:00';};
 })();
 </script>
 </body>
