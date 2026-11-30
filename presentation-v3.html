@@ -944,7 +944,7 @@ body.hud-hidden #notesPanel{bottom:50px}
     <div class="s-head head-row" data-piece>
       <div>
         <h2>新版資料流程圖：100% 同步原型與<em>上下層平衡</em></h2>
-        <p class="s-sub">同步新版原型 5 項新資料流（移出待領確認、派工指令、洗程規則更新、逾時移出／報修狀態通知、D4 重複檢核），點擊可無限放大。</p>
+        <p class="s-sub">同步新版原型 5 項新資料流（移出待領確認、派工指令、洗程規則更新、逾時移出／故障報修與結案通知、D4 重複檢核），點擊可無限放大。</p>
       </div>
       <div class="seg-tabs" role="tablist" data-tabgroup="dfd">
         <button type="button" class="on" data-target="dfd-ctx">Context Diagram</button>
@@ -970,7 +970,7 @@ body.hud-hidden #notesPanel{bottom:50px}
               <div class="ba-box ba-after">
                 <h3 style="margin:0"><span class="tag t-dark">AFTER</span> 新版 DFD 與原型完全對齊</h3>
                 <div class="ba-row"><b>22 條資料流 100% 平衡</b><p>統一 3 類外部實體，Context 與 Level 0 (1.0–6.0) 進出資料流完全一致、零黑洞。</p></div>
-                <div class="ba-row"><b>補齊五大關鍵資料流</b><p>學生送出<code>移出待領確認</code>；宿管收<code>逾時移出／報修狀態通知</code>、發<code>派工指令</code>與<code>洗程規則更新</code>。</p></div>
+                <div class="ba-row"><b>補齊五大關鍵資料流</b><p>學生送出<code>移出待領確認</code>；宿管收<code>逾時移出／故障報修與結案通知</code>、發<code>派工指令</code>與<code>洗程規則更新</code>。</p></div>
                 <div class="ba-row"><b>D1–D6 雙向拆解與 Rule T</b><p>D4 補上讀出<code>既有維修紀錄</code>擋重複；D5 納入待領與停用/恢復公告；D6 具備更新寫入流。</p></div>
               </div>
             </div>
@@ -980,8 +980,8 @@ body.hud-hidden #notesPanel{bottom:50px}
           <div class="card accent-top" data-piece style="--c:#232527">
             <h3>新版 DFD 四大同步重點</h3>
             <ul class="clean" style="--dot:#232527;margin-top:5px">
-              <li><b>逾時自助移出 (2.0)：</b>改由<code>學生 → 移出待領確認</code>，寫入 D2/D5 並只發<code>逾時移出通知</code>給宿管員。</li>
-              <li><b>報修防重與派工 (3.0)：</b>新增 <code>D4 → 既有維修紀錄</code> 檢核重複報修，補齊宿管<code>派工指令</code>與<code>報修狀態通知</code>。</li>
+              <li><b>逾時自助移出 (2.0)：</b>改由<code>學生 → 移出待領確認</code>，寫入 D2/D5（<code>逾時衣物待領公告</code>）並只發<code>逾時移出通知</code>給宿管員。</li>
+              <li><b>報修防重與派工 (3.0)：</b>新增 <code>D4 → 既有維修紀錄</code> 檢核重複報修，補齊宿管<code>派工指令</code>與<code>故障報修與結案通知</code>。</li>
               <li><b>消除 1.0 黑洞 &amp; D6 寫入：</b>1.0 回傳三方<code>驗證結果</code>；6.0 納入宿管<code>洗程規則更新</code>寫入 D6。</li>
               <li><b>單向名詞＋Rule T：</b>全採名詞片語與 SAD7 開口 Data Store，並以 <code>*</code> 與斜線標示重複符號。</li>
             </ul>
@@ -2796,8 +2796,8 @@ const NOTES=[
   {tip:'新版互動原型主秀（約 4 分 30 秒）：依右側 6 步腳本演示，並可用頂列「📱 390px」與「◐ 深淺」實測跨裝置與深色模式！',text:'接下來直接進入新版互動原型 Live Demo！打開停在 18:30 登入頁：第一步先故意輸入 abc@gmail.com 觸發紅框防呆，再以 113000123@g.nccu.edu.tw 登入；第二步看 2.0 即時看板並按「+5 分」使 W-04 滿 20 分，現場示範住宿生勾選確認移至待領籃；第三步用 6.0 時／分滾輪先選 19:00 顯示時間不夠（37+10=47分），改選 20:30 預約最推薦時段；第四步按自動播放或 +5/+15 分完成 10 分鐘報到並檢視通知；第五步看洗程小幫手與失物牆「先預覽遮蔽再確認發布」；最後切換宿管與維修端走完報修派工、待料修復與 24H 報表。'},
   {tip:'對照 SAD10/11 表格：七類輸入驗證、三種回饋、改善式錯誤訊息，並誠實點出單頁無法使用瀏覽器上一頁之限制。',text:'新版介面採低疲勞「霧嶼初霜」配色與上掀投幣式機台圖示，每個分頁皆標註 DFD 編號與 D1–D6 儲存來源，並支援深色模式與 390px 手機版。表格完整對照 SAD11 Table 11-9 的七大驗證規則與 Table 11-10 改善式錯誤訊息，也依 Table 10-11 誠實標註單頁原型暫不支援瀏覽器上一頁，列為正式版優先改善項。'},
   {tip:'可切換「期中 → 期末對照」頁籤，強調逾時衣物移至待領籃、洗程指南維護與零金流三項對齊！',text:'接著說明系統範疇與期中修正對照。我們對齊新版原型完成四項關鍵修正：統一 9 週 45 工作天與每缸 37 分鐘參數、在 In Scope 補入學生端「逾時衣物移至待領籃」與管理端「洗程指南維護」、精簡三類角色，並將 Out of Scope 明確定調為系統只做預約與通知、不處理任何付款、維持現場投幣。'},
-  {tip:'可切換 Context、Level 0 (1.0/6.0/2.0)、Level 0 (3.0/4.0/5.0) 與前後對照四頁籤，強調 22 條資料流 100% 平衡！',text:'新版 Context 與 Level 0 DFD 與剛才的原型 100% 同步：共有 22 條外部資料流達成上下層完全平衡，補齊學生「移出待領確認」、宿管「派工指令」「洗程規則更新」及只通知不需處理的「逾時移出通知」「報修狀態通知」；3.0 新增 D4 讀出「既有維修紀錄」阻擋重複報修，6.0 補上 D6 寫入流，徹底消除黑洞。'},
-  {tip:'切換橫向寬幅 Activity 1 與水平四泳道 Activity 2，強調新流程中的防重複預約、10 分鐘報到、住宿生移出與報修防重！',text:'兩張 UML 活動圖皆同步新版原型邏輯：橫向寬幅 Activity 1 涵蓋 37+10 分時間判斷、一人限一機預約檢核、Fork/Join 保留 10 分鐘與報到提醒、10 分未報到自動取消，以及逾時 20 分開放其他住宿生勾選移至待領籃的完整出口；四泳道 Activity 2 則納入報修欄位與防重檢核、雙組三軌 Fork/Join 與待料公告回圈。'},
+  {tip:'可切換 Context、Level 0 (1.0/6.0/2.0)、Level 0 (3.0/4.0/5.0) 與前後對照四頁籤，強調 22 條資料流 100% 平衡！',text:'新版 Context 與 Level 0 DFD 與剛才的原型 100% 同步：共有 22 條外部資料流達成上下層完全平衡，補齊學生「移出待領確認」、宿管「派工指令」「洗程規則更新」及只通知不需處理的「逾時移出通知」「故障報修與結案通知」；3.0 新增 D4 讀出「既有維修紀錄」阻擋重複報修，6.0 補上 D6 寫入流，徹底消除黑洞。'},
+  {tip:'切換橫向寬幅 Activity 1 與水平四泳道 Activity 2，強調準時取衣／逾時分流、住宿生移出、報修防重與宿管結案！',text:'兩張 UML 活動圖皆融合新版原型防呆與完整結案邏輯：橫向寬幅 Activity 1 涵蓋 37+10 分時間判斷與永續洗程建議、一人限一機預約檢核、Fork/Join 保留 10 分鐘與報到提醒、10 分未報到自動取消，並明確分流「準時取衣」與「逾時 10 分提醒 → 20 分開放其他住宿生勾選移至待領籃」；四泳道 Activity 2 則納入報修欄位與防重檢核、雙組三軌 Fork/Join、待料公告回圈，並由系統通知雙方後交宿管員檢視結案。'},
   {tip:'指明 USER 的 Total + Disjoint 專化、Password_Hash 與 D1–D6 零漏接。',text:'資料塑模方面，我們的 Crow’s Foot ERD 將基數符號直接畫在關係線兩端，9 大實體 100% 對應 D1 到 D6。USER 超類型採雙線 Total + Disjoint (d) 專化，並預置 Password_Hash 與允許空值的 Assigned_Staff_ID 以精準支援待派工流程。'},
   {tip:'可停留在「全流程對照」，若老師追問細節可點選 1NF/2NF/3NF 分頁放大。',text:'以預約紀錄複合主鍵表單展示 1NF 到 3NF 正規化：2NF 消除對複合主鍵的部分相依拆出 MACHINE 與關聯表，3NF 切斷對學生姓名與 Email 的遞移相依獨立出 STUDENT 表，達成四表 3NF 架構與單一事實來源。'},
   {tip:'可切換「期中 → 期末對照」頁籤，凸顯我們修正了期中 34 天誤算與任務重疊！',text:'針對期中甘特圖與 CPA 出現 34 天誤算及 T2/T3、T6/T7/T8 重疊矛盾，我們全面重算修正：關鍵路徑 T2→T3→T5→T7→T8→T9 精準為 33 天，Day 34 到 45 明確定性為 12 天整體專案緩衝，T1 浮時 30 天、T4 與 T6 浮時 2 天。'},
@@ -2938,7 +2938,7 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
     ['洗程規則更新',1,'ctx-a','#B56D25',0],
     ['驗證結果',0,'ctx-g','#2D7A5B',0],
     ['逾時移出通知',0,'ctx-a','#B56D25',0],
-    ['報修狀態通知',0,'ctx-r','#B8463B',0],
+    ['故障報修與結案通知',0,'ctx-r','#B8463B',0],
     ['營運數據與使用率報表',0,'ctx-g','#2D7A5B',1]
   ];
   let ctxSvg=`<rect x="14" y="42" width="146" height="308" rx="10" fill="rgba(43,106,148,.09)" stroke="#2B6A94" stroke-width="2"/>
@@ -3066,7 +3066,7 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
       right:[
         {kind:'ds',code:'D2',lbl:'設備狀態*',rep:1,y:42,h:48,flows:[{y:55,txt:'設備即時狀態',dir:-1,mk:'in',col:'#2B6A94',pulse:0},{y:78,txt:'更新後設備狀態',dir:1,mk:'alt',col:'#B56D25',pulse:1}]},
         {kind:'ds',code:'D3',lbl:'預約紀錄*',rep:1,y:104,h:50,flows:[{y:117,txt:'現有預約紀錄',dir:-1,mk:'in',col:'#2B6A94',pulse:0},{y:141,txt:'新預約與排隊紀錄',dir:1,mk:'alt',col:'#B56D25',pulse:0}]},
-        {kind:'ds',code:'D5',lbl:'社群貼文*',rep:1,y:170,h:42,flows:[{y:191,txt:'待領公告',dir:1,mk:'red',col:'#B8463B',pulse:0}]}
+        {kind:'ds',code:'D5',lbl:'社群貼文*',rep:1,y:170,h:42,flows:[{y:191,txt:'逾時衣物待領公告',dir:1,mk:'red',col:'#B8463B',pulse:0}]}
       ]
     }
   ]);
@@ -3077,13 +3077,13 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
       bh:252,pcyOff:138,pr:88,
       left:[
         {kind:'ent',lbl:'學生*',rep:1,col:'#2B6A94',y:64,h:46,flows:[{y:87,txt:'故障報修單',dir:1,mk:'red',col:'#B8463B',pulse:1}]},
-        {kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:142,h:54,flows:[{y:157,txt:'派工指令',dir:1,mk:'alt',col:'#B56D25',pulse:1},{y:181,txt:'報修狀態通知',dir:-1,mk:'out',col:'#2D7A5B',pulse:0}]}
+        {kind:'ent',lbl:'宿管員*',rep:1,col:'#B56D25',y:142,h:54,flows:[{y:157,txt:'派工指令',dir:1,mk:'alt',col:'#B56D25',pulse:1},{y:181,txt:'故障報修與結案通知',dir:-1,mk:'out',col:'#2D7A5B',pulse:0}]}
       ],
       right:[
         {kind:'ds',code:'D4',lbl:'維修紀錄*',rep:1,y:48,h:46,flows:[{y:60,txt:'既有維修紀錄',dir:-1,mk:'in',col:'#2B6A94',pulse:0},{y:83,txt:'維修紀錄資料',dir:1,mk:'red',col:'#B8463B',pulse:0}]},
         {kind:'ent',lbl:'維修人員*',rep:1,col:'#2D7A5B',y:102,h:46,flows:[{y:114,txt:'維修進度與結果',dir:-1,mk:'out',col:'#2D7A5B',pulse:0},{y:137,txt:'故障派單通知',dir:1,mk:'red',col:'#B8463B',pulse:1}]},
         {kind:'ds',code:'D2',lbl:'設備狀態*',rep:1,y:156,h:36,flows:[{y:174,txt:'設備故障與修復狀態',dir:1,mk:'alt',col:'#B56D25',pulse:0}]},
-        {kind:'ds',code:'D5',lbl:'社群貼文*',rep:1,y:198,h:36,flows:[{y:216,txt:'停用與恢復公告',dir:1,mk:'pur',col:'#6C4F94',pulse:0}]}
+        {kind:'ds',code:'D5',lbl:'社群貼文*',rep:1,y:198,h:36,flows:[{y:216,txt:'自動停用與恢復公告',dir:1,mk:'pur',col:'#6C4F94',pulse:0}]}
       ]
     },
     {
@@ -3126,133 +3126,139 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
       <text x="${x}" y="${y+3.5}" text-anchor="middle" fill="${col}" font-size="10.2" font-weight="700">${txt}</text>`;
   };
 
-  /* Activity Diagram 1: 寬螢幕橫向雙層流 (1520x628) — 100% 對應 ad1.mmd（學生／系統／其他住宿生三角色色標＋零碰撞） */
+  /* Activity Diagram 1: 寬螢幕橫向雙層流 (1580x656) — 保留完整原型防呆＋補回永續洗程建議＋修正「準時取衣 vs 逾時10分」正確分流！ */
   const a1Defs=`<defs>${mk('a1-d','#334149')}${mk('a1-b','#2B6A94')}${mk('a1-g','#2D7A5B')}${mk('a1-a','#B5722B')}${mk('a1-r','#B8463B')}</defs>`;
-  document.getElementById('act-1').innerHTML=`<svg viewBox="0 0 1520 628">${a1Defs}
-    <!-- 上層：登入、智慧推薦、時間足夠(37+10)、預約提交與「已有進行中預約？」 -->
-    <circle cx="22" cy="112" r="10" fill="#232527"/>
-    <line x1="32" y1="112" x2="45" y2="112" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${act(108,112,122,46,'登入並查看','機台看板','rgba(227,240,248,.95)','#2B6A94')}
-    <line x1="169" y1="112" x2="188" y2="112" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${dia(242,112,52,32,'使用智慧','推薦？')}
+  document.getElementById('act-1').innerHTML=`<svg viewBox="0 0 1580 656">${a1Defs}
+    <!-- 上層：登入、智慧推薦與洗程助手、時間足夠(37+10)、永續洗程建議、預約提交與「已有進行中預約？」 -->
+    <circle cx="20" cy="112" r="10" fill="#232527"/>
+    <line x1="30" y1="112" x2="42" y2="112" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${act(102,112,116,46,'登入並查看','機台看板','rgba(227,240,248,.95)','#2B6A94')}
+    <line x1="160" y1="112" x2="176" y2="112" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${dia(242,112,64,34,'使用智慧推薦','與洗程助手？')}
 
     <!-- [否] 頂部捷徑：直接選擇空閒機台 -> m1 -->
-    <path d="M242 80 V34 H440" fill="none" stroke="#5A6A74" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${tag(340,34,'[否]','#5A6A74')}
-    ${act(516,34,148,36,'直接選擇空閒機台','','rgba(227,240,248,.94)','#2B6A94')}
-    <path d="M590 34 H1044 V94" fill="none" stroke="#5A6A74" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    <path d="M242 78 V34 H448" fill="none" stroke="#5A6A74" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${tag(345,34,'[否]','#5A6A74')}
+    ${act(524,34,148,36,'直接選擇空閒機台','','rgba(227,240,248,.94)','#2B6A94')}
+    <path d="M598 34 H1112 V94" fill="none" stroke="#5A6A74" stroke-width="1.7" marker-end="url(#a1-d)"/>
 
-    <!-- [是] 輸入行程 -> 預測比對 -> 時間足夠(37分洗+10分取) -->
-    <line x1="294" y1="112" x2="344" y2="112" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a1-b)"/>
-    ${tag(319,112,'[是]','#2B6A94')}
-    ${act(412,112,132,46,'輸入出門時間','與洗程模式','rgba(227,240,248,.95)','#2B6A94')}
-    <line x1="478" y1="112" x2="496" y2="112" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a1-b)"/>
-    ${act(564,112,132,46,'預測空機數','並比對行程','rgba(252,250,246,.95)','#334149')}
-    <line x1="630" y1="112" x2="648" y2="112" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${dia(722,112,72,36,'時間足夠？','37分洗＋10分取')}
+    <!-- [是] 輸入出門時間與衣物類型 -> 預測比對 -> 時間足夠(37分洗+10分取) -->
+    <line x1="306" y1="112" x2="358" y2="112" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a1-b)"/>
+    ${tag(332,112,'[是]','#2B6A94')}
+    ${act(424,112,128,46,'輸入出門時間','與衣物類型','rgba(227,240,248,.95)','#2B6A94')}
+    <line x1="488" y1="112" x2="504" y2="112" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a1-b)"/>
+    ${act(570,112,128,46,'預測空機數','並比對行程','rgba(252,250,246,.95)','#334149')}
+    <line x1="634" y1="112" x2="650" y2="112" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${dia(724,112,72,36,'時間足夠？','37分洗＋10分取')}
 
-    <!-- [足夠] -> 顯示推薦時段 -> m1 -->
-    <line x1="794" y1="112" x2="874" y2="112" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${tag(834,112,'[足夠]','#2D7A5B')}
-    ${act(938,112,124,44,'顯示推薦時段','','rgba(252,250,246,.95)','#2D7A5B')}
-    <line x1="1000" y1="112" x2="1024" y2="112" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    <!-- [足夠] -> 顯示推薦時段與個人化永續洗程建議 -> m1 -->
+    <line x1="796" y1="112" x2="890" y2="112" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${tag(843,112,'[足夠]','#2D7A5B')}
+    ${act(974,112,164,46,'顯示推薦時段與','個人化永續洗程建議','rgba(227,242,235,.95)','#2D7A5B')}
+    <line x1="1056" y1="112" x2="1092" y2="112" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
 
-    <!-- [不足] -> 顯示時間不足建議忙完再洗 -> 接受建議時段？ -->
-    <line x1="722" y1="148" x2="722" y2="191" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
-    ${tag(722,170,'[不足]','#B8463B')}
-    ${act(722,216,136,46,'顯示時間不足','並建議忙完再洗','rgba(249,232,229,.95)','#B8463B')}
-    <line x1="790" y1="216" x2="824" y2="216" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
-    ${dia(884,216,58,30,'接受建議','時段？')}
-    <path d="M884 186 V164 H1044 V130" fill="none" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${tag(964,164,'[是]','#2D7A5B')}
-    <line x1="942" y1="216" x2="1028" y2="216" stroke="#5A6A74" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${tag(984,216,'[否]','#5A6A74')}
-    ${end(1044,216)}
+    <!-- [不足] -> 顯示時間不足並建議忙完再洗 -> 接受建議時段？ -->
+    <line x1="724" y1="148" x2="724" y2="191" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
+    ${tag(724,170,'[不足]','#B8463B')}
+    ${act(724,216,136,46,'顯示時間不足','並建議忙完再洗','rgba(249,232,229,.95)','#B8463B')}
+    <line x1="792" y1="216" x2="828" y2="216" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
+    ${dia(888,216,58,30,'接受建議','時段？')}
+    <path d="M888 186 V164 H1112 V130" fill="none" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${tag(1000,164,'[是]','#2D7A5B')}
+    <line x1="946" y1="216" x2="1036" y2="216" stroke="#5A6A74" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${tag(991,216,'[否]','#5A6A74')}
+    ${end(1052,216)}
 
     <!-- m1 -> 選擇時段並送出預約 -> 已有進行中的預約？ -->
-    ${mrg(1044,112)}
-    <line x1="1061" y1="112" x2="1082" y2="112" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${act(1148,112,128,48,'選擇時段並','送出預約','#233038','#233038').replace('fill="#1D1F21"','fill="#FAF7F1"').replace('fill="#464E54"','fill="#DDD0BC"')}
-    <line x1="1212" y1="112" x2="1232" y2="112" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${dia(1298,112,64,34,'已有進行中','的預約？')}
+    ${mrg(1112,112)}
+    <line x1="1129" y1="112" x2="1146" y2="112" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${act(1212,112,128,48,'選擇時段並','送出預約','#233038','#233038').replace('fill="#1D1F21"','fill="#FAF7F1"').replace('fill="#464E54"','fill="#DDD0BC"')}
+    <line x1="1276" y1="112" x2="1294" y2="112" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${dia(1360,112,64,34,'已有進行中','的預約？')}
 
     <!-- [是] 擋下並提示一次只能預約一台 -> End -->
-    <line x1="1298" y1="146" x2="1298" y2="191" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
-    ${tag(1298,169,'[是]','#B8463B')}
-    ${act(1298,216,148,46,'擋下並提示：','一次只能預約一台','rgba(249,232,229,.95)','#B8463B')}
-    <line x1="1372" y1="216" x2="1413" y2="216" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${end(1428,216)}
+    <line x1="1360" y1="146" x2="1360" y2="191" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
+    ${tag(1360,169,'[是]','#B8463B')}
+    ${act(1360,216,148,46,'擋下並提示：','一次只能預約一台','rgba(249,232,229,.95)','#B8463B')}
+    <line x1="1434" y1="216" x2="1474" y2="216" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${end(1490,216)}
 
     <!-- [否] 上層 → 下層流動連接橋 -->
-    <path class="flow-pulse" d="M1362 112 H1476 V270 H84 V320" fill="none" stroke="#2B6A94" stroke-width="2" marker-end="url(#a1-b)"/>
-    ${tag(1419,112,'[否]','#2D7A5B')}
+    <path class="flow-pulse" d="M1424 112 H1538 V272 H82 V320" fill="none" stroke="#2B6A94" stroke-width="2" marker-end="url(#a1-b)"/>
+    ${tag(1481,112,'[否]','#2D7A5B')}
 
-    <!-- 下層：目標時段有空機？ -> Fork/Join(保留10分+發報到提醒) -> 10分內報到？ -> 到場投幣 -> 37分洗 -> 通知 -> 20分取衣？ -->
-    ${dia(84,356,56,34,'目標時段','有空機？')}
-    <line x1="84" y1="390" x2="84" y2="455" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
-    ${tag(84,422,'[否]','#B5722B')}
-    ${act(84,480,136,46,'加入候補名單','有空機時通知','rgba(250,240,224,.95)','#B5722B')}
-    <path class="flow-pulse" d="M152 480 H222 V374" fill="none" stroke="#B5722B" stroke-width="1.75" marker-end="url(#a1-a)"/>
+    <!-- 下層：空機/候補 -> Fork/Join(保留10分+報到提醒) -> 10分內報到？ -> 到場投幣 -> 37分洗 -> 通知 -> 期限內取衣分流 -->
+    ${dia(82,356,56,34,'目標時段','有空機？')}
+    <line x1="82" y1="390" x2="82" y2="453" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
+    ${tag(82,422,'[否]','#B5722B')}
+    ${act(82,478,134,46,'加入候補名單','有空機時通知','rgba(250,240,224,.95)','#B5722B')}
+    <path class="flow-pulse" d="M149 478 H216 V373" fill="none" stroke="#B5722B" stroke-width="1.75" marker-end="url(#a1-a)"/>
 
-    <line x1="140" y1="356" x2="202" y2="356" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${tag(171,356,'[是]','#2D7A5B')}
-    ${mrg(222,356)}
-    <line x1="239" y1="356" x2="256" y2="356" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    <line x1="138" y1="356" x2="196" y2="356" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${tag(167,356,'[是]','#2D7A5B')}
+    ${mrg(216,356)}
+    <line x1="233" y1="356" x2="248" y2="356" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
 
     <!-- 垂直 Fork / Join：保留機台 10 分鐘 ＋ 發送報到提醒 -->
-    <rect x="259" y="300" width="6" height="112" rx="3" fill="#232527"/>
-    <line x1="265" y1="326" x2="276" y2="326" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
-    <line x1="265" y1="386" x2="276" y2="386" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
-    ${act(340,326,124,42,'保留機台 10 分鐘','','rgba(252,250,246,.95)','#334149')}
-    ${act(340,386,124,42,'發送報到提醒','','rgba(252,250,246,.95)','#334149')}
-    <line x1="402" y1="326" x2="418" y2="326" stroke="#334149" stroke-width="1.65" marker-end="url(#a1-d)"/>
-    <line x1="402" y1="386" x2="418" y2="386" stroke="#334149" stroke-width="1.65" marker-end="url(#a1-d)"/>
-    <rect x="421" y="300" width="6" height="112" rx="3" fill="#232527"/>
+    <rect x="250" y="300" width="6" height="112" rx="3" fill="#232527"/>
+    <line x1="256" y1="326" x2="267" y2="326" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
+    <line x1="256" y1="386" x2="267" y2="386" stroke="#2B6A94" stroke-width="1.65" marker-end="url(#a1-b)"/>
+    ${act(330,326,122,42,'保留機台 10 分鐘','','rgba(252,250,246,.95)','#334149')}
+    ${act(330,386,122,42,'發送報到提醒','','rgba(252,250,246,.95)','#334149')}
+    <line x1="391" y1="326" x2="407" y2="326" stroke="#334149" stroke-width="1.65" marker-end="url(#a1-d)"/>
+    <line x1="391" y1="386" x2="407" y2="386" stroke="#334149" stroke-width="1.65" marker-end="url(#a1-d)"/>
+    <rect x="410" y="300" width="6" height="112" rx="3" fill="#232527"/>
 
     <!-- 10 分鐘內報到？ -->
-    <line x1="427" y1="356" x2="444" y2="356" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${dia(504,356,58,34,'10 分鐘內','報到？')}
-    <line x1="504" y1="390" x2="504" y2="455" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
-    ${tag(504,422,'[否]','#B8463B')}
-    ${act(504,480,136,46,'自動取消預約','並釋放機台','rgba(249,232,229,.95)','#B8463B')}
-    <line x1="572" y1="480" x2="608" y2="480" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${end(623,480)}
+    <line x1="416" y1="356" x2="432" y2="356" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${dia(490,356,56,34,'10 分鐘內','報到？')}
+    <line x1="490" y1="390" x2="490" y2="453" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
+    ${tag(490,422,'[否]','#B8463B')}
+    ${act(490,478,134,46,'自動取消預約','並釋放機台','rgba(249,232,229,.95)','#B8463B')}
+    <line x1="557" y1="478" x2="592" y2="478" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${end(608,478)}
 
-    <!-- [是] 到場投幣開始洗衣 -> 37 分計時 -> 結束前5分/洗好通知 -> 逾時10分第1次提醒 -> 20分鐘內取衣？ -->
-    <line x1="562" y1="356" x2="618" y2="356" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${tag(590,356,'[是]','#2D7A5B')}
-    ${act(684,356,128,48,'到場投幣並按','「開始洗衣」','rgba(227,240,248,.95)','#2B6A94')}
-    <line x1="748" y1="356" x2="766" y2="356" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${act(832,356,128,48,'機台改為使用中','計時 37 分鐘','rgba(252,250,246,.95)','#334149')}
-    <line x1="896" y1="356" x2="914" y2="356" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${act(980,356,128,48,'結束前 5 分與','洗好時通知','rgba(252,250,246,.95)','#334149')}
-    <line x1="1044" y1="356" x2="1062" y2="356" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
-    ${act(1122,356,116,48,'逾時 10 分','第 1 次提醒','rgba(250,240,224,.95)','#B5722B')}
-    <line x1="1180" y1="356" x2="1196" y2="356" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
-    ${dia(1254,356,56,34,'20 分鐘內','取衣？')}
+    <!-- [是] 到場投幣開始洗衣 -> 37 分計時 -> 結束前5分與洗好通知 -> 是否於期限內完成取衣？ -->
+    <line x1="546" y1="356" x2="603" y2="356" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${tag(575,356,'[是]','#2D7A5B')}
+    ${act(668,356,126,48,'到場投幣並按','「開始洗衣」','rgba(227,240,248,.95)','#2B6A94')}
+    <line x1="731" y1="356" x2="747" y2="356" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${act(812,356,126,48,'機台改為使用中','計時 37 分鐘','rgba(252,250,246,.95)','#334149')}
+    <line x1="875" y1="356" x2="891" y2="356" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${act(956,356,126,48,'結束前 5 分與','洗好時通知','rgba(252,250,246,.95)','#334149')}
+    <line x1="1019" y1="356" x2="1036" y2="356" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${dia(1100,356,62,34,'是否於期限內','完成取衣？')}
 
-    <!-- [是] 確認取衣 -> 釋放機台 -> End -->
-    <line x1="1310" y1="356" x2="1390" y2="356" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${tag(1350,356,'[是]','#2D7A5B')}
-    ${act(1444,356,104,44,'確認取衣','','rgba(227,240,248,.95)','#2B6A94')}
-    <line x1="1444" y1="378" x2="1444" y2="427" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${act(1444,450,104,42,'釋放機台','','rgba(252,250,246,.95)','#2D7A5B')}
-    <line x1="1444" y1="471" x2="1444" y2="508" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${end(1444,523)}
+    <!-- [準時取衣] 直進 m3 -> 確認取衣並釋放機台 -> End（不經過逾時 10 分提醒！） -->
+    <line x1="1162" y1="356" x2="1274" y2="356" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${tag(1218,356,'[準時取衣]','#2D7A5B')}
+    ${mrg(1294,356)}
+    <line x1="1311" y1="356" x2="1332" y2="356" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${act(1400,356,132,46,'確認取衣並','釋放機台','rgba(227,242,235,.95)','#2D7A5B')}
+    <line x1="1466" y1="356" x2="1510" y2="356" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${end(1526,356)}
 
-    <!-- [否] 逾時 20 分第 2 次提醒 -> 其他住宿生移至待領籃並勾選確認 -> 釋放機台＋待領公告＋通知物主與宿管員 -> End -->
-    <line x1="1254" y1="390" x2="1254" y2="446" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
-    ${tag(1254,418,'[否]','#B8463B')}
-    ${act(1254,472,178,48,'逾時 20 分第 2 次提醒','開放其他住宿生移出','rgba(249,232,229,.95)','#B8463B')}
-    <path class="flow-pulse" d="M1254 496 V576 H1158" fill="none" stroke="#2D7A5B" stroke-width="1.9" marker-end="url(#a1-g)"/>
-    ${act(1038,576,236,48,'【其他住宿生】把衣物移到','待領籃並勾選確認','rgba(227,242,235,.96)','#2D7A5B')}
-    <line x1="920" y1="576" x2="878" y2="576" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
-    ${act(750,576,252,48,'釋放機台並發布待領公告','通知物主與宿管員（只通知）','rgba(252,250,246,.96)','#B8463B')}
-    <line x1="624" y1="576" x2="588" y2="576" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
-    ${end(573,576)}
+    <!-- [逾時 10 分] -> 第 1 次逾時提醒 -> 20 分鐘內取衣？ -> [已取衣] 匯回 m3 / [逾時 20 分仍未取] 開放其他住宿生移至待領籃 -->
+    <line x1="1100" y1="390" x2="1100" y2="453" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
+    ${tag(1100,422,'[逾時 10 分]','#B5722B')}
+    ${act(1100,478,134,46,'發送第 1 次','逾時提醒','rgba(250,240,224,.95)','#B5722B')}
+    <line x1="1167" y1="478" x2="1228" y2="478" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a1-a)"/>
+    ${dia(1294,478,64,32,'20 分鐘內','取衣？')}
+    <line x1="1294" y1="446" x2="1294" y2="373" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${tag(1294,410,'[已取衣]','#2D7A5B')}
+
+    <line x1="1294" y1="510" x2="1294" y2="568" stroke="#B8463B" stroke-width="1.7" marker-end="url(#a1-r)"/>
+    ${tag(1294,539,'[逾時 20 分仍未取]','#B8463B')}
+    ${act(1294,594,178,48,'發送第 2 次提醒並','開放其他住宿生移出','rgba(249,232,229,.95)','#B8463B')}
+    <line class="flow-pulse" x1="1205" y1="594" x2="1163" y2="594" stroke="#2D7A5B" stroke-width="1.9" marker-end="url(#a1-g)"/>
+    ${act(1044,594,234,48,'【其他住宿生】把衣物移到','待領籃並勾選確認','rgba(227,242,235,.96)','#2D7A5B')}
+    <line x1="927" y1="594" x2="889" y2="594" stroke="#2D7A5B" stroke-width="1.7" marker-end="url(#a1-g)"/>
+    ${act(760,594,254,48,'釋放機台並發布待領公告','通知物主與宿管員（只通知）','rgba(252,250,246,.96)','#B8463B')}
+    <line x1="633" y1="594" x2="598" y2="594" stroke="#334149" stroke-width="1.7" marker-end="url(#a1-d)"/>
+    ${end(582,594)}
 
     <!-- 角色圖例條 -->
-    <g transform="translate(22,566)">
+    <g transform="translate(22,580)">
       <rect x="0" y="0" width="466" height="30" rx="8" fill="rgba(252,250,246,.82)" stroke="rgba(42,50,56,.18)"/>
       <rect x="12" y="9" width="12" height="12" rx="3" fill="rgba(227,240,248,.95)" stroke="#2B6A94" stroke-width="1.4"/>
       <text x="30" y="19" fill="#1E4B69" font-size="11" font-weight="700">學生動作</text>
@@ -3369,8 +3375,10 @@ document.querySelectorAll('[data-dstep]').forEach(btn=>btn.onclick=()=>btn.class
     <rect x="1398" y="134" width="6" height="172" rx="3" fill="#232527"/>
     <line x1="1404" y1="220" x2="1417" y2="220" stroke="#2B6A94" stroke-width="1.7" marker-end="url(#a2-b)"/>
     ${act(1474,220,110,46,'通知宿管員','與報修學生','rgba(227,240,248,.96)','#2B6A94')}
-    <line x1="1529" y1="220" x2="1548" y2="220" stroke="#334149" stroke-width="1.7" marker-end="url(#a2-d)"/>
-    ${end(1564,220)}
+    <line x1="1474" y1="243" x2="1474" y2="364" stroke="#B5722B" stroke-width="1.7" marker-end="url(#a2-a)"/>
+    ${act(1474,388,110,44,'檢視維修結果','','rgba(250,240,224,.96)','#B5722B')}
+    <line x1="1529" y1="388" x2="1548" y2="388" stroke="#334149" stroke-width="1.7" marker-end="url(#a2-d)"/>
+    ${end(1564,388)}
   </svg><span class="diag-hint">🔍 點擊向量放大</span>`;
 })();
 
