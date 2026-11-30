@@ -1935,6 +1935,7 @@ S=initial();render();
 <script>
 (function(){
 'use strict';
+if(location.hostname==='htmlpreview.github.io'){const b=document.querySelector('base');if(b)b.remove();}
 
 /* ---------- 1. 15 幕電影燈光與背景星軌參數 ---------- */
 const SCENES=[
@@ -1978,7 +1979,8 @@ const NOTES=[
 const protoTpl=document.getElementById('proto-tpl');
 const protoFrame=document.getElementById('protoFrame');
 function buildProtoDoc(){
-  return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>衣定有位｜互動原型</title></head><body>'+protoTpl.innerHTML+'</body></html>';
+  const inner=protoTpl.innerHTML.replace(/type=["']text\/htmlpreview["']/gi,'');
+  return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>衣定有位｜互動原型</title></head><body>'+inner+'</body></html>';
 }
 function loadProto(){protoFrame.srcdoc=buildProtoDoc();}
 loadProto();
