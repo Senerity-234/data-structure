@@ -2633,7 +2633,7 @@ function mineView(){
     if(r.status==='waitlist'){info='洗衣機目前全滿，你在候補第 1 位。有空機時系統會保留給你 10 分鐘。';acts=cancelBtns;}
     if(r.status==='reserved'){info=`${m.id} 已保留給你，請在 <b class="mono">${fmt(m.deadline)}</b> 前到洗衣房報到（剩 ${m.deadline-S.now} 分），逾時會自動取消。到了之後在機台投幣，再按「我到了，開始洗衣」。`;acts=`<button class="btn primary" type="button" data-act="checkin">我到了，開始洗衣</button>`+cancelBtns;}
     if(r.status==='washing'){info=`${m.id} 洗衣中，還要 <b class="mono">${m.end-S.now}</b> 分，預計 ${fmt(m.end)} 洗好。結束前 5 分鐘和洗好時都會通知你。`;}
-    if(r.status==='done'){const o=S.now-m.doneAt;info=o<10?`${m.id} 洗好了，請在 <b class="mono">${fmt(m.doneAt+10)}</b> 前取衣。`:`已逾時 <b class="mono">${o}</b> 分未取衣。逾時 20 分會通知宿管員協助移到待領籃。`;acts=`<button class="btn primary" type="button" data-act="pickup">我已取走衣服</button>`;}
+    if(r.status==='done'){const o=S.now-m.doneAt;info=o<10?`${m.id} 洗好了，請在 <b class="mono">${fmt(m.doneAt+10)}</b> 前取衣。`:`已逾時 <b class="mono">${o}</b> 分未取衣。逾時 20 分後，其他住宿生可以把衣物移到待領籃。`;acts=`<button class="btn primary" type="button" data-act="pickup">我已取走衣服</button>`;}
     if(r.status==='finished'){info=r.note?esc(r.note):'已確認取衣，機台已釋放給下一位。謝謝你準時取衣！';acts=`<button class="btn primary" type="button" data-goto="smart">再預約一次</button>`;}
     body=`<div class="panel mine-grid">${m&&r.status!=='finished'?tileHTML(m,true).replace(/<div class="mc-act">[\s\S]*?<\/div>/,''):''}<div class="stack">
       <div class="row" style="justify-content:space-between"><h3 class="mono">${esc(r.id)} · ${m?m.id:'洗衣機'}</h3><span class="chip ${r.status==='waitlist'?'c-done':r.status==='finished'?'c-idle':'c-run'}">${{booked:'已預約',waitlist:'候補中',reserved:'待報到',washing:'洗衣中',done:'待取衣',finished:'已完成'}[r.status]}</span></div>
