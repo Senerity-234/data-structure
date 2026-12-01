@@ -1535,12 +1535,24 @@ body.hud-hidden #notesPanel{bottom:50px}
       <div class="g2">
         <div class="card accent-top" data-piece style="--c:#232527;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
           <h3 style="margin:0">開發期三層功能測試（共 32 項，對應新版原型）</h3>
-          <table class="dt" style="flex:1">
-            <thead><tr><th style="width:92px">層級</th><th>代表測試案例 (Test Cases)</th><th>預期防呆與驗證結果</th></tr></thead>
+          <table class="dt" style="flex:1;table-layout:fixed;font-size:clamp(12.5px,.98vw,13.8px)">
+            <thead><tr><th style="width:94px">層級</th><th style="width:49%">代表測試案例 (Test Cases)</th><th>預期防呆與驗證結果</th></tr></thead>
             <tbody>
-              <tr><td><span class="tag t-gray">Unit (15)</span><br><span class="muted" style="font-size:11px">U-01 – U-15</span></td><td>1.0 缺 <code>g.</code>／8 碼學號／密碼 &lt; 6 碼<br>6.0 滾輪預設＋90 分、17:00 過期、19:00 不足 <b>47 分</b><br>3.0/4.0 報修 &lt; 5 字、失物含手機／305 房</td><td>紅框提示哪裡錯與修正範例；19:00 顯示<b>時間不夠</b>並推離峰；個資<b>先預覽遮蔽再確認發布</b>。</td></tr>
-              <tr><td><span class="tag t-beige">Integ. (12)</span><br><span class="muted" style="font-size:11px">I-01 – I-12</span></td><td>2.0 重複預約、逾 10 分未報到、全滿候補<br>3.0 W-05 重複報修、新報修／派工／待料／修復<br><b>I-12 逾時 20 分移待領籃（未勾 vs 勾選確認）</b></td><td>擋重複預約與重複報修 (<code>T-0012</code>)；未勾核取方塊擋下，勾選後釋機、發待領公告並<b>只通知宿管</b>。</td></tr>
-              <tr><td><span class="tag t-dark">System (5)</span><br><span class="muted" style="font-size:11px">S-01 – S-05</span></td><td>S-01 洗衣全流程 · S-02 報修待料閉環 · S-03 失物領回<br>S-04 三角色分頁分權（學生 5／宿管 4／維修 1）<br><b>S-05 390px 手機寬度與深色模式檢核</b></td><td>跨角色交接與 D2–D5 狀態全程一致；390px 免左右捲動，深淺模式文字與狀態色皆清晰。</td></tr>
+              <tr>
+                <td><span class="tag t-gray">Unit (15)</span><br><span class="muted" style="font-size:11px">U-01–U-15</span></td>
+                <td style="line-height:1.54">• 1.0 信箱格式（缺 <code>g.</code>／8 碼學號）、密碼 &lt; 6 碼<br>• 6.0 過期時段、19:00 不足 <b>47 分</b><br>• 3.0 / 4.0 報修 &lt; 5 字、失物含手機／房號</td>
+                <td style="line-height:1.54">紅框標示錯誤與修正範例；19:00 警示<b>時間不足</b>並推離峰；個資<b>先預覽遮蔽再發布</b>。</td>
+              </tr>
+              <tr>
+                <td><span class="tag t-beige">Integ. (12)</span><br><span class="muted" style="font-size:11px">I-01–I-12</span></td>
+                <td style="line-height:1.54">• 2.0 重複預約、逾 10 分未報到、全滿候補<br>• 3.0 W-05 重複報修、派工／待料／修復<br>• <b>I-12 逾時 20 分移待領籃（核取確認）</b></td>
+                <td style="line-height:1.54">擋重複預約與重複報修 (<code>T-0012</code>)；未勾核取擋下，勾選後釋機發公告並<b>只通知宿管</b>。</td>
+              </tr>
+              <tr>
+                <td><span class="tag t-dark">System (5)</span><br><span class="muted" style="font-size:11px">S-01–S-05</span></td>
+                <td style="line-height:1.54">• S-01–03 洗衣全流程、報修閉環、失物領回<br>• S-04 三角色分權（學生 5／宿管 4／維修 1）<br>• <b>S-05 390px 手機版與深色模式檢核</b></td>
+                <td style="line-height:1.54">跨角色交接與 D2–D5 狀態一致；390px 免橫向捲動，深淺模式文字與狀態色清晰。</td>
+              </tr>
             </tbody>
           </table>
         </div>
