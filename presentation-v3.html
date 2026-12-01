@@ -323,7 +323,14 @@ html[data-theme="dark"] ul.clean li::before{background:var(--dot,var(--beige))}
 }
 #imgModal.open{opacity:1;pointer-events:auto}
 .im-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#F3EFE8;flex:none}
+.im-hd-left{display:flex;align-items:center;gap:10px;min-width:0}
 .im-hd b{font-family:var(--f-serif);font-size:18px;color:var(--beige);letter-spacing:.04em}
+#imgModalCount{
+  display:none;padding:3px 10px;border-radius:999px;font-family:var(--f-mono);font-size:12px;font-weight:700;
+  background:rgba(221,208,188,.18);color:var(--beige);border:1px solid rgba(221,208,188,.36);white-space:nowrap;
+}
+#imgModalCount.show{display:inline-flex}
+.im-wrap{position:relative;flex:1;min-height:0;display:flex}
 .im-bd{
   flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;
   background:#F6F3EC;border-radius:16px;padding:18px;border:1px solid rgba(221,208,188,.3);
@@ -332,6 +339,24 @@ html[data-theme="dark"] ul.clean li::before{background:var(--dot,var(--beige))}
 .im-bd svg{width:100%;height:100%;max-height:100%;display:block;transition:width .25s ease}
 .im-bd.zoomed{align-items:flex-start;justify-content:flex-start;cursor:zoom-out}
 .im-bd.zoomed svg{width:160%;height:auto;max-height:none}
+.im-nav{
+  position:absolute;top:0;bottom:0;width:clamp(74px,13%,156px);z-index:6;
+  display:none;align-items:center;padding:0 16px;
+  background:transparent;transition:background .22s ease;cursor:pointer;
+}
+.im-nav.show{display:flex}
+.im-prev{left:0;justify-content:flex-start;border-radius:16px 0 0 16px}
+.im-next{right:0;justify-content:flex-end;border-radius:0 16px 16px 0}
+.im-nav span{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:26px;line-height:1;font-weight:700;
+  background:rgba(20,21,23,.62);color:#F3EFE8;border:1px solid rgba(221,208,188,.38);
+  backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.32);
+  transition:transform .2s var(--ease-cinema),background .2s ease,color .2s ease,border-color .2s ease;
+}
+.im-prev:hover{background:linear-gradient(90deg,rgba(20,21,23,.14),transparent)}
+.im-next:hover{background:linear-gradient(270deg,rgba(20,21,23,.14),transparent)}
+.im-nav:hover span{background:var(--beige);color:#141516;border-color:var(--beige);transform:scale(1.08)}
 
 /* ==================== 柱狀圖微呼吸燈（多元語意柔和脈動） ==================== */
 @keyframes breathePeak{
@@ -1282,7 +1307,7 @@ body.hud-hidden #notesPanel{bottom:50px}
               <span class="tag t-beige">▨ Day 34–45 專案緩衝 (12天)</span>
             </div>
           </div>
-          <div class="svg-wrap" id="svgGantt"></div>
+          <div class="diag-stage" id="svgGantt" data-zoom="修正版甘特圖｜工作天 Day 1 – Day 45（關鍵路徑 33 天 ＋ 12 天緩衝）"></div>
         </div>
         <div class="g3" style="flex:none">
           <div class="card sunk" data-piece style="padding:11px 15px"><b>Forward Pass 檢核：</b><code>ES(T6)=max(9,11)=11</code>；<code>ES(T8)=max(21,23)=23</code></div>
@@ -1735,13 +1760,20 @@ body.hud-hidden #notesPanel{bottom:50px}
 <!-- 流程圖全螢幕無限銳利向量 SVG 放大燈箱 -->
 <div id="imgModal" role="dialog" aria-modal="true" aria-label="流程圖放大檢視">
   <div class="im-hd">
-    <b id="imgModalTitle">流程圖檢視</b>
+    <div class="im-hd-left">
+      <b id="imgModalTitle">流程圖檢視</b>
+      <span id="imgModalCount">1 / 1</span>
+    </div>
     <div style="display:flex;gap:8px;align-items:center">
       <button class="hbtn" id="btnZoomToggle" type="button" style="border:1px solid rgba(221,208,188,.28)">🔍 放大 160%</button>
       <button class="hbtn on" id="btnCloseImg" type="button">✕ 關閉 (Esc)</button>
     </div>
   </div>
-  <div class="im-bd" id="imgModalBody"></div>
+  <div class="im-wrap">
+    <button class="im-nav im-prev" id="btnImgPrev" type="button" aria-label="上一張圖" title="點選左側或按 ← 切換上一張圖"><span>‹</span></button>
+    <div class="im-bd" id="imgModalBody"></div>
+    <button class="im-nav im-next" id="btnImgNext" type="button" aria-label="下一張圖" title="點選右側或按 → 切換下一張圖"><span>›</span></button>
+  </div>
 </div>
 
 <template id="proto-tpl">
@@ -3610,7 +3642,7 @@ document.addEventListener('click',e=>{
     g+=`<rect class="${t.cp?'gantt-cp-live':'gantt-norm-live'}" style="--d:${delay}s" x="${bx}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${t.col}"/>
       <text x="${lblX}" y="${y+bh/2+4}" fill="#2A2D30" font-family="JetBrains Mono" font-size="11" font-weight="700">D${t.s+1}–${t.e} (${t.dur}d${hasFloat?' +2d浮時':''})</text>`;
   });
-  document.getElementById('svgGantt').innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  document.getElementById('svgGantt').innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg><span class="diag-hint">🔍 點擊向量放大</span>`;
 
   const nodes=[
     {id:'START',x:46,y:218,sub:'0d',cp:false,r:27},{id:'T1',x:166,y:54,sub:'3d',cp:false,r:26},{id:'T2',x:166,y:276,sub:'3d',cp:true,r:27},
@@ -4345,24 +4377,52 @@ function toggleFS(){
 }
 document.getElementById('btnFS').onclick=toggleFS;
 
-/* 流程圖無限銳利向量 SVG 放大燈箱控制 */
+/* 流程圖無限銳利向量 SVG 放大燈箱控制（支援同頁多圖左右切換） */
 const imgModal=document.getElementById('imgModal'), imgModalTitle=document.getElementById('imgModalTitle');
 const imgModalBody=document.getElementById('imgModalBody'), btnZoomToggle=document.getElementById('btnZoomToggle');
+const imgModalCount=document.getElementById('imgModalCount'), btnImgPrev=document.getElementById('btnImgPrev'), btnImgNext=document.getElementById('btnImgNext');
+let zoomGroup=[], zoomIdx=0;
 function setImgZoom(on){
   imgModalBody.classList.toggle('zoomed',on);
   btnZoomToggle.textContent=on?'⊟ 適應視窗':'🔍 放大 160%';
 }
-function closeImgModal(){imgModal.classList.remove('open');setImgZoom(false);imgModalBody.innerHTML='';}
+function renderZoomItem(idx){
+  if(!zoomGroup.length)return;
+  zoomIdx=(idx+zoomGroup.length)%zoomGroup.length;
+  const box=zoomGroup[zoomIdx];
+  const svg=box.querySelector('svg');if(!svg)return;
+  const raw=svg.outerHTML.replace(/id="([^"]+)"/g,'id="m-$1"').replace(/url\(#([^)]+)\)/g,'url(#m-$1)');
+  imgModalBody.innerHTML=raw;
+  imgModalTitle.textContent=box.dataset.zoom||'向量流程圖檢視';
+  const multi=zoomGroup.length>1;
+  imgModalCount.textContent=`${zoomIdx+1} / ${zoomGroup.length}`;
+  imgModalCount.classList.toggle('show',multi);
+  btnImgPrev.classList.toggle('show',multi);
+  btnImgNext.classList.toggle('show',multi);
+  const panel=box.closest('[data-panel]');
+  const slideEl=box.closest('.slide');
+  if(panel&&slideEl){
+    const tabBtn=[...slideEl.querySelectorAll('.seg-tabs button')].find(b=>b.dataset.target===panel.id);
+    if(tabBtn&&!tabBtn.classList.contains('on'))tabBtn.click();
+  }
+  setImgZoom(false);
+}
+function closeImgModal(){
+  imgModal.classList.remove('open');
+  setImgZoom(false);
+  imgModalBody.innerHTML='';
+  zoomGroup=[];
+}
 document.querySelectorAll('[data-zoom]').forEach(box=>{
   box.addEventListener('click',()=>{
-    const svg=box.querySelector('svg');if(!svg)return;
-    const raw=svg.outerHTML.replace(/id="([^"]+)"/g,'id="m-$1"').replace(/url\(#([^)]+)\)/g,'url(#m-$1)');
-    imgModalBody.innerHTML=raw;
-    imgModalTitle.textContent=box.dataset.zoom||'向量流程圖檢視';
-    setImgZoom(false);
+    const slideEl=box.closest('.slide');
+    zoomGroup=slideEl?[...slideEl.querySelectorAll('[data-zoom]')]:[box];
+    renderZoomItem(Math.max(0,zoomGroup.indexOf(box)));
     imgModal.classList.add('open');
   });
 });
+btnImgPrev.onclick=e=>{e.stopPropagation();renderZoomItem(zoomIdx-1);};
+btnImgNext.onclick=e=>{e.stopPropagation();renderZoomItem(zoomIdx+1);};
 document.getElementById('btnCloseImg').onclick=closeImgModal;
 btnZoomToggle.onclick=()=>setImgZoom(!imgModalBody.classList.contains('zoomed'));
 imgModalBody.onclick=()=>setImgZoom(!imgModalBody.classList.contains('zoomed'));
@@ -4374,7 +4434,12 @@ document.addEventListener('keydown',e=>{
     if(imgModal.classList.contains('open')){closeImgModal();return;}
     overview.classList.remove('open');if(notesOpen)toggleNotes();return;
   }
-  if(imgModal.classList.contains('open')||overview.classList.contains('open'))return;
+  if(imgModal.classList.contains('open')){
+    if(zoomGroup.length>1&&(e.key==='ArrowLeft'||e.key==='PageUp')){e.preventDefault();renderZoomItem(zoomIdx-1);}
+    else if(zoomGroup.length>1&&(e.key==='ArrowRight'||e.key==='PageDown')){e.preventDefault();renderZoomItem(zoomIdx+1);}
+    return;
+  }
+  if(overview.classList.contains('open'))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!e.target.closest('button'))){e.preventDefault();go(cur+1);}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
   else if(e.key==='Home'){e.preventDefault();go(0);}
