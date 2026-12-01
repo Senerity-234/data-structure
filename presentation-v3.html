@@ -966,44 +966,51 @@ body.hud-hidden #notesPanel{bottom:50px}
           <div class="card sunk" data-piece style="padding:11px 14px"><span class="tag t-dark" style="margin-bottom:5px">修正 4 · 金流</span><p><b>現場投幣・零金流</b><br><span class="muted">取代期中虛擬點數代幣構想</span></p></div>
         </div>
         <div class="g2" style="flex:1">
-          <div class="card accent-top" data-piece data-anchor style="--c:#232527;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
-            <h3>In Scope（系統涵蓋範疇） <span class="tag t-beige">四大創新全保留</span></h3>
-            <div style="background:var(--sunk);border-radius:12px;padding:12px 15px;flex:1;display:flex;flex-direction:column;justify-content:center">
-              <div style="font-weight:700;font-size:14px;color:var(--ink);margin-bottom:7px">學生端 Student（8 大功能）</div>
-              <ul class="clean" style="--dot:#232527">
-                <li>校園帳號驗證登入（9 碼學號＋<code>@g.nccu.edu.tw</code>）與即時狀態看板</li>
-                <li><b>智慧時段推薦＋個人行程衝突比對</b>（固定 37 分＋10 分取衣）</li>
-                <li><b>個人化永續洗程指南</b>（D6）與一鍵帶入智慧推薦</li>
-                <li>線上預約／候補、四階段取衣通知、<b>逾時衣物移至待領籃</b>與故障報修</li>
-                <li><b>失物協尋社群牆</b>（4 類個資先預覽再遮蔽＋站內私訊）</li>
+          <div class="card accent-top" data-piece data-anchor style="--c:#232527;display:flex;flex-direction:column;gap:10px;padding:14px 18px">
+            <h3 style="margin:0;justify-content:space-between"><span>In Scope（系統涵蓋範疇）</span><span class="tag t-beige">四大創新全保留</span></h3>
+            <div style="background:var(--sunk);border-radius:12px;padding:11px 14px;flex:1.15;display:flex;flex-direction:column;justify-content:center">
+              <div style="font-weight:700;font-size:14px;color:var(--ink);margin-bottom:6px">學生端 Student（核心自助與創新模組）</div>
+              <ul class="clean" style="--dot:#232527;gap:6px">
+                <li>校園帳號驗證（9 碼學號＋<code>@g.nccu.edu.tw</code>）與即時看板</li>
+                <li><b>智慧時段推薦＋行程比對</b>（37 分洗程＋10 分取衣）與<b>永續洗程指南 (D6)</b></li>
+                <li>線上預約／候補、四階段取衣通知、<b>逾時自助移待領籃</b>與故障報修</li>
+                <li><b>失物協尋社群牆</b>（4 類個資先預覽遮蔽再發布＋站內私訊）</li>
               </ul>
             </div>
-            <div style="background:var(--sunk);border-radius:12px;padding:12px 15px">
-              <div style="font-weight:700;font-size:14px;color:var(--accent-beige);margin-bottom:7px">管理與維修端 Admin &amp; Staff（5 大功能）</div>
-              <ul class="clean" style="--dot:var(--beige-deep)">
-                <li>全場 12 台設備狀態監控與接收逾時移出通知（無須現場代移）</li>
-                <li>故障報修派單、待料／修復進度追蹤、自動公告與狀態連動</li>
-                <li>社群公告管理、<b>洗程指南規則維護 (D6)</b> 及 24H 使用率營運報表</li>
+            <div style="background:var(--sunk);border-radius:12px;padding:11px 14px;flex:.85;display:flex;flex-direction:column;justify-content:center">
+              <div style="font-weight:700;font-size:14px;color:var(--accent-beige);margin-bottom:6px">管理與維修端 Admin &amp; Staff（監控與派工）</div>
+              <ul class="clean" style="--dot:var(--beige-deep);gap:6px">
+                <li>全場 12 台設備狀態監控，接收逾時移出通知（無須現場代移）</li>
+                <li>故障派單、待料／修復進度追蹤、自動停用公告與狀態連動</li>
+                <li>社群公告管理、<b>洗程指南維護 (D6)</b> 及 24H 尖峰營運報表</li>
               </ul>
             </div>
           </div>
-          <div class="col">
-            <div class="card accent-top" data-piece style="--c:var(--beige-deep);flex:1;display:flex;flex-direction:column;justify-content:center">
-              <h3>Out of Scope（明確排除項目）</h3>
-              <ul class="clean" style="--dot:var(--beige-deep);margin-top:8px;gap:12px">
-                <li><b>不拆改實體機板：</b>不破壞洗衣機原廠內部電路與保固，改採非侵入式外掛電流／震動感測器（期末以軟體模擬呈現）。</li>
-                <li><b>金流與付款：</b>系統只負責線上預約與通知，<b>不處理任何付款；洗衣維持現場投幣</b>，免除支付法規與讀卡硬體成本。</li>
-                <li><b>僅限校園宿舍場域：</b>不含商業自助洗衣店與實體機房硬體維運。</li>
+          <div class="card accent-top" data-piece style="--c:var(--beige-deep);display:flex;flex-direction:column;gap:10px;padding:14px 18px">
+            <h3 style="margin:0;justify-content:space-between"><span>Out of Scope（明確排除項目）</span><span class="tag t-gray">風險與邊界隔離</span></h3>
+            <div style="background:var(--sunk);border-radius:12px;padding:11px 14px;flex:1.15;display:flex;flex-direction:column;justify-content:center">
+              <div style="font-weight:700;font-size:14px;color:var(--ink);margin-bottom:6px">硬體改裝與金流邊界（零破壞・零金流）</div>
+              <ul class="clean" style="--dot:var(--beige-deep);gap:7px">
+                <li><b>不拆改實體機板：</b>不破壞原廠電路與保固，改採非侵入式外掛電流／震動感測器（期末以軟體模擬呈現）。</li>
+                <li><b>不處理線上金流與付款：</b>系統僅負責線上預約、排隊與推播通知，<b>洗衣維持現場投幣</b>，免除支付法規與讀卡硬體成本。</li>
+                <li><b>不開發原生手機 App：</b>免安裝上架門檻，採跨裝置 RWD 網頁掃描機台 QR Code 即開即用。</li>
               </ul>
             </div>
-            <div class="card accent-top" data-piece style="--c:#232527">
-              <h3>專案核心交付成果 (Deliverables)</h3>
-              <div class="g3" style="margin-top:9px">
-                <div style="background:var(--sunk);padding:11px 12px;border-radius:10px;font-size:13.2px"><b>1. 互動網頁原型</b><br><span class="muted">單檔跨裝置 Web</span></div>
-                <div style="background:var(--sunk);padding:11px 12px;border-radius:10px;font-size:13.2px"><b>2. 完整 SAD 文件</b><br><span class="muted">DFD/活動圖/ERD/測試</span></div>
-                <div style="background:var(--sunk);padding:11px 12px;border-radius:10px;font-size:13.2px"><b>3. 雙軌操作手冊</b><br><span class="muted">學生 QR＋管理手冊</span></div>
-              </div>
+            <div style="background:var(--sunk);border-radius:12px;padding:11px 14px;flex:.85;display:flex;flex-direction:column;justify-content:center">
+              <div style="font-weight:700;font-size:14px;color:var(--accent-beige);margin-bottom:6px">場域與實體作業邊界（範疇收斂）</div>
+              <ul class="clean" style="--dot:var(--beige-deep);gap:7px">
+                <li><b>僅限單棟校園宿舍洗衣房：</b>不含校外商業自助洗衣店、跨校聯網整合與實體機房硬體維運。</li>
+                <li><b>不介入實體衣物代管：</b>逾時滿 20 分由其他住宿生確認移至待領籃，宿管僅收紀錄通知，不含人工代洗代收。</li>
+              </ul>
             </div>
+          </div>
+        </div>
+        <div class="card sunk" data-piece style="flex:none;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+          <h3 style="margin:0;font-size:15.5px;white-space:nowrap">專案核心交付成果 (Deliverables)</h3>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-width:480px">
+            <div style="background:var(--glass-strong);border:1px solid var(--line);padding:7px 12px;border-radius:10px;font-size:13px"><b>1. 互動網頁原型</b>　<span class="muted">單檔跨裝置 Web</span></div>
+            <div style="background:var(--glass-strong);border:1px solid var(--line);padding:7px 12px;border-radius:10px;font-size:13px"><b>2. 完整 SAD 文件</b>　<span class="muted">DFD / 活動圖 / ERD / 測試</span></div>
+            <div style="background:var(--glass-strong);border:1px solid var(--line);padding:7px 12px;border-radius:10px;font-size:13px"><b>3. 雙軌操作手冊</b>　<span class="muted">學生 QR ＋ 管理手冊</span></div>
           </div>
         </div>
       </div>
