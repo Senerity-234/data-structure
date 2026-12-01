@@ -1512,35 +1512,42 @@ body.hud-hidden #notesPanel{bottom:50px}
             </tbody>
           </table>
         </div>
-        <div class="col">
-          <div class="card accent-top" data-piece data-anchor style="--c:var(--beige-deep);flex:1;display:flex;flex-direction:column;gap:10px">
+        <div class="col" style="gap:11px">
+          <div class="card accent-top" data-piece data-anchor style="--c:var(--beige-deep);flex:1.25;padding:13px 16px;display:flex;flex-direction:column;gap:8px">
             <h3 style="margin:0">Alpha Testing 四大核心驗收項目</h3>
-            <div class="g2" style="gap:10px;grid-template-rows:1fr 1fr">
-              <div style="background:var(--sunk);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px">
-                <b style="color:var(--ink);font-size:14px">① Recovery 復原測試</b>
-                <p style="font-size:12.8px">模擬伺服器或網路斷線，驗證 DB <b>Rollback</b> 還原預約狀態且推播失敗自動重送。</p>
+            <div class="g2" style="gap:8px;grid-template-rows:1fr 1fr">
+              <div style="background:var(--sunk);border-radius:11px;padding:9px 13px;display:flex;flex-direction:column;justify-content:center;gap:4px">
+                <b style="color:var(--ink);font-size:clamp(15px,1.22vw,17px)">① Recovery 復原測試</b>
+                <p style="font-size:clamp(13.5px,1.06vw,15px);line-height:1.48">模擬伺服器或網路斷線，驗證 DB <b>Rollback</b> 還原預約狀態且推播失敗自動重送。</p>
               </div>
-              <div style="background:var(--beige-soft);border-radius:12px;padding:12px 14px;border:1px solid rgba(154,134,109,.38);display:flex;flex-direction:column;justify-content:center;gap:4px">
-                <b style="color:var(--ink);font-size:14px">② Security 資安測試 ★</b>
-                <p style="font-size:12.8px">全站 <b>HTTPS/SSL</b>、校園 SSO、<code>Password_Hash</code>、RBAC（<b>正式上線必移除示範身分切換鈕</b>）。</p>
+              <div style="background:var(--beige-soft);border-radius:11px;padding:9px 13px;border:1px solid rgba(154,134,109,.38);display:flex;flex-direction:column;justify-content:center;gap:4px">
+                <b style="color:var(--ink);font-size:clamp(15px,1.22vw,17px)">② Security 資安測試 ★</b>
+                <p style="font-size:clamp(13.5px,1.06vw,15px);line-height:1.48">全站 <b>HTTPS/SSL</b>、校園 SSO、<code>Password_Hash</code>、RBAC（<b>正式上線必移除示範身分切換鈕</b>）。</p>
               </div>
-              <div style="background:var(--sunk);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px">
-                <b style="color:var(--ink);font-size:14px">③ Stress 壓力測試</b>
-                <p style="font-size:12.8px">鎖定 19–22 點 <b>95% 尖峰</b>，模擬 <b>300 人</b>同時查看看板、搶候補與推播不當機。</p>
+              <div style="background:var(--sunk);border-radius:11px;padding:9px 13px;display:flex;flex-direction:column;justify-content:center;gap:4px">
+                <b style="color:var(--ink);font-size:clamp(15px,1.22vw,17px)">③ Stress 壓力測試</b>
+                <p style="font-size:clamp(13.5px,1.06vw,15px);line-height:1.48">鎖定 19–22 點 <b>95% 尖峰</b>，模擬 <b>300 人</b>同時查看看板、搶候補與推播不當機。</p>
               </div>
-              <div style="background:var(--sunk);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px">
-                <b style="color:var(--ink);font-size:14px">④ Performance 效能門檻</b>
-                <p style="font-size:12.8px">看板載入 <b>≤ 2 秒</b>・智慧推薦回應 <b>≤ 2 秒</b>・機台狀態同步延遲 <b>≤ 5 秒</b>。</p>
+              <div style="background:var(--sunk);border-radius:11px;padding:9px 13px;display:flex;flex-direction:column;justify-content:center;gap:4px">
+                <b style="color:var(--ink);font-size:clamp(15px,1.22vw,17px)">④ Performance 效能門檻</b>
+                <p style="font-size:clamp(13.5px,1.06vw,15px);line-height:1.48">看板載入 <b>≤ 2 秒</b>・智慧推薦回應 <b>≤ 2 秒</b>・機台狀態同步延遲 <b>≤ 5 秒</b>。</p>
               </div>
             </div>
           </div>
-          <div class="card sunk" data-piece style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px">
-            <div>
-              <h3 style="margin-bottom:3px;font-size:15.5px">Beta Testing 真實場域公測（搭配 SAD10 五大易用性指標）</h3>
-              <p style="font-size:12.8px">單棟洗衣房實測 <b>1 週</b>，量化追蹤 <b>Learnability / Efficiency / Error rate / Memorability / Satisfaction (1–5分)</b>。</p>
+          <div class="card sunk" data-piece style="flex:.72;padding:14px 18px;display:flex;flex-direction:column;justify-content:center;gap:9px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <h3 style="margin:0;font-size:clamp(16px,1.3vw,18.5px)">Beta Testing 真實場域公測（SAD10 易用性）</h3>
+              <div style="display:flex;gap:6px;flex:none">
+                <span class="tag t-dark">30–50 學生</span><span class="tag t-beige">1 宿管</span><span class="tag t-gray">2 維修</span>
+              </div>
             </div>
-            <div style="display:flex;gap:6px;flex:none">
-              <span class="tag t-dark">30–50 學生</span><span class="tag t-beige">1 宿管</span><span class="tag t-gray">2 維修</span>
+            <p style="font-size:clamp(13.6px,1.06vw,15.2px);line-height:1.58">單棟洗衣房實測 <b>1 週</b>，蒐集真實尖峰操作回饋與報修流程體驗，量化追蹤五大易用性指標（1–5 分滿意度）：</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="tag t-line">Learnability 易學性</span>
+              <span class="tag t-line">Efficiency 操作效率</span>
+              <span class="tag t-line">Error rate 錯誤率</span>
+              <span class="tag t-line">Memorability 記憶性</span>
+              <span class="tag t-line">Satisfaction 滿意度</span>
             </div>
           </div>
         </div>
