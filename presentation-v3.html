@@ -3766,17 +3766,25 @@ document.querySelectorAll('[data-tabgroup]').forEach(group=>{
   });
 });
 
-/* ---------- 6. 數字滾動計數器 ---------- */
-function animateCounters(slide){
+/* ---------- 6. 數字滾動計數器（配合轉場延遲啟動＋延長滾動時間，確保清晰可見） ---------- */
+let countRunId=0;
+function animateCounters(slide,delayMs=0){
+  const runId=++countRunId;
+  const startAt=performance.now()+delayMs, countDur=1900;
   slide.querySelectorAll('[data-count]').forEach(el=>{
     const target=parseFloat(el.dataset.count), dec=parseInt(el.dataset.dec||'0',10);
     const pre=el.dataset.prefix||'', suf=el.dataset.suffix||'', comma=!!el.dataset.comma;
-    const t0=performance.now(), dur=980;
-    function step(now){
-      const p=Math.min(1,(now-t0)/dur), ease=1-Math.pow(1-p,3), val=target*ease;
-      let txt=dec?val.toFixed(dec):String(Math.round(val));
+    const fmt=v=>{
+      let txt=dec?v.toFixed(dec):String(Math.round(v));
       if(comma)txt=Number(txt).toLocaleString('en-US');
-      el.textContent=pre+txt+suf;
+      return pre+txt+suf;
+    };
+    el.textContent=fmt(0);
+    function step(now){
+      if(runId!==countRunId)return;
+      if(now<startAt){requestAnimationFrame(step);return;}
+      const p=Math.min(1,(now-startAt)/countDur), ease=1-Math.pow(1-p,4), val=target*ease;
+      el.textContent=fmt(val);
       if(p<1)requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -4359,7 +4367,7 @@ function go(idx){
   document.querySelectorAll('.ov-card').forEach((c,i)=>c.classList.toggle('cur',i===cur));
   try{history.replaceState(null,'','#'+(cur+1));}catch(_){}
   updateNotes();
-  animateCounters(inSlide);
+  animateCounters(inSlide,reduced?0:(prevIdx<0?320:Math.round(dur*.52)));
 }
 
 const initHash=parseInt(location.hash.replace('#',''),10);
