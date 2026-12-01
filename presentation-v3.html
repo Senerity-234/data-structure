@@ -62,7 +62,8 @@ html,body{
 }
 button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 button:focus-visible{outline:2px solid var(--beige);outline-offset:2px}
-.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums lining-nums}
+.mono,[data-count]{font-variant-numeric:tabular-nums lining-nums}
+.mono{font-family:var(--f-mono)}
 .serif{font-family:var(--f-serif)}
 code{font-family:var(--f-mono);font-size:.88em;padding:1px 6px;border-radius:5px;background:var(--sunk);border:1px solid var(--line)}
 
@@ -746,8 +747,8 @@ body.hud-hidden #notesPanel{bottom:50px}
           <span>邱彥鈞　張展睿　郝浚丞　張耕爾</span>
         </div>
         <div class="cover-kpis" data-piece>
-          <div class="cover-kpi"><b>78–<span data-count="95" data-suffix="%">95%</span></b><span>19–22 點尖峰使用率基準</span></div>
-          <div class="cover-kpi"><b><span data-count="33">33</span> / 45天</b><span>關鍵路徑 / 12天緩衝</span></div>
+          <div class="cover-kpi"><b><span data-count="78">78</span>–<span data-count="95" data-suffix="%">95%</span></b><span>19–22 點尖峰使用率基準</span></div>
+          <div class="cover-kpi"><b><span data-count="33">33</span> / <span data-count="45">45</span>天</b><span>關鍵路徑 / 12天緩衝</span></div>
           <div class="cover-kpi"><b data-count="88493" data-prefix="+$" data-comma="1">+$88,493</b><span>五年情境估算 NPV</span></div>
           <div class="cover-kpi"><b data-count="2.59" data-dec="2" data-suffix=" 年">2.59 年</b><span>預估損益兩平回收期</span></div>
         </div>
@@ -771,7 +772,7 @@ body.hud-hidden #notesPanel{bottom:50px}
 <section class="slide" data-fx="vortex" data-part="開場" data-title="宿舍洗衣房痛點與核心數據" data-time="0.5 分鐘" data-owner="問題洞察" data-glyph="95%" data-pill="01 · 問題洞察與場域基準" data-meta="單棟宿舍洗衣房 · 8 洗 + 4 烘 = 12 台">
   <div class="stage">
     <div class="s-head" data-piece>
-      <h2>場域現況與痛點：晚間尖峰使用率達 <em>78%–95%</em></h2>
+      <h2>場域現況與痛點：晚間尖峰使用率達 <em><span data-count="78" data-suffix="%">78%</span>–<span data-count="95" data-suffix="%">95%</span></em></h2>
       <p class="s-sub">以單棟宿舍洗衣房（8 洗 4 烘）為評估基準，梳理資訊不透明、逾時占用與管理斷鏈問題，並將系統角色由期中 4 類精簡為 3 類。</p>
     </div>
     <div class="s-body">
@@ -1294,7 +1295,7 @@ body.hud-hidden #notesPanel{bottom:50px}
   <div class="stage">
     <div class="s-head head-row" data-piece>
       <div>
-        <h2>9 週時程修正：<em>33 天</em>關鍵路徑與 12 天緩衝</h2>
+        <h2><span data-count="9">9</span> 週時程修正：<em><span data-count="33" data-suffix=" 天">33 天</span></em>關鍵路徑與 <span data-count="12">12</span> 天緩衝</h2>
         <p class="s-sub">修正期中 34 天誤算與任務重疊矛盾；關鍵路徑 <code class="mono">T2 → T3 → T5 → T7 → T8 → T9 = 33 天</code>。</p>
       </div>
       <div class="seg-tabs" role="tablist" data-tabgroup="sched">
@@ -1364,7 +1365,7 @@ body.hud-hidden #notesPanel{bottom:50px}
   <div class="stage">
     <div class="s-head head-row" data-piece>
       <div>
-        <h2>五年期成本效益：預估 <em>2.59 年</em>回本、NPV <em>+$88,493</em></h2>
+        <h2>五年期成本效益：預估 <em><span data-count="2.59" data-dec="2" data-suffix=" 年">2.59 年</span></em>回本、NPV <em><span data-count="88493" data-prefix="+$" data-comma="1">+$88,493</span></em></h2>
         <p class="s-sub">以單棟洗衣房（12 台、年洗約 13,500 缸）建立五年期情境折現模型（折現率 r = 10%，單位：新台幣元），補充期中定性敘述。</p>
       </div>
       <div class="seg-tabs" role="tablist" data-tabgroup="fin">
@@ -1528,7 +1529,7 @@ body.hud-hidden #notesPanel{bottom:50px}
 <section class="slide" data-fx="sketch" data-part="D 財務" data-title="系統測試計畫：三層功能 ＋ Alpha & Beta" data-time="0.9 分鐘" data-owner="任務 D" data-glyph="TEST" data-pill="PART D · Test Plan (SAD10 / SAD13)" data-meta="U-01..15 / I-01..12 / S-01..05 · Alpha 四大測項 + Beta 五大易用性">
   <div class="stage">
     <div class="s-head" data-piece>
-      <h2>系統測試計畫：<em>32 項功能測試</em>與 Alpha／Beta 驗收</h2>
+      <h2>系統測試計畫：<em><span data-count="32" data-suffix=" 項">32 項</span>功能測試</em>與 Alpha／Beta 驗收</h2>
       <p class="s-sub">開發期逐層驗證 U-01–U-15、I-01–I-12 與 S-01–S-05 案例；上線前以 Alpha 四大測項與 SAD10 五大易用性指標把關。</p>
     </div>
     <div class="s-body">
@@ -1699,7 +1700,7 @@ body.hud-hidden #notesPanel{bottom:50px}
       <div class="mtbf-banner" data-piece data-anchor style="padding:16px 24px">
         <div>
           <b style="font-family:var(--f-serif);font-size:17.5px;color:var(--beige)">MTBF 雙軌穩定度追蹤指標</b>
-          <p style="font-size:13.8px;color:#DFDDD7;margin-top:4px;line-height:1.5">① 系統面：監控服務可用率（設定<b>目標</b>月度可用率 <b>≥ 99.5%</b>，即單月異常與維護停機上限約 3.6 小時） ｜ ② 設備面：整合 <code>MAINTENANCE_TICKET</code> 工單計算各台機台故障間隔，供預防保養與設備汰換參考。</p>
+          <p style="font-size:13.8px;color:#DFDDD7;margin-top:4px;line-height:1.5">① 系統面：監控服務可用率（設定<b>目標</b>月度可用率 <b>≥ <span data-count="99.5" data-dec="1" data-suffix="%">99.5%</span></b>，即單月異常與維護停機上限約 3.6 小時） ｜ ② 設備面：整合 <code>MAINTENANCE_TICKET</code> 工單計算各台機台故障間隔，供預防保養與設備汰換參考。</p>
         </div>
         <div class="mtbf-formula">MTBF = 總正常運行時間 ÷ 故障次數</div>
       </div>
